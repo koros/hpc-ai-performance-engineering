@@ -221,7 +221,7 @@
     background: var(--page);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px 14px 10px;
+    padding: 20px 22px 18px;
   }
   .chart-panel .chart-title { font-size: 14px; font-weight: 700; margin: 0 0 2px; }
   .chart-panel .chart-sub { font-size: 12.5px; color: var(--text-muted); margin: 0 0 10px; }
@@ -286,6 +286,8 @@
 
   section#nerds {
     background: var(--surface-2);
+    padding: 40px 28px;
+    border-radius: 16px;
   }
   section#nerds .section-intro { max-width: 74ch; }
   .nerd-callout {
@@ -515,9 +517,10 @@
   }
   .exp-note { grid-column: 1 / -1; color: var(--text-muted); font-style: italic; }
 
-.inference-condition { margin: 12px 0; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--page); }
+.inference-condition { margin: 12px 0; border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; background: var(--page); }
 .inference-condition summary { cursor: pointer; font-size: 14px; font-weight: 600; }
 .inference-condition[open] summary { margin-bottom: 14px; }
+details.nerd-block { padding: 18px 22px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 details.nerd-block > summary { cursor: pointer; font-weight: 600; }
 /* Current inference evidence; offline charts use the same rows as the tables. */
 .live-chart { margin: 14px 0; display: grid; gap: 10px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--page); }
@@ -530,6 +533,14 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
 .live-bar-row strong { font-variant-numeric: tabular-nums; }
 .table-wrap { overflow-x: auto; }
 @media (max-width: 520px) { .live-bar-row { grid-template-columns: 72px minmax(40px,1fr) 88px; font-size: .75rem; } }
+
+  @media (max-width: 600px) {
+    section#nerds { padding: 28px 16px; }
+    .chart-panel, .finding-card, .coverage-overview,
+    .nerd-callout, .inference-condition, details.nerd-block {
+      padding: 18px 16px;
+    }
+  }
 
   button, input, select, textarea { font-family: inherit; }
 </style>
