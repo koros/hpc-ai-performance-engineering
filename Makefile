@@ -93,6 +93,7 @@ test:
 
 test-dashboard:
 	node dashboard/site.test.cjs
+	node dashboard/guidance.test.cjs
 
 check: lint test test-dashboard
 

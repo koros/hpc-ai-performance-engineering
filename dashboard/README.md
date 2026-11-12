@@ -401,3 +401,22 @@ verified trial exports. Install dependencies with `python -m pip install -e ".[d
 before running the generators. See `docs/dashboard3-data-audit.md` for scope and
 reproduction details. The historical dashboard3 prototype is not the corrected
 publication artifact; use this directory's `studies.html`.
+
+## Configuration guidance prototype
+
+Open `recommendations.html` to select task, parameter-count band, hardware, GPU
+count and priority. The page runs entirely in the browser and works on GitHub
+Pages or directly from local files. It does not upload data or call an AI API.
+
+`guidance-rules.js` contains curated rules and verbatim findings/limitations from
+`studies-data.json`; `guidance.js` selects and renders them. Matches require the
+selected task, hardware, GPU count, size band and priority. They establish a
+relevant parameter range, not an exact architecture match or predicted outcome.
+Other studies on the selected hardware are explicitly labelled related evidence.
+Unknown hardware never produces a matching recommendation. No memory-fit or
+performance predictions are made.
+
+After refreshing studies, review the curated rule applicability and refresh any
+changed findings, caveats and evidence date in `guidance-rules.js`.
+`node dashboard/guidance.test.cjs` checks evidence provenance, matching and
+abstention; it is included in `make test-dashboard`.

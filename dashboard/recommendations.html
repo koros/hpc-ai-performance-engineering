@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration guidance · HPC AI Performance Engineering</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<style>
+:root{color-scheme:light dark;--page:#f9f9f7;--surface:#fff;--text:#171715;--muted:#595953;--border:#dddcd5;--accent:#245f9f;--tint:#edf3fa}
+@media(prefers-color-scheme:dark){:root{--page:#101110;--surface:#1a1b19;--text:#f1f1ec;--muted:#bcbdb4;--border:#3c3d38;--accent:#91bff1;--tint:#1e2a38}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--text);font:15px/1.65 system-ui,-apple-system,sans-serif}header{border-bottom:1px solid var(--border);padding:32px 0;background:var(--surface)}.wrap{max-width:1120px;padding:0 24px;margin:auto}nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}nav a{border:1px solid var(--border);border-radius:24px;padding:6px 13px;text-decoration:none;font-size:12px;font-weight:650}a{color:var(--accent)}nav a[aria-current]{background:var(--text);color:var(--page)}.eyebrow,.tag{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);font-weight:700}h1{font-size:clamp(29px,4vw,42px);line-height:1.15;margin:10px 0 16px;letter-spacing:-.035em}h2{font-size:24px;margin-top:0}h3{line-height:1.35}h4{margin-bottom:0}p{margin:10px 0}header p{max-width:78ch}.muted{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:32px;padding-top:32px;padding-bottom:60px}form,.card{border:1px solid var(--border);border-radius:14px;padding:22px;background:var(--surface)}form{align-self:start;position:sticky;top:20px}label{display:block;font-weight:650;font-size:13px;margin:16px 0 6px}select,button{font:inherit;width:100%;border:1px solid var(--border);border-radius:8px;padding:10px;background:var(--page);color:var(--text)}button{margin-top:24px;background:var(--text);color:var(--page);font-weight:650;cursor:pointer}.card{margin:18px 0}.card h3{margin:8px 0}.notice{padding:16px 18px;background:var(--tint);border-left:3px solid var(--accent);border-radius:4px;font-size:14px}summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:13px}details{padding-top:12px}li{margin:8px 0}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}footer{border-top:1px solid var(--border);padding:20px 0}#results:focus{outline:none}@media(max-width:760px){.layout{grid-template-columns:1fr;gap:24px}form{position:static}.wrap{padding-left:18px;padding-right:18px}header{padding-top:24px}}
+</style>
+<script defer src="guidance-rules.js"></script><script defer src="guidance.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="Report sections"><a href="index.html">Experiment catalog</a><a href="analysis.html">Analysis &amp; findings</a><a href="studies.html">Current findings &amp; studies</a><a href="recommendations.html" aria-current="page">Configuration guidance</a></nav>
+<p class="eyebrow">From measured evidence to a starting point</p>
+<h1>Find a configuration worth testing.</h1>
+<p>Select your task, model size and GPU setup to explore evidence-backed recommendations from this research. Each suggestion includes the measured context, limitations and a next benchmark.</p>
+<p class="muted">Evidence-based configuration guidance prototype · Evidence through <span id="evidence-date">25 October 2026</span>. Suggestions cover measured configurations and related studies; they do not predict performance, guarantee memory fit or establish the best setup for an untested model.</p>
+</div></header>
+<main class="wrap layout">
+<form id="guidance-form"><h2>Your workload</h2><p class="muted">All selections stay in your browser.</p>
+<label for="mode">Task</label><select id="mode" name="mode"><option value="training">Training</option><option value="inference">Inference</option></select>
+<label for="size">Model parameter count</label><select id="size" name="size"><option value="small">Under 1B</option><option value="1b">1–2B</option><option value="3b" selected>Over 2–4B (e.g. 3B)</option><option value="7b">Over 4–8B (e.g. 7B)</option><option value="large">Over 8B</option></select>
+<label for="hardware">GPU hardware</label><select id="hardware" name="hardware"><option value="h100">NVIDIA H100</option><option value="l40s">NVIDIA L40S</option><option value="other">Other / unknown</option></select>
+<label for="gpus">Number of GPUs</label><select id="gpus" name="gpus"><option>1</option><option selected>2</option><option>4</option><option>8</option><option>16</option></select>
+<label for="priority">Primary priority</label><select id="priority" name="priority"><option value="throughput">Higher throughput</option><option value="memory">Lower memory use</option><option value="latency">Lower inference latency</option><option value="energy">Energy efficiency</option></select>
+<p class="muted">Inference latency guidance requires an inference workload. Some combinations have no matching study.</p>
+<button type="submit">Show guidance →</button></form>
+<div id="status" role="status" class="sr-only"></div>
+<section id="results" tabindex="-1" aria-label="Configuration guidance results"></section>
+<noscript><p>Enable JavaScript to use the selector. You can also read the <a href="studies.html">measured studies and their limitations</a>.</p></noscript>
+</main>
+<footer><div class="wrap muted">Method: curated rules select studies by task, hardware, GPU count, model-size band and priority. A size-band match is not an exact architecture match. Related evidence is labelled separately. No user data is sent to a server.</div></footer>
+</body></html>
