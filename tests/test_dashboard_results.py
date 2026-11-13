@@ -74,22 +74,25 @@ def test_analysis_narrative_order_survives_refresh():
         "glance",
         "scaling",
         "scaling-deep-dive",
+        "communication",
         "strategy",
         "precision",
-        "communication",
-        "hardware",
+        "real-text",
         "batching",
+        "inference-parallelization",
+        "hardware",
         "power",
         "lowbit",
-        "inference-parallelization",
         "recommendations",
         "nerds",
     ]
     positions = [html.index(f'<section id="{section_id}">') for section_id in section_ids]
     assert positions == sorted(positions)
     assert html.index('id="training-coverage"') > positions[-1]
-    inference = html[positions[-3] : positions[-2]]
-    assert "Training study coverage" not in inference
-    assert '<details class="inference-condition"><summary>' in inference
+    serving = html[positions[section_ids.index("inference-parallelization")] : positions[section_ids.index("hardware")]]
+    assert "Training study coverage" not in serving
+    # the refreshed per-condition panel fills the slot inside the serving section, exactly once
+    assert serving.count("<!-- LIVE_INFERENCE_START -->") == 1 == html.count("<!-- LIVE_INFERENCE_START -->")
+    assert '<details class="inference-condition"><summary>' in serving
     assert 'href="#inference-parallelization"' in html
     assert "latest collected inference evidence is shown first" not in html

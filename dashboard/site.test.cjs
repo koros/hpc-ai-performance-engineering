@@ -21,7 +21,7 @@ for (const [name, html, other] of [
 }
 assert.match(fs.readFileSync(path.join(root, "logo.svg"), "utf8"), /<svg\b[^>]*viewBox="0 0 200 200"/);
 assert.match(catalog, /Includes verified L40S energy anchors E235–E238, the completed TinyLlama strategy sweep E277–E286, and the TinyLlama weak-scaling wave E287–E293/);
-assert.match(findings, /hardware-energy anchors collected on 28 September are listed in the catalog but are not yet included in the findings/);
+assert.match(findings, /hardware-energy anchors \(E235&ndash;E238\) are listed in the catalog but are not yet included in the findings/);
 
 function embeddedJson(html, variable) {
   const line = html.split("\n").find((entry) => entry.trimStart().startsWith(`var ${variable} = `));
@@ -104,7 +104,7 @@ for (let number = 277; number <= 286; number++) {
 }
 
 const matrix = JSON.parse(fs.readFileSync(path.join(root, "../platforms/execution_matrix.json"), "utf8"));
-const catalogScript = [...catalog.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)][0][1];
+const catalogScript = [...catalog.matchAll(/<script>([\s\S]*?)<\/script>/g)][0][1]; // first inline script (external helpers load before it)
 const catalogContext = vm.createContext({});
 vm.runInContext(catalogScript.split("\nrenderKpis();")[0], catalogContext);
 

@@ -302,34 +302,21 @@ def inference_section(catalog):
                     e.get("comparison_scope"),
                 )
             ].append((eid, e, m))
+    # Fills the marked slot inside Part 2's "Serving across several chips" section (whose summary,
+    # winner table and charts render from the same evidence); this panel keeps every condition with
+    # its trial count, min-max throughput range and source runs.
     parts = [
         "<!-- LIVE_INFERENCE_START -->",
-        '<section id="inference-parallelization">',
-        '<p class="section-kicker">Serving across several chips</p>',
-        "<h2>Should a serving model use more chips, or more replicas?</h2>",
-        '<p class="section-intro">Batching and compact formats change how one model serves requests. '
-        "The next question is how to share a fixed set of chips: split each model across several chips, "
-        "or run more independent copies? These comparisons hold the node GPU budget fixed "
-        "and split it between model shards and independent serving replicas. TinyLlama favoured single-GPU replicas; "
-        "Qwen7B favoured TP2 throughput, with a demand-dependent energy trade-off.</p>",
-        '<div class="finding-card"><p class="headline"><span class="tag">Finding</span> '
-        "The best serving layout depends on the model and demand</p>",
-        "<p>TinyLlama favoured single-GPU replicas. Qwen7B TP2 and TP4 had nearly equal throughput at "
-        "concurrency 1; TP2 used less energy per output token. At concurrency 8, TP2 led throughput "
-        "while TP4 used less energy per output token.</p></div>",
-        '<details class="nerd-block"><summary>Study design and measurement scope</summary>',
+        '<details class="nerd-block" id="serving-conditions">'
+        "<summary>Every serving condition: trial ranges and source runs</summary>",
         "<p>TP2 × DP4 means four replicas, each spread over two GPUs. All results below use BF16, "
         "128 fixed output tokens and the recorded serving runtime. Acceptance trials are excluded. "
         "Values are means across independent trials; throughput ranges show minimum–maximum across trials. "
         "p95 values are means of within-trial percentiles.</p>",
-        '<p><a href="index.html">Browse every condition and its platform status →</a></p>',
         "<p><strong>Study design:</strong> the concurrency-two extension is a "
-        "<strong>follow-up motivated by observed results</strong>, planned on 21 October 2026 "
-        "after E763/E764 and E767/E768. It is distinct from the original experiment plan; "
-        "only collected performance trials appear below.</p>",
-        "</details>",
-        '<p class="section-intro">Compare layouts within each model, platform, prompt length and demand level. '
-        "Open a condition below for throughput, first-token delay, energy and source runs.</p>",
+        "<strong>follow-up motivated by observed results</strong> (E763/E764 and E767/E768), distinct from the "
+        'original experiment plan; only collected performance trials appear below. <a href="index.html">'
+        "Browse every condition and its platform status →</a></p>",
     ]
     for (model, platform, prompt, concurrency, *_cohort), rows in sorted(groups.items()):
         rows.sort(key=lambda row: int(row[1]["tensor_parallel_size"]))
@@ -362,16 +349,12 @@ def inference_section(catalog):
             )
         parts.append("</tbody></table></div></details>")
     parts += [
-        "<h3>What these comparisons can establish</h3>",
-        "<p>Qwen7B TP2 and TP4 had nearly equal throughput at concurrency 1; TP2 used less energy per output "
-        "token. At concurrency 8, TP2 led throughput while TP4 used less energy per output token. "
-        "Only collected performance conditions appear here; configured follow-ups remain in the catalog.</p>",
         "<p>Energy is integrated across all allocated GPUs over the measured region. Memory totals reflect "
         "vLLM cache reservation and do not isolate model weights. Request timestamps exclude HTTP/network "
         "and some parent-router overhead. Synthetic closed rounds do not establish production queueing or an SLO. "
         "No direct NVLink/PCIe traffic attribution is available. "
         "Cross-platform comparisons require matched controls.</p>",
-        "</section><!-- LIVE_INFERENCE_END -->",
+        "</details><!-- LIVE_INFERENCE_END -->",
     ]
     return "\n".join(parts)
 
@@ -387,8 +370,13 @@ def update():
     outer = replace_embedded(index.read_text(), "DATA", compact(catalog))
     inner = replace_embedded(analysis.read_text(), "EXPERIMENT_DETAILS", compact(details))
     block = inference_section(catalog)
-    inner = re.sub(r"<!-- LIVE_INFERENCE_START -->.*?<!-- LIVE_INFERENCE_END -->\n*", "", inner, flags=re.S)
-    inner = inner.replace('  <section id="recommendations">', block + '\n\n  <section id="recommendations">', 1)
+    inner, slots = re.subn(
+        r"<!-- LIVE_INFERENCE_START -->.*?<!-- LIVE_INFERENCE_END -->", lambda _: block, inner, flags=re.S
+    )
+    if slots != 1:
+        raise SystemExit(
+            "dashboard/analysis.html needs exactly one LIVE_INFERENCE_START/END slot in the serving section"
+        )
     inner = re.sub(
         r"<!-- LIVE_TRAINING_COVERAGE_START -->.*?<!-- LIVE_TRAINING_COVERAGE_END -->\n*",
         "",

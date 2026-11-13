@@ -93,7 +93,8 @@ test:
 
 test-dashboard:
 	node dashboard/site.test.cjs
-	node dashboard/guidance.test.cjs
+	node dashboard/recommendations.test.cjs
+	node dashboard/diagnostics.test.cjs
 
 check: lint test test-dashboard
 
@@ -497,6 +498,8 @@ refresh:
 	PYTHONPATH="$(PROJECT_PYTHONPATH)" $(PYTHON) scripts/export_plot_data.py
 	PYTHONPATH="$(PROJECT_PYTHONPATH)" $(PYTHON) scripts/update_dashboard_results.py
 	$(PYTHON) scripts/build_dashboard_studies.py
+	$(PYTHON) scripts/build_dashboard_recommendations.py
+	$(PYTHON) scripts/build_dashboard_diagnostics.py
 
 build-dashboard-site: refresh test-dashboard
 	$(PYTHON) scripts/build_dashboard_site.py --output-dir build/pages
@@ -531,10 +534,14 @@ verify-qwen7b-layout-canaries:
 refresh-dashboard: export-plot-data
 	PYTHONPATH="$(PROJECT_PYTHONPATH)" $(PYTHON) scripts/update_dashboard_results.py
 	$(PYTHON) scripts/build_dashboard_studies.py
+	$(PYTHON) scripts/build_dashboard_recommendations.py
+	$(PYTHON) scripts/build_dashboard_diagnostics.py
 
 check-dashboard-data:
 	PYTHONPATH="$(PROJECT_PYTHONPATH)" $(PYTHON) scripts/update_dashboard_results.py --check
 	$(PYTHON) scripts/build_dashboard_studies.py --check
+	$(PYTHON) scripts/build_dashboard_recommendations.py --check
+	$(PYTHON) scripts/build_dashboard_diagnostics.py --check
 
 .PHONY: export-plot-data
 export-plot-data:

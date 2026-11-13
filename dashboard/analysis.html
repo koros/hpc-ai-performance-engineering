@@ -542,6 +542,103 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
     }
   }
 
+  /* Section navigation groups */
+  nav.jump .jump-grp { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); padding: 0 2px 0 10px; white-space: nowrap; align-self: center; }
+  /* Long identifiers (e.g. metric_nvidia_smi_power_draw_watts_measured_region) may break rather than widen the page */
+  main code { overflow-wrap: anywhere; }
+
+  /* Real text: padding and packing (rendered by real-text.js) */
+  #real-text { --tok: var(--blue); --tok2: var(--seq-2, #5598e7); --padc: var(--surface-2); }
+  .rt-diagram { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 4px 0 6px; }
+  .rt-mode { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .rt-mode-t { margin: 0 0 8px; font-weight: 700; font-size: 13px; }
+  .rt-mode-d { margin: 8px 0 0; font-size: 12px; color: var(--text-muted); }
+  .rt-seqs { display: grid; gap: 3px; }
+  .rt-batch { display: grid; gap: 3px; padding: 3px; border: 1.5px dashed var(--baseline); border-radius: 5px; margin-bottom: 3px; width: max-content; }
+  .rt-seq { display: flex; gap: 2px; }
+  .rt-seq i, .rt-key i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+  i.tok { background: var(--tok); } i.tok.d1 { background: var(--tok2); opacity: .6; }
+  i.pad { background: var(--padc); box-shadow: inset 0 0 0 1px var(--baseline); }
+  .rt-key { font-size: 12px; color: var(--text-muted); margin: 0 0 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .rt-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 12px; }
+  .seg-rt { display: inline-flex; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; background: var(--surface); }
+  .seg-rt button { font: inherit; font-size: 12.5px; font-weight: 600; border: 0; background: transparent; color: var(--text-secondary); padding: 6px 12px; cursor: pointer; }
+  .seg-rt button + button { border-left: 1px solid var(--border); }
+  .seg-rt button[aria-checked="true"] { background: var(--text-primary); color: var(--page); }
+  .seg-rt button:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+  .rt-chart { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; display: grid; gap: 14px; }
+  .rt-row { display: grid; grid-template-columns: 130px minmax(80px, 1fr) 150px; grid-template-areas: "lbl track val" ". mult mult" ". pad padval" ". src src"; gap: 3px 12px; align-items: center; font-size: 12.5px; color: var(--text-secondary); }
+  .rt-row.best .rt-lbl, .rt-row.best .rt-val { color: var(--text-primary); font-weight: 700; }
+  .rt-lbl { grid-area: lbl; font-weight: 600; } .rt-val { grid-area: val; font-variant-numeric: tabular-nums; } .rt-val small { color: var(--text-muted); font-weight: 400; }
+  .rt-track { grid-area: track; position: relative; height: 16px; background: var(--surface-2); border-radius: 4px; }
+  .rt-bar { position: absolute; inset: 0 auto 0 0; background: var(--blue); border-radius: 4px; }
+  .rt-whisk { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--text-primary); opacity: .55; }
+  .rt-mult { grid-area: mult; font-variant-numeric: tabular-nums; } .rt-ci { color: var(--text-muted); font-size: 11.5px; }
+  .rt-padbar { grid-area: pad; height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .rt-padbar span { display: block; height: 100%; background: var(--baseline); }
+  .rt-padval { grid-area: padval; font-size: 11.5px; color: var(--text-muted); }
+  .rt-strag { display: inline-block; margin-left: 4px; font-weight: 700; color: var(--warning, #b77900); }
+  .rt-src { grid-area: src; font-size: 11.5px; }
+  .rt-foot { font-size: 12px; color: var(--text-muted); margin: 8px 0 0; }
+  .rt-warn { font-size: 12.5px; color: var(--text-secondary); background: rgba(183,121,0,0.10); border-left: 3px solid var(--warning, #b77900); border-radius: 0 8px 8px 0; padding: 6px 10px; margin: 0 0 10px; }
+  #real-text > details.nerd-block { margin: 18px 0 12px; }
+  @media (max-width: 600px) { .rt-row { grid-template-columns: 1fr; grid-template-areas: "lbl" "track" "val" "mult" "pad" "padval" "src"; } }
+
+  /* Serving layouts (rendered by serving-layouts.js) */
+  #inference-parallelization { --tp1: var(--blue); --tp2: var(--orange); --tp4: var(--aqua); --tp8: var(--violet); }
+  details.nerd-block > summary { cursor: pointer; font-weight: 600; }
+  details.nerd-block[open] > summary { margin-bottom: 8px; }
+  #inference-parallelization > details.nerd-block { margin: 18px 0 12px; }
+  .sl-diagram { margin: 4px 0 22px; display: grid; gap: 8px; max-width: 560px; }
+  .sl-diag-row { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: center; font-size: 13px; color: var(--text-secondary); }
+  .sl-diag-gpus { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sl-rep { display: inline-flex; gap: 3px; padding: 3px; border: 1.5px solid var(--baseline); border-radius: 6px; }
+  .sl-rep i { width: 14px; height: 14px; border-radius: 3px; display: block; }
+  .sl-rep.tp1 i { background: var(--tp1); } .sl-rep.tp2 i { background: var(--tp2); } .sl-rep.tp4 i { background: var(--tp4); } .sl-rep.tp8 i { background: var(--tp8); }
+  .sl-diagram figcaption { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+  .sl-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin: 18px 0; }
+  .sl-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .sl-card-k { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 8px; }
+  .sl-card ul { margin: 0; padding: 0; list-style: none; font-size: 13.5px; }
+  .sl-card li { margin: 6px 0; line-height: 1.6; }
+  .sl-chip { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; font-size: 12.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sl-chip i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+  .sl-chip.tp1 i { background: var(--tp1); } .sl-chip.tp2 i { background: var(--tp2); } .sl-chip.tp4 i { background: var(--tp4); } .sl-chip.tp8 i { background: var(--tp8); }
+  .sl-m { color: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  table.sl-matrix { border-collapse: collapse; width: 100%; font-size: 13px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  #inference-parallelization .table-wrap { overflow-x: auto; border-radius: 12px; }
+  table.sl-matrix tbody th[scope="row"], table.sl-matrix thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+  table.sl-matrix thead th:first-child, table.sl-matrix tr.sl-grp th { background: var(--surface-2); }
+  table.sl-matrix tr.sl-row:hover th[scope="row"] { background: var(--surface-2); }
+  table.sl-matrix tr.sl-row.sel th[scope="row"] { background: color-mix(in srgb, var(--blue) 10%, var(--surface)); }
+  .sl-cap { font-size: 12.5px; color: var(--text-muted); margin: 0 0 8px; }
+  .sl-key { grid-column: 1 / -1; font-size: 12px; color: var(--text-muted); margin: 0; }
+  table.sl-matrix th, table.sl-matrix td { padding: 8px 12px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  table.sl-matrix thead th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); background: var(--surface-2); }
+  table.sl-matrix thead th span { display: block; text-transform: none; letter-spacing: 0; font-weight: 500; }
+  table.sl-matrix tr.sl-grp th { background: var(--surface-2); font-size: 12px; color: var(--text-primary); }
+  table.sl-matrix tbody th[scope="row"] { font-weight: 500; color: var(--text-secondary); }
+  tr.sl-row { cursor: pointer; } tr.sl-row:hover td, tr.sl-row:hover th { background: var(--surface-2); }
+  tr.sl-row.sel td, tr.sl-row.sel th { background: color-mix(in srgb, var(--blue) 10%, var(--surface)); }
+  tr.sl-row.sel th[scope="row"] { box-shadow: inset 3px 0 0 var(--blue); color: var(--text-primary); }
+  tr.sl-row:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+  .sl-detail { margin-top: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+  .sl-detail:empty { display: none; }
+  .sl-detail-head { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+  .sl-detail-head h3 { margin: 0; font-size: 15px; }
+  .sl-minis { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px 24px; }
+  .sl-mini-t { margin: 0 0 6px; font-size: 13px; font-weight: 700; }
+  .sl-mini-t span { font-weight: 400; color: var(--text-muted); font-size: 11.5px; }
+  .sl-bar-row { display: grid; grid-template-columns: 58px minmax(40px, 1fr) 128px; gap: 8px; align-items: center; font-size: 12.5px; margin: 3px 0; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .sl-bar-row.win { color: var(--text-primary); font-weight: 600; }
+  .sl-bar-track { background: var(--surface-2); border-radius: 4px; height: 14px; overflow: hidden; }
+  .sl-bar { display: block; height: 100%; border-radius: 4px; }
+  .sl-bar.tp1 { background: var(--tp1); } .sl-bar.tp2 { background: var(--tp2); } .sl-bar.tp4 { background: var(--tp4); } .sl-bar.tp8 { background: var(--tp8); }
+  .sl-src { font-size: 12.5px; color: var(--text-secondary); margin: 14px 0 0; line-height: 1.8; }
+  .sl-notes { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-secondary); }
+  .sl-notes li { margin: 4px 0; }
+  @media (max-width: 600px) { .sl-diag-row { grid-template-columns: 1fr; gap: 4px; } .sl-detail { padding: 16px 14px; } .sl-bar-row { grid-template-columns: 52px minmax(30px, 1fr) 112px; } }
+
   button, input, select, textarea { font-family: inherit; }
 </style>
 </head>
@@ -551,10 +648,11 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
   <div class="wrap">
     <p class="eyebrow">HPC AI Performance Engineering</p>
     <nav class="part-nav" aria-label="Report sections">
-      <a class="part-pill" href="recommendations.html">Configuration guidance</a>
       <a class="part-pill" href="index.html">Part 1 &middot; Experiment Catalog</a>
       <a class="part-pill active" href="analysis.html">Part 2 &middot; Analysis &amp; Findings</a>
-      <a class="part-pill" href="studies.html">Current findings &amp; studies</a>
+      <a class="part-pill" href="studies.html">Part 3 &middot; Detailed Studies</a>
+      <a class="part-pill" href="recommendations.html">Part 4 &middot; Recommendations</a>
+      <a class="part-pill" href="diagnostics.html">Part 5 &middot; Diagnostics</a>
     </nav>
     <h1>How well do these AI training chips really perform?</h1>
     <p class="lede">
@@ -563,7 +661,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
       train or run AI models.
     </p>
     <p class="snapshot-line" id="snapshotLine">Loading snapshot&hellip;</p>
-    <p class="snapshot-line">Base findings snapshot through 27 September 2026; later sections add the TinyLlama strategy study, the two-platform TinyLlama weak-scaling wave, and the L40S scaling deep dive collected 6&ndash;7 October. The L40S hardware-energy anchors collected on 28 September are listed in the catalog but are not yet included in the findings.</p>
+    <p class="snapshot-line">The L40S hardware-energy anchors (E235&ndash;E238) are listed in the catalog but are not yet included in the findings.</p>
   </div>
 </header>
 <aside class="wrap" style="margin:24px auto;padding:20px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
@@ -574,22 +672,26 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
 </aside>
 
 
-<nav class="jump">
+<nav class="jump" aria-label="Sections">
   <div class="wrap">
     <a href="#glance">At a glance</a>
+    <span class="jump-grp">Training</span>
     <a href="#scaling">More chips</a>
-    <a href="#scaling-deep-dive">Scaling deep dive</a>
-    <a href="#strategy">Splitting the work</a>
-    <a href="#precision">Number formats</a>
+    <a href="#scaling-deep-dive">What limits scaling</a>
     <a href="#communication">Chips talking</a>
+    <a href="#strategy">Splitting the model</a>
+    <a href="#precision">Number formats</a>
+    <a href="#real-text">Real text</a>
+    <span class="jump-grp">Serving</span>
+    <a href="#batching">Many users</a>
+    <a href="#inference-parallelization">Several chips</a>
+    <span class="jump-grp">Hardware &amp; energy</span>
     <a href="#hardware">Chip types</a>
-    <a href="#batching">Serving many people</a>
     <a href="#power">Power &amp; energy</a>
     <a href="#lowbit">7B model</a>
-    <a href="#inference-parallelization">Serving across chips</a>
+    <span class="jump-grp">Wrap-up</span>
     <a href="#recommendations">What to do</a>
-    <a href="#nerds">Supporting Evidence</a>
-    <a href="index.html">Part 1 &middot; Experiment Catalog</a>
+    <a href="#nerds">Supporting evidence</a>
   </div>
 </nav>
 
@@ -643,7 +745,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
   </section>
 
   <section id="scaling">
-    <p class="section-kicker">Question 1</p>
+    <p class="section-kicker">Training &middot; more chips</p>
     <h2>Does adding more chips actually help?</h2>
     <p class="section-intro">
       In theory, using 4 chips instead of 1 should make a job 4 times faster. In practice, the chips
@@ -676,7 +778,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
       <a class="see-stats" href="#nerd-scaling">Supporting evidence: exact speedups, sample sizes &amp; source runs &rarr;</a>
     </div>
     <div class="finding-card">
-      <p class="headline"><span class="tag">New evidence</span> On the main chip, the larger chat model scales just as well as the others</p>
+      <p class="headline"><span class="tag">Finding</span> On the main chip, the larger chat model scales just as well as the others</p>
       <p>
         Holding TinyLlama's per-chip workload constant while adding chips &mdash; so the job grows with
         the hardware, the same easier test as above &mdash; stayed 92% efficient at both 2 and 4 chips
@@ -692,7 +794,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
   </section>
 
   <section id="scaling-deep-dive">
-    <p class="section-kicker">Scaling deep dive</p>
+    <p class="section-kicker">Training &middot; what limits scaling</p>
     <h2>When does adding chips work, and when does it fail?</h2>
     <p class="section-intro">
       The earlier scaling studies showed the outcome. The scaling deep dive tests several possible
@@ -756,90 +858,8 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
     </div>
   </section>
 
-  <section id="strategy">
-    <p class="section-kicker">Question 2</p>
-    <h2>What's the best way to split work across several chips?</h2>
-    <p class="section-intro">
-      There are a few different ways to divide an AI model across multiple chips. Think of it like
-      splitting a big printed report across several photocopiers: you can give every machine a full
-      copy (fast, but each one needs the whole document in front of it), or you can split the document
-      into sections and only hand each machine the pages it needs (slower to organise, but every
-      machine needs far less desk space).
-    </p>
-    <div class="chart-grid">
-      <div class="chart-panel">
-        <p class="chart-title">Processing speed, by method</p>
-        <p class="chart-sub">Text-generation model, 2 chips &middot; higher is better</p>
-        <div id="chartStrategySpeed"></div>
-      </div>
-      <div class="chart-panel">
-        <p class="chart-title">Memory used, by method</p>
-        <p class="chart-sub">Same test &middot; lower is better</p>
-        <div id="chartStrategyMemory"></div>
-      </div>
-    </div>
-    <div class="finding-card">
-      <p class="headline"><span class="tag">Finding</span> The "memory-smart" method was the safest default</p>
-      <p>
-        The full-copy method ("DDP") is the simplest and often fastest when memory isn't tight. But the
-        memory-smart method ("FSDP") matched or beat it on speed while using noticeably less memory in
-        almost every test we ran &mdash; for the text-classification model it was both 1.7% faster and used
-        10% less memory at the same time. The deepest memory-saving mode helped further only when memory
-        was genuinely the bottleneck, and it cost real speed to get there.
-      </p>
-      <p class="note">Based on 35 matched H100 comparisons across two model types and multiple chip counts.</p>
-      <a class="see-stats" href="#nerd-strategy">Supporting evidence: throughput &amp; memory by method &rarr;</a>
-    </div>
-    <div class="finding-card">
-      <p class="headline"><span class="tag">New evidence</span> Sharding also helped the larger TinyLlama model</p>
-      <p>
-        On two H100 chips, full-shard FSDP processed about 14% more training tokens per second
-        than full-copy DDP while using about 21% less GPU memory. The same direction held in
-        the four-H100 and eight-L40S paired tests. This is a within-platform comparison:
-        H100 used a batch of 8 per chip, L40S a batch of 2, so their absolute rates are not
-        a controlled head-to-head hardware result.
-      </p>
-      <p class="note">TinyLlama-1.1B, BF16, 1,024-token sequences; three completed trials per condition. Speed and memory do not establish equal training quality.</p>
-      <a class="see-stats" href="#nerd-tinyllama-strategy">Supporting evidence: all methods and GPU counts &rarr;</a>
-    </div>
-  </section>
-
-  <section id="precision">
-    <p class="section-kicker">Question 3</p>
-    <h2>Does it matter how precisely we store the numbers?</h2>
-    <p class="section-intro">
-      Every number inside an AI model can be stored with more or less precision &mdash; a bit like the
-      difference between a large, exact photo file and a compressed one. The compressed version is much
-      faster to move around and barely looks different, unless you compress it too far.
-    </p>
-    <div class="chart-grid">
-      <div class="chart-panel">
-        <p class="chart-title">Text-generation model &mdash; training speed</p>
-        <p class="chart-sub">Most exact &rarr; most compact number format &middot; speed multiplier vs. the most exact format</p>
-        <div id="chartPrecisionGpt2"></div>
-      </div>
-      <div class="chart-panel">
-        <p class="chart-title">Text-classification model &mdash; training speed</p>
-        <p class="chart-sub">Same comparison &middot; speed multiplier vs. the most exact format</p>
-        <div id="chartPrecisionDistilbert"></div>
-      </div>
-    </div>
-    <div class="finding-card">
-      <p class="headline"><span class="tag">Finding</span> Compressed number formats were the single biggest speed win we found</p>
-      <p>
-        Moving from the most exact number format to a more compact one made training 2.6&ndash;3.6&times;
-        faster for the text-generation model, and 4.7&ndash;5.3&times; faster for the text-classification
-        model &mdash; on the exact same chip, doing the exact same job. And in a direct head-to-head accuracy
-        check, the compact format got exactly the same number of answers right (98.4%) as the fully exact
-        one. This is the cheapest performance upgrade in the whole study: no new hardware required.
-      </p>
-      <p class="note">Based on 22 matched H100 precision comparisons per model. The most extreme compressed format for live serving (rather than training) is still being validated for two of the three models.</p>
-      <a class="see-stats" href="#nerd-precision">Supporting evidence: per-format throughput &amp; runtime &rarr;</a>
-    </div>
-  </section>
-
   <section id="communication">
-    <p class="section-kicker">Question 4</p>
+    <p class="section-kicker">Training &middot; why scaling falls short</p>
     <h2>Do the chips waste time talking to each other?</h2>
     <p class="section-intro">
       When several chips work on the same job, they periodically have to "check in" with each other to
@@ -874,37 +894,125 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
     </div>
   </section>
 
-  <section id="hardware">
-    <p class="section-kicker">Question 5</p>
-    <h2>Premium chip or budget chip?</h2>
+  <section id="strategy">
+    <p class="section-kicker">Training &middot; splitting the model</p>
+    <h2>What's the best way to split work across several chips?</h2>
     <p class="section-intro">
-      The project compared NVIDIA's premium H100 chip against the more affordable L40S chip, using
-      identical jobs on both, so the comparison is apples-to-apples.
+      There are a few different ways to divide an AI model across multiple chips. Think of it like
+      splitting a big printed report across several photocopiers: you can give every machine a full
+      copy (fast, but each one needs the whole document in front of it), or you can split the document
+      into sections and only hand each machine the pages it needs (slower to organise, but every
+      machine needs far less desk space).
     </p>
     <div class="chart-grid">
-      <div class="chart-panel" style="grid-column: 1 / -1;">
-        <p class="chart-title">How much faster was the premium chip?</p>
-        <p class="chart-sub">Same job on both chips &middot; right of the line = premium chip faster &middot; left of the line = budget chip faster</p>
-        <div id="chartHardware"></div>
+      <div class="chart-panel">
+        <p class="chart-title">Processing speed, by method</p>
+        <p class="chart-sub">Text-generation model, 2 chips &middot; higher is better</p>
+        <div id="chartStrategySpeed"></div>
+      </div>
+      <div class="chart-panel">
+        <p class="chart-title">Memory used, by method</p>
+        <p class="chart-sub">Same test &middot; lower is better</p>
+        <div id="chartStrategyMemory"></div>
       </div>
     </div>
     <div class="finding-card">
-      <p class="headline"><span class="tag">Finding</span> The premium chip's advantage depends heavily on the job</p>
+      <p class="headline"><span class="tag">Finding</span> The "memory-smart" method was the safest default</p>
       <p>
-        For training, the premium chip was consistently and clearly faster &mdash; about 2.4&ndash;2.7 times.
-        But for simple, one-request-at-a-time use (generating text or classifying a sentence), the gap
-        nearly vanished: the two chips tied on text generation, and the budget chip was actually 14%
-        <em>faster</em> than the premium one for text classification in this test. If your main job is
-        training models, the premium chip earns its price. If your main job is serving individual
-        requests, the budget chip may be a smarter buy than its price tag suggests.
+        The full-copy method ("DDP") is the simplest and often fastest when memory isn't tight. But the
+        memory-smart method ("FSDP") matched or beat it on speed while using noticeably less memory in
+        almost every test we ran &mdash; for the text-classification model it was both 1.7% faster and used
+        10% less memory at the same time. The deepest memory-saving mode helped further only when memory
+        was genuinely the bottleneck, and it cost real speed to get there.
       </p>
-      <p class="note">Based on 4 matched training/inference pairs across two model types, both chips.</p>
-      <a class="see-stats" href="#nerd-hardware">Supporting evidence: raw H100 vs. L40S condition data &rarr;</a>
+      <p class="note">Based on 35 matched H100 comparisons across two model types and multiple chip counts.</p>
+      <a class="see-stats" href="#nerd-strategy">Supporting evidence: throughput &amp; memory by method &rarr;</a>
+    </div>
+    <div class="finding-card">
+      <p class="headline"><span class="tag">Finding</span> Sharding also helped the larger TinyLlama model</p>
+      <p>
+        On two H100 chips, full-shard FSDP processed about 14% more training tokens per second
+        than full-copy DDP while using about 21% less GPU memory. The same direction held in
+        the four-H100 and eight-L40S paired tests. This is a within-platform comparison:
+        H100 used a batch of 8 per chip, L40S a batch of 2, so their absolute rates are not
+        a controlled head-to-head hardware result.
+      </p>
+      <p class="note">TinyLlama-1.1B, BF16, 1,024-token sequences; three completed trials per condition. Speed and memory do not establish equal training quality.</p>
+      <a class="see-stats" href="#nerd-tinyllama-strategy">Supporting evidence: all methods and GPU counts &rarr;</a>
     </div>
   </section>
 
+  <section id="precision">
+    <p class="section-kicker">Training &middot; number formats</p>
+    <h2>Does it matter how precisely we store the numbers?</h2>
+    <p class="section-intro">
+      Every number inside an AI model can be stored with more or less precision &mdash; a bit like the
+      difference between a large, exact photo file and a compressed one. The compressed version is much
+      faster to move around and barely looks different, unless you compress it too far.
+    </p>
+    <div class="chart-grid">
+      <div class="chart-panel">
+        <p class="chart-title">Text-generation model &mdash; training speed</p>
+        <p class="chart-sub">Most exact &rarr; most compact number format &middot; speed multiplier vs. the most exact format</p>
+        <div id="chartPrecisionGpt2"></div>
+      </div>
+      <div class="chart-panel">
+        <p class="chart-title">Text-classification model &mdash; training speed</p>
+        <p class="chart-sub">Same comparison &middot; speed multiplier vs. the most exact format</p>
+        <div id="chartPrecisionDistilbert"></div>
+      </div>
+    </div>
+    <div class="finding-card">
+      <p class="headline"><span class="tag">Finding</span> Compressed number formats were the single biggest speed win we found</p>
+      <p>
+        Moving from the most exact number format to a more compact one made training 2.6&ndash;3.6&times;
+        faster for the text-generation model, and 4.7&ndash;5.3&times; faster for the text-classification
+        model &mdash; on the exact same chip, doing the exact same job. And in a direct head-to-head accuracy
+        check, the compact format got exactly the same number of answers right (98.4%) as the fully exact
+        one. This is the cheapest performance upgrade in the whole study: no new hardware required.
+      </p>
+      <p class="note">Based on 22 matched H100 precision comparisons per model. The most extreme compressed format for live serving (rather than training) is still being validated for two of the three models.</p>
+      <a class="see-stats" href="#nerd-precision">Supporting evidence: per-format throughput &amp; runtime &rarr;</a>
+    </div>
+  </section>
+
+  <section id="real-text">
+    <p class="section-kicker">Training &middot; real text</p>
+    <h2>How much of each batch is padding?</h2>
+    <p class="section-intro">
+      Most results above use synthetic batches where every sequence fills the whole window. Real text does not: most
+      paragraphs are short and uneven. A batch still needs equal-length rows, so the short ones get filled with padding
+      tokens the GPU processes but learns nothing from. These runs trained GPT-2 Small and TinyLlama-1.1B on WikiText-103
+      on 1&ndash;8 L40S GPUs, changing only how the text was batched, and counted <b>useful</b> (non-padding) tokens per second.
+    </p>
+    <div id="realText">
+      <div id="rtDiagram"></div>
+      <div class="finding-card"><p class="headline"><span class="tag">Finding</span> Pack your sequences: padding to the maximum wasted most of the work.</p>
+        <p>Padding every paragraph to 1,024 tokens meant 84&ndash;86% of processed tokens were padding. At 8 GPUs, packing delivered
+        <b>7.9&times;</b> (GPT-2 Small) and <b>6.4&times;</b> (TinyLlama) the useful tokens per second, and ran at about the speed of
+        synthetic fixed-length data (1.09&times; and 1.03&times;). Padding each batch only to its longest paragraph recovered far
+        less (2.1&times; and 1.2&times;). Grouping similar lengths cut padding further but, at 8 GPUs, added at most 3% more, because the GPU with
+        the longest batch became the straggler: the busiest GPU handled 2.2&ndash;2.3&times; the average tokens.</p></div>
+      <div id="rtCompare"></div>
+      <noscript><p>The interactive comparison needs JavaScript. All conditions are in <a href="studies.html#s7-real-text">Part 3</a>.</p></noscript>
+    </div>
+    <details class="nerd-block"><summary>How this was measured, and what it cannot show</summary>
+      <ul class="sl-notes">
+        <li>WikiText-103 at a pinned revision; GPT-2 Small 8 &times; 1,024 and TinyLlama-1.1B 4 &times; 1,024 tokens per GPU per step; L40S only. Each condition is 3 trials; intervals are refreshed from the cohort-aware trial summary.</li>
+        <li>Multiples and their 95% CIs are the same controlled contrasts (against padding to max, same GPU count) used in Part 3 and ranked in Part 4.</li>
+        <li>Throughput counts only real tokens. This is a throughput study, not a convergence study: packing lets attention cross paragraph boundaries unless masked per document, which can change what the model learns.</li>
+        <li>The large multiples reflect how short WikiText paragraphs are relative to 1,024 tokens; data closer to the window length would gain less.</li>
+        <li>Uneven batches make step times and trial-to-trial throughput vary, so several of these runs fail the step-jitter and trial-agreement health checks in Part 5. That is the effect being measured, not a fault in the runs.</li>
+      </ul>
+    </details>
+    <p class="xl-row"><span class="xl-k">Go further</span>
+      <a class="xl-link" href="studies.html#s7-real-text">S7 · Real text: every condition (Part 3) &rarr;</a>
+      <a class="xl-link" href="recommendations.html#mode=training&amp;size=1b&amp;hardware=l40s&amp;gpus=8&amp;priority=throughput">See it ranked against other levers (Part 4) &rarr;</a>
+      <a class="xl-link" href="diagnostics.html#study=s7-real-text">Hardware diagnostics for these runs (Part 5) &rarr;</a></p>
+  </section>
+
   <section id="batching">
-    <p class="section-kicker">Question 6</p>
+    <p class="section-kicker">Serving &middot; many users at once</p>
     <h2>What's the best way to serve many people at once?</h2>
     <p class="section-intro">
       When a chip is answering requests (for example, generating text for users), it can either handle
@@ -936,192 +1044,32 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
     </div>
   </section>
 
-  <section id="power">
-    <p class="section-kicker">Question 7</p>
-    <h2>Does any of this actually save electricity?</h2>
+  <section id="inference-parallelization">
+    <p class="section-kicker">Serving &middot; several chips</p>
+    <h2>More chips per model, or more copies of the model?</h2>
     <p class="section-intro">
-      Everything so far has been about speed. But chips draw real electricity while they work, and
-      a faster chip isn't automatically a more efficient one &mdash; it might just be drawing more
-      power to get there. This section checks whether the speed wins above also turned into using
-      less electricity per finished piece of work, using the project's own power-meter readings
-      taken directly off each chip during the tests (not estimates).
+      Batching and compact number formats change how one copy of a model serves requests. The next choice is how to spend a
+      fixed set of GPUs: shard each copy across several of them (tensor parallelism, <b>TP</b>), or run more independent copies
+      (<b>replicas</b>) behind a load balancer. These runs keep the node's GPU budget fixed and change only that split, across
+      short and long prompts and 1&ndash;8 concurrent requests.
     </p>
-    <div class="chart-grid">
-      <div class="chart-panel">
-        <p class="chart-title">Text-generation model &mdash; energy efficiency</p>
-        <p class="chart-sub">Most exact &rarr; most compact number format &middot; electricity used per finished piece of work, relative to the most exact format</p>
-        <div id="chartEnergyGpt2"></div>
-      </div>
-      <div class="chart-panel">
-        <p class="chart-title">Text-classification model &mdash; energy efficiency</p>
-        <p class="chart-sub">Same comparison &middot; electricity used per finished piece of work, relative to the most exact format</p>
-        <div id="chartEnergyDistilbert"></div>
-      </div>
+    <div id="servingLayouts">
+      <div id="slDiagram"></div>
+      <div class="finding-card"><p class="headline"><span class="tag">Finding</span> Small models: more copies. A 7B model: shard a little, and choose by what you optimise.</p>
+        <p>For TinyLlama-1.1B, which fits on one GPU, single-GPU replicas gave the highest throughput at every measured load on both
+        H100 and L40S. They were not best at everything on L40S: two-GPU replicas gave a faster first token with one request in
+        flight, and used less energy per token with eight. For Qwen2.5-7B on eight L40S, two-way sharding (TP2 &times; 4) had the
+        highest or tied-highest throughput, while four-way sharding (TP4 &times; 2) used 22&ndash;28% less energy per token at
+        4&ndash;8 concurrent requests. Sharding across all GPUs in one engine was never best for throughput.</p></div>
+      <div class="sl-answers" id="slAnswers"></div>
+      <div id="slMatrix"></div>
+      <div class="sl-detail" id="slDetail" aria-live="polite"></div>
+      <noscript><p>The interactive comparison needs JavaScript. Every condition is listed in <a href="studies.html#qwen-layouts">Part 3</a>.</p></noscript>
     </div>
-    <div class="finding-card">
-      <p class="headline"><span class="tag">Finding</span> Compact number formats save even more electricity than they save time</p>
-      <p>
-        For the text-classification model, the most compact number format used about 17.5 times
-        less electricity per finished piece of work than the most exact format &mdash; noticeably more
-        than its 5.3&times; speed gain from earlier, because the chip also draws a bit less power per
-        second while working in the compact format. Same free upgrade, extra payoff.
-      </p>
-    </div>
-
-    <div class="chart-grid">
-      <div class="chart-panel">
-        <p class="chart-title">Text-classification model &mdash; total electricity draw</p>
-        <p class="chart-sub">1, 2, and 4 chips working together &middot; watts drawn in total, not per chip</p>
-        <div id="chartPowerScaling"></div>
-      </div>
-      <div class="chart-panel">
-        <p class="chart-title">Text-classification model &mdash; electricity per finished job</p>
-        <p class="chart-sub">Same test &middot; efficiency relative to using 1 chip &middot; higher is better</p>
-        <div id="chartEnergyScaling"></div>
-      </div>
-    </div>
-    <div class="finding-card">
-      <p class="headline"><span class="tag">Finding</span> More chips drew more power, but finished the job so much faster that total electricity use per job went down</p>
-      <p>
-        Going from 1 chip to 4 roughly tripled the total power being drawn (625 &rarr; 1,961 watts,
-        not a full 4&times;, since each individual chip also settled into a slightly lower power draw
-        once shared across more of them). But because the job finished so much faster, the total
-        electricity spent per finished job actually dropped by more than half. Adding chips wasn't
-        just a speed win here &mdash; it was an efficiency win too.
-      </p>
-    </div>
-
-    <div class="chart-grid">
-      <div class="chart-panel" style="grid-column: 1 / -1;">
-        <p class="chart-title">Serving requests in groups &mdash; energy per 1,000 responses</p>
-        <p class="chart-sub">Text-generation model, one chip &middot; efficiency relative to serving one request at a time &middot; higher is better</p>
-        <div id="chartEnergyBatching"></div>
-      </div>
-    </div>
-    <div class="finding-card">
-      <p class="headline"><span class="tag">Finding</span> Grouping requests together was the single biggest electricity saver in the whole study</p>
-      <p>
-        The chip only drew about 14% more power when busy serving 32 requests at once compared to
-        serving one at a time (132 &rarr; 150 watts) &mdash; but because it got through so much more
-        work in that time, the electricity cost per individual response dropped by about 95%. If
-        you're running a service for many people, this is the highest-leverage change measured in
-        this entire project, for either speed or electricity use.
-      </p>
-      <p class="note">Power and energy figures use the project's "measured-region" telemetry &mdash; power draw sampled directly from the chip during the timed portion of each run, excluding warm-up and shutdown. Full-window estimates are excluded from these figures.</p>
-      <a class="see-stats" href="#nerd-power">Supporting evidence: watts, joules &amp; energy-per-token by condition &rarr;</a>
-    </div>
-  </section>
-
-  <section id="lowbit">
-    <p class="section-kicker">Question 8</p>
-    <h2>Does all this still hold for a real, modern 7-billion-parameter chat model?</h2>
-    <p class="section-intro">
-      Everything above uses two small, easy-to-train models (GPT-2 Small and DistilBERT) so that many
-      conditions could be tested quickly. This section checks whether the same patterns hold up on a
-      much larger, more realistic model &mdash; Qwen2.5-7B-Instruct, a real instruction-tuned chat model
-      &mdash; using a fresh batch of tests run on the premium chip (H100) on 26&ndash;27 September 2026.
-    </p>
-    <div class="chart-grid">
-      <div class="chart-panel">
-        <p class="chart-title">Serving speed, by number format</p>
-        <p class="chart-sub">Qwen2.5-7B-Instruct, 8 requests grouped together &middot; higher is better</p>
-        <div id="chartLowbitSpeed"></div>
-      </div>
-      <div class="chart-panel">
-        <p class="chart-title">Memory used, by number format</p>
-        <p class="chart-sub">Same test &middot; peak memory per chip &middot; lower is better</p>
-        <div id="chartLowbitMemory"></div>
-      </div>
-    </div>
-    <div class="finding-card">
-      <p class="headline"><span class="tag">Finding</span> Compact 4-bit formats cut memory by more than half, and two of them are faster, not slower</p>
-      <p>
-        Two 4-bit formats (AWQ and GPTQ) served requests 8&ndash;12% faster than the uncompressed BF16
-        control while needing well under half the memory (about 6.7 GB peak vs. 15.7 GB). A third format
-        (NF4, bitsandbytes) used a similar amount of memory but ran nearly 3&times; slower, so the
-        memory-vs-speed trade-off depends heavily on which compact format you pick &mdash; it isn't
-        automatic. All three stayed within roughly 8&ndash;13% of BF16's answer quality (measured as
-        perplexity on held-out text; smaller deltas are better).
-      </p>
-      <p class="note">Batch of 8 requests, H100, 6 trials per format. Quality deltas use a follow-up, higher-trial-count re-run (E270&ndash;E273) for tighter statistics.</p>
-    </div>
-    <div class="chart-grid">
-      <div class="chart-panel" style="grid-column: 1 / -1;">
-        <p class="chart-title">Time to first word, by prompt length</p>
-        <p class="chart-sub">Qwen2.5-7B-Instruct, BF16, H100 &middot; real multi-thousand-word prompts &middot; lower is better</p>
-        <div id="chartLongContext"></div>
-      </div>
-    </div>
-    <div class="finding-card">
-      <p class="headline"><span class="tag">Finding</span> Longer prompts take proportionally longer to start responding, with no nasty surprises</p>
-      <p>
-        Doubling the prompt length from about 4,000 to about 8,000 tokens roughly doubled the wait
-        before the first word of the reply appeared (96ms &rarr; 200ms) &mdash; a clean, predictable
-        relationship rather than a cliff. For a chat application, even the longest prompt tested here
-        still starts responding in well under a quarter of a second.
-      </p>
-    </div>
-    <div class="chart-grid">
-      <div class="chart-panel" style="grid-column: 1 / -1;">
-        <p class="chart-title">Training speed by splitting method, at 7B-model scale</p>
-        <p class="chart-sub">Qwen2.5-7B-Instruct training &middot; higher is better</p>
-        <div id="chartSharding"></div>
-      </div>
-    </div>
-    <div class="finding-card">
-      <p class="headline"><span class="tag">Finding</span> The "memory-smart" splitting method's advantage gets bigger, not smaller, on a real 7B model</p>
-      <p>
-        On the two small models earlier in this report, the memory-smart method (FSDP) was roughly on
-        par with or modestly ahead of the alternative (DeepSpeed ZeRO-3). At 7B-model scale the gap
-        widened substantially: FSDP was about 1.8&times; faster with 2 chips and about 2.1&times; faster
-        with 4 chips &mdash; while also using less memory per chip in both cases. For a model this size,
-        the choice of splitting method matters considerably more than it did for the smaller models.
-      </p>
-      <p class="note">3 trials per condition. These are short training runs focused on infrastructure performance (throughput, memory), not on producing a converged, high-quality model, so no accuracy/quality figures are reported for this comparison.</p>
-    </div>
-    <div class="finding-card">
-      <p class="headline"><span class="tag">Finding</span> At 7B scale, the splitting method decides whether the model comfortably fits &mdash; or barely does</p>
-      <p>
-        The earlier memory-tuning tests in this report (batch size, gradient accumulation, activation
-        checkpointing) were only ever run on GPT-2 Small and DistilBERT &mdash; neither is large enough to
-        seriously test a chip's 80GB capacity. This 7B model is. With 2 chips, the memory-smart method
-        (FSDP) used 62.1GB per chip, comfortable headroom, while the deepest-sharding alternative
-        (DeepSpeed ZeRO-3) used 77.4GB &mdash; within about 3GB of the H100's ceiling. With 4 chips both
-        methods have far more room (42.7GB and 50.8GB). So this project's small-model memory studies
-        don't directly cover a model this size, but this strategy comparison stands in for that question
-        at 7B scale: the splitting method is what keeps the model safely inside memory, not just faster.
-      </p>
-      <p class="note">Same runs as the finding above (E252&ndash;E255, 3 trials per condition).</p>
-    </div>
-    <div class="finding-card">
-      <p class="headline"><span class="tag">Still coming</span> A few things this new evidence doesn't cover yet</p>
-      <p>
-        A third splitting method (full-copy/DDP) was added to this same 7B comparison but still
-        hasn't produced results, so it isn't included above. As with the rest of this report, the
-        budget chip (L40S) has no equivalent tests yet for this 7B model. The project's summary
-        pipeline has since been re-run (2026-09-27), so the coverage numbers elsewhere on this page
-        now include this batch, plus a further wave of quality-robustness, capacity-probe, and
-        DistilBERT energy re-validation conditions, in full.
-      </p>
-    </div>
-    <p class="note" style="padding: 0 4px;">
-      <a class="see-stats" href="#nerd-lowbit">Supporting evidence: exact figures, sample sizes &amp; source runs &rarr;</a>
-    </p>
-  </section>
-
-<!-- LIVE_INFERENCE_START -->
-<section id="inference-parallelization">
-<p class="section-kicker">Serving across several chips</p>
-<h2>Should a serving model use more chips, or more replicas?</h2>
-<p class="section-intro">Batching and compact formats change how one model serves requests. The next question is how to share a fixed set of chips: split each model across several chips, or run more independent copies? These comparisons hold the node GPU budget fixed and split it between model shards and independent serving replicas. TinyLlama favoured single-GPU replicas; Qwen7B favoured TP2 throughput, with a demand-dependent energy trade-off.</p>
-<div class="finding-card"><p class="headline"><span class="tag">Finding</span> The best serving layout depends on the model and demand</p>
-<p>TinyLlama favoured single-GPU replicas. Qwen7B TP2 and TP4 had nearly equal throughput at concurrency 1; TP2 used less energy per output token. At concurrency 8, TP2 led throughput while TP4 used less energy per output token.</p></div>
-<details class="nerd-block"><summary>Study design and measurement scope</summary>
+    <!-- LIVE_INFERENCE_START -->
+<details class="nerd-block" id="serving-conditions"><summary>Every serving condition: trial ranges and source runs</summary>
 <p>TP2 × DP4 means four replicas, each spread over two GPUs. All results below use BF16, 128 fixed output tokens and the recorded serving runtime. Acceptance trials are excluded. Values are means across independent trials; throughput ranges show minimum–maximum across trials. p95 values are means of within-trial percentiles.</p>
-<p><a href="index.html">Browse every condition and its platform status →</a></p>
-<p><strong>Study design:</strong> the concurrency-two extension is a <strong>follow-up motivated by observed results</strong>, planned on 21 October 2026 after E763/E764 and E767/E768. It is distinct from the original experiment plan; only collected performance trials appear below.</p>
-</details>
-<p class="section-intro">Compare layouts within each model, platform, prompt length and demand level. Open a condition below for throughput, first-token delay, energy and source runs.</p>
+<p><strong>Study design:</strong> the concurrency-two extension is a <strong>follow-up motivated by observed results</strong> (E763/E764 and E767/E768), distinct from the original experiment plan; only collected performance trials appear below. <a href="index.html">Browse every condition and its platform status →</a></p>
 <details class="inference-condition"><summary>Qwen2.5-7B-Instruct · L40S · prompt 128 · concurrency 8</summary>
 <div class="live-chart" role="group" aria-label="Output throughput by layout">
 <div class="live-bar-row" data-layout="tp1_dp8"><span>tp1_dp8</span><div class="live-bar-track"><div class="live-bar" style="width:61.65%"></div></div><strong>376.2 tok/s</strong></div>
@@ -1256,10 +1204,226 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
 <tr><td>tp4_dp2</td><td>3</td><td>714.1<br><small>712.3–715.9</small></td><td>116.4</td><td>11.05</td><td>1.15</td><td>E736@l40s</td></tr>
 <tr><td>tp8</td><td>3</td><td>623.5<br><small>617.4–630.4</small></td><td>249.6</td><td>12.67</td><td>1.26</td><td>E737@l40s</td></tr>
 </tbody></table></div></details>
-<h3>What these comparisons can establish</h3>
-<p>Qwen7B TP2 and TP4 had nearly equal throughput at concurrency 1; TP2 used less energy per output token. At concurrency 8, TP2 led throughput while TP4 used less energy per output token. Only collected performance conditions appear here; configured follow-ups remain in the catalog.</p>
 <p>Energy is integrated across all allocated GPUs over the measured region. Memory totals reflect vLLM cache reservation and do not isolate model weights. Request timestamps exclude HTTP/network and some parent-router overhead. Synthetic closed rounds do not establish production queueing or an SLO. No direct NVLink/PCIe traffic attribution is available. Cross-platform comparisons require matched controls.</p>
-</section><!-- LIVE_INFERENCE_END -->
+</details><!-- LIVE_INFERENCE_END -->
+    <details class="nerd-block"><summary>How this was measured, and what it cannot show</summary>
+      <ul class="sl-notes">
+        <li>BF16 weights, 128 fixed output tokens, vLLM serving runtime as recorded. Each value is the mean of 3 independent trials; p95 values are means of within-trial percentiles. Acceptance trials are excluded.</li>
+        <li>Leads under 3% are shown as ties: no confidence intervals are computed for these serving metrics.</li>
+        <li>Energy is integrated across all allocated GPUs over the measured region, so idle replicas count.</li>
+        <li>Request timings exclude HTTP/network and some router overhead. Synthetic closed-loop rounds do not establish production queueing or an SLO.</li>
+        <li>No NVLink/PCIe traffic attribution is available. H100 and L40S used different GPU counts (4 and 8) and are not directly comparable.</li>
+        <li>The concurrency-2 runs (E771/E772) are a follow-up motivated by E763/E764 and E767/E768, not part of the original plan.</li>
+      </ul>
+    </details>
+    <p class="xl-row"><span class="xl-k">Go further</span>
+      <a class="xl-link" href="studies.html#qwen-layouts">Qwen2.5-7B layouts, concurrency and goodput (Part 3) &rarr;</a>
+      <a class="xl-link" href="studies.html#tinyllama-layouts">TinyLlama layouts (Part 3) &rarr;</a>
+      <a class="xl-link" href="recommendations.html#mode=inference&amp;size=7b&amp;hardware=l40s&amp;gpus=8&amp;priority=throughput&amp;prompt=1280&amp;concurrency=8">Rank layouts for your own load (Part 4) &rarr;</a></p>
+  </section>
+
+  <section id="hardware">
+    <p class="section-kicker">Hardware &middot; premium or budget</p>
+    <h2>Premium chip or budget chip?</h2>
+    <p class="section-intro">
+      The project compared NVIDIA's premium H100 chip against the more affordable L40S chip, using
+      identical jobs on both, so the comparison is apples-to-apples.
+    </p>
+    <div class="chart-grid">
+      <div class="chart-panel" style="grid-column: 1 / -1;">
+        <p class="chart-title">How much faster was the premium chip?</p>
+        <p class="chart-sub">Same job on both chips &middot; right of the line = premium chip faster &middot; left of the line = budget chip faster</p>
+        <div id="chartHardware"></div>
+      </div>
+    </div>
+    <div class="finding-card">
+      <p class="headline"><span class="tag">Finding</span> The premium chip's advantage depends heavily on the job</p>
+      <p>
+        For training, the premium chip was consistently and clearly faster &mdash; about 2.4&ndash;2.7 times.
+        But for simple, one-request-at-a-time use (generating text or classifying a sentence), the gap
+        nearly vanished: the two chips tied on text generation, and the budget chip was actually 14%
+        <em>faster</em> than the premium one for text classification in this test. If your main job is
+        training models, the premium chip earns its price. If your main job is serving individual
+        requests, the budget chip may be a smarter buy than its price tag suggests.
+      </p>
+      <p class="note">Based on 4 matched training/inference pairs across two model types, both chips.</p>
+      <a class="see-stats" href="#nerd-hardware">Supporting evidence: raw H100 vs. L40S condition data &rarr;</a>
+    </div>
+  </section>
+
+  <section id="power">
+    <p class="section-kicker">Energy</p>
+    <h2>Does any of this actually save electricity?</h2>
+    <p class="section-intro">
+      Everything so far has been about speed. But chips draw real electricity while they work, and
+      a faster chip isn't automatically a more efficient one &mdash; it might just be drawing more
+      power to get there. This section checks whether the speed wins above also turned into using
+      less electricity per finished piece of work, using the project's own power-meter readings
+      taken directly off each chip during the tests (not estimates).
+    </p>
+    <div class="chart-grid">
+      <div class="chart-panel">
+        <p class="chart-title">Text-generation model &mdash; energy efficiency</p>
+        <p class="chart-sub">Most exact &rarr; most compact number format &middot; electricity used per finished piece of work, relative to the most exact format</p>
+        <div id="chartEnergyGpt2"></div>
+      </div>
+      <div class="chart-panel">
+        <p class="chart-title">Text-classification model &mdash; energy efficiency</p>
+        <p class="chart-sub">Same comparison &middot; electricity used per finished piece of work, relative to the most exact format</p>
+        <div id="chartEnergyDistilbert"></div>
+      </div>
+    </div>
+    <div class="finding-card">
+      <p class="headline"><span class="tag">Finding</span> Compact number formats save even more electricity than they save time</p>
+      <p>
+        For the text-classification model, the most compact number format used about 17.5 times
+        less electricity per finished piece of work than the most exact format &mdash; noticeably more
+        than its 5.3&times; speed gain from earlier, because the chip also draws a bit less power per
+        second while working in the compact format. Same free upgrade, extra payoff.
+      </p>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-panel">
+        <p class="chart-title">Text-classification model &mdash; total electricity draw</p>
+        <p class="chart-sub">1, 2, and 4 chips working together &middot; watts drawn in total, not per chip</p>
+        <div id="chartPowerScaling"></div>
+      </div>
+      <div class="chart-panel">
+        <p class="chart-title">Text-classification model &mdash; electricity per finished job</p>
+        <p class="chart-sub">Same test &middot; efficiency relative to using 1 chip &middot; higher is better</p>
+        <div id="chartEnergyScaling"></div>
+      </div>
+    </div>
+    <div class="finding-card">
+      <p class="headline"><span class="tag">Finding</span> More chips drew more power, but finished the job so much faster that total electricity use per job went down</p>
+      <p>
+        Going from 1 chip to 4 roughly tripled the total power being drawn (625 &rarr; 1,961 watts,
+        not a full 4&times;, since each individual chip also settled into a slightly lower power draw
+        once shared across more of them). But because the job finished so much faster, the total
+        electricity spent per finished job actually dropped by more than half. Adding chips wasn't
+        just a speed win here &mdash; it was an efficiency win too.
+      </p>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-panel" style="grid-column: 1 / -1;">
+        <p class="chart-title">Serving requests in groups &mdash; energy per 1,000 responses</p>
+        <p class="chart-sub">Text-generation model, one chip &middot; efficiency relative to serving one request at a time &middot; higher is better</p>
+        <div id="chartEnergyBatching"></div>
+      </div>
+    </div>
+    <div class="finding-card">
+      <p class="headline"><span class="tag">Finding</span> Grouping requests together was the single biggest electricity saver in the whole study</p>
+      <p>
+        The chip only drew about 14% more power when busy serving 32 requests at once compared to
+        serving one at a time (132 &rarr; 150 watts) &mdash; but because it got through so much more
+        work in that time, the electricity cost per individual response dropped by about 95%. If
+        you're running a service for many people, this is the highest-leverage change measured in
+        this entire project, for either speed or electricity use.
+      </p>
+      <p class="note">Power and energy figures use the project's "measured-region" telemetry &mdash; power draw sampled directly from the chip during the timed portion of each run, excluding warm-up and shutdown. Full-window estimates are excluded from these figures.</p>
+      <a class="see-stats" href="#nerd-power">Supporting evidence: watts, joules &amp; energy-per-token by condition &rarr;</a>
+    </div>
+    <p class="xl-row"><a class="xl-link" href="diagnostics.html">Per-condition power draw, temperatures and clocks are in Part 5 &middot; Diagnostics &rarr;</a></p>
+  </section>
+
+  <section id="lowbit">
+    <p class="section-kicker">A real 7B model</p>
+    <h2>Does all this still hold for a real, modern 7-billion-parameter chat model?</h2>
+    <p class="section-intro">
+      Most of the comparisons above use small, quick-to-train models (DistilBERT, GPT-2 Small, TinyLlama) so that many
+      conditions could be tested. This section checks whether the same patterns hold up on a
+      much larger, more realistic model &mdash; Qwen2.5-7B-Instruct, a real instruction-tuned chat model
+      &mdash; on the premium chip (H100).
+    </p>
+    <div class="chart-grid">
+      <div class="chart-panel">
+        <p class="chart-title">Serving speed, by number format</p>
+        <p class="chart-sub">Qwen2.5-7B-Instruct, 8 requests grouped together &middot; higher is better</p>
+        <div id="chartLowbitSpeed"></div>
+      </div>
+      <div class="chart-panel">
+        <p class="chart-title">Memory used, by number format</p>
+        <p class="chart-sub">Same test &middot; peak memory per chip &middot; lower is better</p>
+        <div id="chartLowbitMemory"></div>
+      </div>
+    </div>
+    <div class="finding-card">
+      <p class="headline"><span class="tag">Finding</span> Compact 4-bit formats cut memory by more than half, and two of them are faster, not slower</p>
+      <p>
+        Two 4-bit formats (AWQ and GPTQ) served requests 8&ndash;12% faster than the uncompressed BF16
+        control while needing well under half the memory (about 6.7 GB peak vs. 15.7 GB). A third format
+        (NF4, bitsandbytes) used a similar amount of memory but ran nearly 3&times; slower, so the
+        memory-vs-speed trade-off depends heavily on which compact format you pick &mdash; it isn't
+        automatic. All three stayed within roughly 8&ndash;13% of BF16's answer quality (measured as
+        perplexity on held-out text; smaller deltas are better).
+      </p>
+      <p class="note">Batch of 8 requests, H100, 6 trials per format. Quality deltas use a follow-up, higher-trial-count re-run (E270&ndash;E273) for tighter statistics.</p>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-panel" style="grid-column: 1 / -1;">
+        <p class="chart-title">Time to first word, by prompt length</p>
+        <p class="chart-sub">Qwen2.5-7B-Instruct, BF16, H100 &middot; real multi-thousand-word prompts &middot; lower is better</p>
+        <div id="chartLongContext"></div>
+      </div>
+    </div>
+    <div class="finding-card">
+      <p class="headline"><span class="tag">Finding</span> Longer prompts take proportionally longer to start responding, with no nasty surprises</p>
+      <p>
+        Doubling the prompt length from about 4,000 to about 8,000 tokens roughly doubled the wait
+        before the first word of the reply appeared (96ms &rarr; 200ms) &mdash; a clean, predictable
+        relationship rather than a cliff. For a chat application, even the longest prompt tested here
+        still starts responding in well under a quarter of a second.
+      </p>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-panel" style="grid-column: 1 / -1;">
+        <p class="chart-title">Training speed by splitting method, at 7B-model scale</p>
+        <p class="chart-sub">Qwen2.5-7B-Instruct training &middot; higher is better</p>
+        <div id="chartSharding"></div>
+      </div>
+    </div>
+    <div class="finding-card">
+      <p class="headline"><span class="tag">Finding</span> The "memory-smart" splitting method's advantage gets bigger, not smaller, on a real 7B model</p>
+      <p>
+        On the two small models earlier in this report, the memory-smart method (FSDP) was roughly on
+        par with or modestly ahead of the alternative (DeepSpeed ZeRO-3). At 7B-model scale the gap
+        widened substantially: FSDP was about 1.8&times; faster with 2 chips and about 2.1&times; faster
+        with 4 chips &mdash; while also using less memory per chip in both cases. For a model this size,
+        the choice of splitting method matters considerably more than it did for the smaller models.
+      </p>
+      <p class="note">3 trials per condition. These are short training runs focused on infrastructure performance (throughput, memory), not on producing a converged, high-quality model, so no accuracy/quality figures are reported for this comparison.</p>
+    </div>
+    <div class="finding-card">
+      <p class="headline"><span class="tag">Finding</span> At 7B scale, the splitting method decides whether the model comfortably fits &mdash; or barely does</p>
+      <p>
+        The earlier memory-tuning tests in this report (batch size, gradient accumulation, activation
+        checkpointing) were only ever run on GPT-2 Small and DistilBERT &mdash; neither is large enough to
+        seriously test a chip's 80GB capacity. This 7B model is. With 2 chips, the memory-smart method
+        (FSDP) used 62.1GB per chip, comfortable headroom, while the deepest-sharding alternative
+        (DeepSpeed ZeRO-3) used 77.4GB &mdash; within about 3GB of the H100's ceiling. With 4 chips both
+        methods have far more room (42.7GB and 50.8GB). So this project's small-model memory studies
+        don't directly cover a model this size, but this strategy comparison stands in for that question
+        at 7B scale: the splitting method is what keeps the model safely inside memory, not just faster.
+      </p>
+      <p class="note">Same runs as the finding above (E252&ndash;E255, 3 trials per condition).</p>
+    </div>
+    <div class="finding-card">
+      <p class="headline"><span class="tag">Still coming</span> A few things these 7B runs don't cover yet</p>
+      <p>
+        A third splitting method (full-copy/DDP) was added to this same 7B comparison but still
+        hasn't produced results, so it isn't included above. As with the rest of this report, the
+        budget chip (L40S) has no equivalent tests yet for this 7B model. The project's summary
+        pipeline has since been re-run (2026-09-27), so the coverage numbers elsewhere on this page
+        now include this batch, plus a further wave of quality-robustness, capacity-probe, and
+        DistilBERT energy re-validation conditions, in full.
+      </p>
+    </div>
+    <p class="note" style="padding: 0 4px;">
+      <a class="see-stats" href="#nerd-lowbit">Supporting evidence: exact figures, sample sizes &amp; source runs &rarr;</a>
+    </p>
+  </section>
 
   <section id="recommendations">
     <p class="section-kicker">Putting it together</p>
@@ -1277,6 +1441,9 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
       <div class="item"><b>Turn on the free, low-risk switches.</b> Pinned memory loading and activation checkpointing (memory-saving pause points) each cost little and help when you're memory-constrained.</div>
       <div class="item"><b>Check energy as well as speed.</b> Compact number formats and batching improved both speed and energy efficiency in those studies. The serving-layout comparisons show a trade-off: Qwen7B TP2 led throughput at concurrency 8, while TP4 used less energy per output token.</div>
     </div>
+    <p class="xl-row" style="margin-top:16px"><span class="xl-k">Go further</span>
+      <a class="xl-link" href="recommendations.html">Rank these levers for your own model, GPU and GPU count (Part 4) &rarr;</a>
+      <a class="xl-link" href="diagnostics.html">Check the hardware behind every result: power, memory, thermals (Part 5) &rarr;</a></p>
   </section>
 
   <section id="nerds">
@@ -1432,7 +1599,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
     </div>
 
     <div class="nerd-block" id="nerd-tinyllama-weak-scaling">
-      <h3>RQ1 &middot; TinyLlama weak scaling (H100 1 October, L40S 30 September)</h3>
+      <h3>RQ1 &middot; TinyLlama weak scaling (H100 and L40S)</h3>
       <p class="nerd-method">
         Same-size-per-chip (weak) scaling: per-GPU batch held constant (8 on H100, 2 on L40S) while
         GPU count and global batch grow together. This pipeline's weak-scaling efficiency is baseline
@@ -1521,7 +1688,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
     </div>
 
     <div class="nerd-block" id="nerd-tinyllama-strategy">
-      <h3>RQ2 &middot; TinyLlama strategy sweep (30 September)</h3>
+      <h3>RQ2 &middot; TinyLlama strategy sweep</h3>
       <p class="nerd-method">
         These two charts hold H100, two GPUs, BF16, model revision, 1,024-token sequence and
         per-GPU batch 8 constant while the distributed strategy changes. Higher throughput and
@@ -1811,15 +1978,13 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
       <h3>How complete is this picture?</h3>
       <p>
         This page is built from <b id="coverageCompleted">747</b> completed tests out of
-        <b id="coverageTotal">817</b> planned (<b id="coveragePct">91%</b>), including the TinyLlama
-        strategy sweep and weak-scaling wave above.
+        <b id="coverageTotal">817</b> planned (<b id="coveragePct">91%</b>).
       </p>
       <div class="bar-wrap"><div class="bar-fill" id="coverageBar" style="width:0%"></div></div>
       <p>
         Coverage includes all checked-in conditions, including acceptance and configured follow-ups.
-        Completion on one platform does not imply completion on the other. The current inference
-        tables above use collected performance trials only; earlier research-question sections
-        retain the limitations and dates stated alongside them.
+        Completion on one platform does not imply completion on the other. Serving-layout tables use
+        collected performance trials only, and each section states its own limitations.
       </p>
     </div>
     <div class="prev-part">
@@ -1830,9 +1995,10 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
       <a class="np-cta" href="index.html">&larr; Browse every experiment</a>
     </div>
     <p class="fineprint">
-      Generated from the project's own recorded test results (<code>results/analysis/</code>) as a
-      plain-language companion to the full technical dashboard. Figures are rounded for readability;
-      see the technical dashboard for exact values, confidence intervals, and every individual test.
+      A plain-language retelling of the project's results. The catalog data, drawer details and serving-condition
+      tables are refreshed from checksum-verified raw evidence by <code>scripts/update_dashboard_results.py</code>;
+      the real-text and serving-layout sections render from the same evidence as Parts 3&ndash;4. Figures are rounded
+      for readability; Part 3 has exact values and confidence intervals.
     </p>
   </div>
 </footer>
@@ -1849,7 +2015,28 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
   <div class="drawer-body" id="drawerBody"></div>
 </aside>
 
+<script src="diagnostics-index.js"></script>
+<script src="links.js"></script>
+<script src="recommendations-data.js"></script>
+<script src="serving-layouts.js" defer></script>
+<script src="real-text.js" defer></script>
 <script>
+if ((typeof XL !== "undefined" && XL)) XL.injectStyles();
+
+/* Cross-page links (links.js): diagnostics per platform, catalog and studies. */
+function xlPlatformLinks(eid, plat) {
+  if (!(typeof XL !== "undefined" && XL) || !XL.hasDiag(eid, plat)) return "";
+  var f = XL.flags(eid, plat);
+  return '<p class="xl-row"><a class="xl-link" href="' + XL.diag(eid, plat) + '">Hardware diagnostics (power, memory, thermals) \u2192</a>' +
+    f.map(function (x) { return '<span class="xl-flag">\u26a0 ' + XL.esc(XL.checkLabel(x)) + "</span>"; }).join("") + "</p>";
+}
+function xlExpLinks(eid, opts) {
+  if (!(typeof XL !== "undefined" && XL)) return "";
+  var parts = [];
+  if (opts && opts.catalog) parts.push('<a class="xl-link" href="' + XL.catalog(eid) + '">Catalog entry \u2192</a>');
+  XL.studiesFor(eid).forEach(function (sid) { parts.push('<a class="xl-link" href="' + XL.study(sid) + '">' + XL.esc(XL.studyTitle(sid)) + "</a>"); });
+  return parts.length ? '<p class="xl-row"><span class="xl-k">See also</span>' + parts.join("") + "</p>" : "";
+}
 (function () {
   "use strict";
 
@@ -1937,8 +2124,9 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
       if (pd.energy_status && pd.energy_status !== 'sufficient') {
         lines.push('<div class="exp-note">Energy telemetry: ' + pd.energy_status.replace(/_/g, ' ') + '</div>');
       }
-      lines.push('</div></div>');
+      lines.push('</div>' + xlPlatformLinks(base, plat) + '</div>');
     });
+    lines.push(xlExpLinks(base, { catalog: true }));
 
     lines.push('</div>');
     return lines.join('');
