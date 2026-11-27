@@ -13,7 +13,7 @@ from verify_hardware_energy_revalidation import EXPECTED_REFERENCES, REQUIRED_TR
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "dashboard" / "experiments-data.json"
-PAGE = ROOT / "dashboard" / "index.html"
+PAGE = ROOT / "dashboard" / "catalog.html"
 TRACKER = ROOT / "results" / "processed" / "experiment_tracker.csv"
 TRIALS = ROOT / "results" / "processed" / "experiments.csv"
 RAW = ROOT / "results" / "raw" / "l40s"

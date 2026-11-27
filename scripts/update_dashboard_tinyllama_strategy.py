@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "dashboard" / "experiments-data.json"
 DETAILS = ROOT / "dashboard" / "experiment-details.json"
-CATALOG_PAGE = ROOT / "dashboard" / "index.html"
+CATALOG_PAGE = ROOT / "dashboard" / "catalog.html"
 FINDINGS_PAGE = ROOT / "dashboard" / "analysis.html"
 TRACKER = ROOT / "results" / "processed" / "experiment_tracker.csv"
 TRIALS = ROOT / "results" / "processed" / "experiments.csv"

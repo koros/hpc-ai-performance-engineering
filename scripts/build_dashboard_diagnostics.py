@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build dashboard/diagnostics-data.js and diagnostics-index.js (Part 5 · Diagnostics).
+"""Build dashboard/diagnostics-data.js and diagnostics-index.js (the Diagnostics page).
 
 Trial selection comes from results/plot_data/trial_level/current_performance_trials.json
 (latest cohort, analysis-eligible, performance role) so the page uses exactly the

@@ -1,6 +1,6 @@
-/* Part 2 · "Real text: padding and packing" — renders from RECO_DATA.realText (S7 condition
+/* Findings · "Real text: padding and packing" — renders from RECO_DATA.realText (S7 condition
  * rows, cohort-refreshed intervals) and the S7 contrasts (all_controlled_effects.csv), the same
- * evidence Part 3 shows and Part 4 ranks.
+ * evidence Studies shows and Recommendations ranks.
  */
 (function () {
   const root = document.getElementById('realText');

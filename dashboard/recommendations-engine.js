@@ -1,4 +1,4 @@
-/* Evidence-proximity recommendation engine (Part 4 · Recommendations).
+/* Evidence-proximity recommendation engine (Recommendations page).
  *
  * Pure functions, shared by recommendations.html and recommendations.test.cjs.
  * Nothing here predicts performance: it ranks *measured* contrasts by how close

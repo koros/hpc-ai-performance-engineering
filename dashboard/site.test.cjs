@@ -6,12 +6,12 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const root = __dirname;
-const catalog = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const catalog = fs.readFileSync(path.join(root, "catalog.html"), "utf8");
 const findings = fs.readFileSync(path.join(root, "analysis.html"), "utf8");
 
 for (const [name, html, other] of [
   ["catalog", catalog, "analysis.html"],
-  ["findings", findings, "index.html"],
+  ["findings", findings, "catalog.html"],
 ]) {
   assert.match(html, new RegExp(`href="${other}"`), `${name} must link to the other page`);
   assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="logo\.svg"\s*\/>/, `${name} must use the dashboard favicon`);

@@ -13,7 +13,7 @@
     index: IDX,
     esc,
     normPlatform,
-    catalog: eid => `index.html?q=${encodeURIComponent(eid)}`,
+    catalog: eid => `catalog.html?q=${encodeURIComponent(eid)}`,
     study: sid => `studies.html#${encodeURIComponent(sid)}`,
     studyTitle: sid => IDX.studyTitles[sid] || sid,
     /** diagnostics.html deep link: one condition (E-id + platform), an E-id, or any filter state. */

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Part 2 &middot; Analysis &amp; Findings &middot; HPC AI Performance Engineering</title>
+<title>Findings &middot; HPC AI Performance Engineering</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
@@ -647,12 +647,14 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
 <header class="hero">
   <div class="wrap">
     <p class="eyebrow">HPC AI Performance Engineering</p>
-    <nav class="part-nav" aria-label="Report sections">
-      <a class="part-pill" href="index.html">Part 1 &middot; Experiment Catalog</a>
-      <a class="part-pill active" href="analysis.html">Part 2 &middot; Analysis &amp; Findings</a>
-      <a class="part-pill" href="studies.html">Part 3 &middot; Detailed Studies</a>
-      <a class="part-pill" href="recommendations.html">Part 4 &middot; Recommendations</a>
-      <a class="part-pill" href="diagnostics.html">Part 5 &middot; Diagnostics</a>
+    <nav class="part-nav" aria-label="Site sections">
+      <a class="part-pill" href="index.html">Home</a>
+      <a class="part-pill" href="concepts.html">How it works</a>
+      <a class="part-pill active" href="analysis.html" aria-current="page">Findings</a>
+      <a class="part-pill" href="studies.html">Studies</a>
+      <a class="part-pill" href="recommendations.html">Recommendations</a>
+      <a class="part-pill" href="diagnostics.html">Diagnostics</a>
+      <a class="part-pill" href="catalog.html">Catalog</a>
     </nav>
     <h1>How well do these AI training chips really perform?</h1>
     <p class="lede">
@@ -994,21 +996,21 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
         less (2.1&times; and 1.2&times;). Grouping similar lengths cut padding further but, at 8 GPUs, added at most 3% more, because the GPU with
         the longest batch became the straggler: the busiest GPU handled 2.2&ndash;2.3&times; the average tokens.</p></div>
       <div id="rtCompare"></div>
-      <noscript><p>The interactive comparison needs JavaScript. All conditions are in <a href="studies.html#s7-real-text">Part 3</a>.</p></noscript>
+      <noscript><p>The interactive comparison needs JavaScript. All conditions are in <a href="studies.html#s7-real-text">Studies</a>.</p></noscript>
     </div>
     <details class="nerd-block"><summary>How this was measured, and what it cannot show</summary>
       <ul class="sl-notes">
         <li>WikiText-103 at a pinned revision; GPT-2 Small 8 &times; 1,024 and TinyLlama-1.1B 4 &times; 1,024 tokens per GPU per step; L40S only. Each condition is 3 trials; intervals are refreshed from the cohort-aware trial summary.</li>
-        <li>Multiples and their 95% CIs are the same controlled contrasts (against padding to max, same GPU count) used in Part 3 and ranked in Part 4.</li>
+        <li>Multiples and their 95% CIs are the same controlled contrasts (against padding to max, same GPU count) used in Studies and ranked in Recommendations.</li>
         <li>Throughput counts only real tokens. This is a throughput study, not a convergence study: packing lets attention cross paragraph boundaries unless masked per document, which can change what the model learns.</li>
         <li>The large multiples reflect how short WikiText paragraphs are relative to 1,024 tokens; data closer to the window length would gain less.</li>
-        <li>Uneven batches make step times and trial-to-trial throughput vary, so several of these runs fail the step-jitter and trial-agreement health checks in Part 5. That is the effect being measured, not a fault in the runs.</li>
+        <li>Uneven batches make step times and trial-to-trial throughput vary, so several of these runs fail the step-jitter and trial-agreement health checks in Diagnostics. That is the effect being measured, not a fault in the runs.</li>
       </ul>
     </details>
     <p class="xl-row"><span class="xl-k">Go further</span>
-      <a class="xl-link" href="studies.html#s7-real-text">S7 · Real text: every condition (Part 3) &rarr;</a>
-      <a class="xl-link" href="recommendations.html#mode=training&amp;size=1b&amp;hardware=l40s&amp;gpus=8&amp;priority=throughput">See it ranked against other levers (Part 4) &rarr;</a>
-      <a class="xl-link" href="diagnostics.html#study=s7-real-text">Hardware diagnostics for these runs (Part 5) &rarr;</a></p>
+      <a class="xl-link" href="studies.html#s7-real-text">S7 · Real text: every condition (Studies) &rarr;</a>
+      <a class="xl-link" href="recommendations.html#mode=training&amp;size=1b&amp;hardware=l40s&amp;gpus=8&amp;priority=throughput">See it ranked against other levers (Recommendations) &rarr;</a>
+      <a class="xl-link" href="diagnostics.html#study=s7-real-text">Hardware diagnostics for these runs (Diagnostics) &rarr;</a></p>
   </section>
 
   <section id="batching">
@@ -1064,12 +1066,12 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
       <div class="sl-answers" id="slAnswers"></div>
       <div id="slMatrix"></div>
       <div class="sl-detail" id="slDetail" aria-live="polite"></div>
-      <noscript><p>The interactive comparison needs JavaScript. Every condition is listed in <a href="studies.html#qwen-layouts">Part 3</a>.</p></noscript>
+      <noscript><p>The interactive comparison needs JavaScript. Every condition is listed in <a href="studies.html#qwen-layouts">Studies</a>.</p></noscript>
     </div>
     <!-- LIVE_INFERENCE_START -->
 <details class="nerd-block" id="serving-conditions"><summary>Every serving condition: trial ranges and source runs</summary>
 <p>TP2 × DP4 means four replicas, each spread over two GPUs. All results below use BF16, 128 fixed output tokens and the recorded serving runtime. Acceptance trials are excluded. Values are means across independent trials; throughput ranges show minimum–maximum across trials. p95 values are means of within-trial percentiles.</p>
-<p><strong>Study design:</strong> the concurrency-two extension is a <strong>follow-up motivated by observed results</strong> (E763/E764 and E767/E768), distinct from the original experiment plan; only collected performance trials appear below. <a href="index.html">Browse every condition and its platform status →</a></p>
+<p><strong>Study design:</strong> the concurrency-two extension is a <strong>follow-up motivated by observed results</strong> (E763/E764 and E767/E768), distinct from the original experiment plan; only collected performance trials appear below. <a href="catalog.html">Browse every condition and its platform status →</a></p>
 <details class="inference-condition"><summary>Qwen2.5-7B-Instruct · L40S · prompt 128 · concurrency 8</summary>
 <div class="live-chart" role="group" aria-label="Output throughput by layout">
 <div class="live-bar-row" data-layout="tp1_dp8"><span>tp1_dp8</span><div class="live-bar-track"><div class="live-bar" style="width:61.65%"></div></div><strong>376.2 tok/s</strong></div>
@@ -1217,9 +1219,9 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
       </ul>
     </details>
     <p class="xl-row"><span class="xl-k">Go further</span>
-      <a class="xl-link" href="studies.html#qwen-layouts">Qwen2.5-7B layouts, concurrency and goodput (Part 3) &rarr;</a>
-      <a class="xl-link" href="studies.html#tinyllama-layouts">TinyLlama layouts (Part 3) &rarr;</a>
-      <a class="xl-link" href="recommendations.html#mode=inference&amp;size=7b&amp;hardware=l40s&amp;gpus=8&amp;priority=throughput&amp;prompt=1280&amp;concurrency=8">Rank layouts for your own load (Part 4) &rarr;</a></p>
+      <a class="xl-link" href="studies.html#qwen-layouts">Qwen2.5-7B layouts, concurrency and goodput (Studies) &rarr;</a>
+      <a class="xl-link" href="studies.html#tinyllama-layouts">TinyLlama layouts (Studies) &rarr;</a>
+      <a class="xl-link" href="recommendations.html#mode=inference&amp;size=7b&amp;hardware=l40s&amp;gpus=8&amp;priority=throughput&amp;prompt=1280&amp;concurrency=8">Rank layouts for your own load (Recommendations) &rarr;</a></p>
   </section>
 
   <section id="hardware">
@@ -1325,7 +1327,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
       <p class="note">Power and energy figures use the project's "measured-region" telemetry &mdash; power draw sampled directly from the chip during the timed portion of each run, excluding warm-up and shutdown. Full-window estimates are excluded from these figures.</p>
       <a class="see-stats" href="#nerd-power">Supporting evidence: watts, joules &amp; energy-per-token by condition &rarr;</a>
     </div>
-    <p class="xl-row"><a class="xl-link" href="diagnostics.html">Per-condition power draw, temperatures and clocks are in Part 5 &middot; Diagnostics &rarr;</a></p>
+    <p class="xl-row"><a class="xl-link" href="diagnostics.html">Per-condition power draw, temperatures and clocks are in Diagnostics &rarr;</a></p>
   </section>
 
   <section id="lowbit">
@@ -1442,8 +1444,8 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
       <div class="item"><b>Check energy as well as speed.</b> Compact number formats and batching improved both speed and energy efficiency in those studies. The serving-layout comparisons show a trade-off: Qwen7B TP2 led throughput at concurrency 8, while TP4 used less energy per output token.</div>
     </div>
     <p class="xl-row" style="margin-top:16px"><span class="xl-k">Go further</span>
-      <a class="xl-link" href="recommendations.html">Rank these levers for your own model, GPU and GPU count (Part 4) &rarr;</a>
-      <a class="xl-link" href="diagnostics.html">Check the hardware behind every result: power, memory, thermals (Part 5) &rarr;</a></p>
+      <a class="xl-link" href="recommendations.html">Rank these levers for your own model, GPU and GPU count (Recommendations) &rarr;</a>
+      <a class="xl-link" href="diagnostics.html">Check the hardware behind every result: power, memory, thermals (Diagnostics) &rarr;</a></p>
   </section>
 
   <section id="nerds">
@@ -1456,8 +1458,8 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
       the project's own analysis pipeline attaches to them. No number here has been softened.
     </p>
     <p class="section-intro" style="margin-top:-12px;">
-      Looking for the full picture rather than one finding at a time? Part 1&rsquo;s
-      <a class="see-stats" href="index.html" style="margin-top:0;">Experiment Catalog &rarr;</a>
+      Looking for the full picture rather than one finding at a time? The
+      <a class="see-stats" href="catalog.html" style="margin-top:0;">Experiment Catalog &rarr;</a>
       breaks the planned conditions down by research theme and study, with filters and the exact
       parameters each comparison varied vs. held constant &mdash; built for walking through progress
       study-by-study.
@@ -1989,16 +1991,16 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
     </div>
     <div class="prev-part">
       <div>
-        <p class="np-label">Part 1</p>
+        <p class="np-label">Reference</p>
         <p class="np-title">Experiment Catalog</p>
       </div>
-      <a class="np-cta" href="index.html">&larr; Browse every experiment</a>
+      <a class="np-cta" href="catalog.html">&larr; Browse every experiment</a>
     </div>
     <p class="fineprint">
       A plain-language retelling of the project's results. The catalog data, drawer details and serving-condition
       tables are refreshed from checksum-verified raw evidence by <code>scripts/update_dashboard_results.py</code>;
-      the real-text and serving-layout sections render from the same evidence as Parts 3&ndash;4. Figures are rounded
-      for readability; Part 3 has exact values and confidence intervals.
+      the real-text and serving-layout sections render from the same evidence as Studies and Recommendations. Figures are rounded
+      for readability; Studies has exact values and confidence intervals.
     </p>
   </div>
 </footer>

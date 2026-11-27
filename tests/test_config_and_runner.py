@@ -2241,7 +2241,7 @@ def test_hardware_energy_revalidation_gate_rejects_insufficient_samples(tmp_path
 
 def test_dashboard_static_assets_exist() -> None:
     dashboard_files = [
-        Path("dashboard/index.html"),
+        Path("dashboard/catalog.html"),
         Path("dashboard/analysis.html"),
         Path("dashboard/experiments-data.json"),
         Path("dashboard/experiment-details.json"),
@@ -2250,11 +2250,11 @@ def test_dashboard_static_assets_exist() -> None:
     for dashboard_file in dashboard_files:
         assert dashboard_file.exists()
 
-    html = Path("dashboard/index.html").read_text(encoding="utf-8")
+    html = Path("dashboard/catalog.html").read_text(encoding="utf-8")
     analysis = Path("dashboard/analysis.html").read_text(encoding="utf-8")
 
     assert 'href="analysis.html"' in html
-    assert 'href="index.html"' in analysis
+    assert 'href="catalog.html"' in analysis
     assert 'id="themeTree"' in html
     assert 'id="drawer"' in html
     assert 'id="nerds"' in analysis

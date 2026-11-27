@@ -95,6 +95,7 @@ test-dashboard:
 	node dashboard/site.test.cjs
 	node dashboard/recommendations.test.cjs
 	node dashboard/diagnostics.test.cjs
+	node dashboard/site.nav.test.cjs
 
 check: lint test test-dashboard
 
@@ -500,6 +501,7 @@ refresh:
 	$(PYTHON) scripts/build_dashboard_studies.py
 	$(PYTHON) scripts/build_dashboard_recommendations.py
 	$(PYTHON) scripts/build_dashboard_diagnostics.py
+	$(PYTHON) scripts/build_dashboard_home.py
 
 build-dashboard-site: refresh test-dashboard
 	$(PYTHON) scripts/build_dashboard_site.py --output-dir build/pages
@@ -536,12 +538,14 @@ refresh-dashboard: export-plot-data
 	$(PYTHON) scripts/build_dashboard_studies.py
 	$(PYTHON) scripts/build_dashboard_recommendations.py
 	$(PYTHON) scripts/build_dashboard_diagnostics.py
+	$(PYTHON) scripts/build_dashboard_home.py
 
 check-dashboard-data:
 	PYTHONPATH="$(PROJECT_PYTHONPATH)" $(PYTHON) scripts/update_dashboard_results.py --check
 	$(PYTHON) scripts/build_dashboard_studies.py --check
 	$(PYTHON) scripts/build_dashboard_recommendations.py --check
 	$(PYTHON) scripts/build_dashboard_diagnostics.py --check
+	$(PYTHON) scripts/build_dashboard_home.py --check
 
 .PHONY: export-plot-data
 export-plot-data:

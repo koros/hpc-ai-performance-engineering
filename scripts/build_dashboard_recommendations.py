@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build dashboard/recommendations-data.js (Part 4 · Recommendations) from the studies export.
+"""Build dashboard/recommendations-data.js (the Recommendations page) from the studies export.
 
 Instead of hand-curated rules, every contrast row and every serving-layout row is indexed with its context
 (platform, workload, parameter count, GPU count), so the page can rank levers by

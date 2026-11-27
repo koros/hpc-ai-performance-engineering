@@ -315,7 +315,7 @@ def inference_section(catalog):
         "p95 values are means of within-trial percentiles.</p>",
         "<p><strong>Study design:</strong> the concurrency-two extension is a "
         "<strong>follow-up motivated by observed results</strong> (E763/E764 and E767/E768), distinct from the "
-        'original experiment plan; only collected performance trials appear below. <a href="index.html">'
+        'original experiment plan; only collected performance trials appear below. <a href="catalog.html">'
         "Browse every condition and its platform status →</a></p>",
     ]
     for (model, platform, prompt, concurrency, *_cohort), rows in sorted(groups.items()):
@@ -365,7 +365,7 @@ def update():
     def compact(data):
         return json.dumps(data, ensure_ascii=True, separators=(",", ":")).replace("</", "<\\/")
 
-    index = ROOT / "dashboard/index.html"
+    index = ROOT / "dashboard/catalog.html"
     analysis = ROOT / "dashboard/analysis.html"
     outer = replace_embedded(index.read_text(), "DATA", compact(catalog))
     inner = replace_embedded(analysis.read_text(), "EXPERIMENT_DETAILS", compact(details))

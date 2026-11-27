@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How it works &middot; HPC AI Performance Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+<link rel="icon" type="image/svg+xml" href="logo.svg" />
+<link rel="stylesheet" href="site.css" />
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">HPC AI Performance Engineering</p>
+    <nav class="part-nav" aria-label="Site sections">
+      <a class="part-pill" href="index.html">Home</a>
+      <a class="part-pill active" href="concepts.html" aria-current="page">How it works</a>
+      <a class="part-pill" href="analysis.html">Findings</a>
+      <a class="part-pill" href="studies.html">Studies</a>
+      <a class="part-pill" href="recommendations.html">Recommendations</a>
+      <a class="part-pill" href="diagnostics.html">Diagnostics</a>
+      <a class="part-pill" href="catalog.html">Catalog</a>
+    </nav>
+    <h1>How it works</h1>
+    <p class="lede">
+      The ideas behind every finding, one picture at a time: how GPUs are wired together, how a model is split across
+      them, why number formats and padding matter, and what happens when a model answers a request. Each concept ends with
+      what this project measured, and links to the evidence.
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="block" aria-labelledby="toc-h">
+    <p class="kicker" id="toc-h">On this page</p>
+    <ol class="toc-grid">
+      <li><a href="#interconnect"><span>01</span>NVLink vs PCIe</a></li>
+      <li><a href="#scaling"><span>02</span>Strong vs weak scaling</a></li>
+      <li><a href="#ddp"><span>03</span>Data parallelism</a></li>
+      <li><a href="#accumulation"><span>04</span>Gradient accumulation</a></li>
+      <li><a href="#sharding"><span>05</span>Sharding: ZeRO and FSDP</a></li>
+      <li><a href="#formats"><span>06</span>Number formats</a></li>
+      <li><a href="#padding"><span>07</span>Padding vs packing</a></li>
+      <li><a href="#prefill-decode"><span>08</span>Prefill and decode</a></li>
+      <li><a href="#gqa"><span>09</span>KV cache and GQA</a></li>
+      <li><a href="#layouts"><span>10</span>Serving layouts</a></li>
+      <li><a href="#method"><span>11</span>Reading the numbers</a></li>
+    </ol>
+  </section>
+
+  <section class="concept" id="interconnect" aria-labelledby="c1">
+    <p class="kicker">01 · Hardware</p>
+    <h2 id="c1">How GPUs talk: NVLink vs PCIe</h2>
+    <div class="concept-grid">
+      <div>
+        <p>When several GPUs train one model they constantly swap results. How fast they can do that depends on the wiring.
+          The <b>H100 SXM</b> server joins its GPUs through <b>NVLink</b> and an NVSwitch chip, so every GPU has a wide, direct
+          path to every other. The <b>L40S</b> has no NVLink: its GPUs talk over <b>PCIe</b>, through shared PCIe switches and,
+          for some pairs, across the link between the two CPU sockets.</p>
+        <p>The vendor figures differ by more than an order of magnitude, but what matters is the bandwidth a real collective
+          operation achieves. The chart below is that measurement: the all-reduce probe every multi-GPU training run performed.</p>
+        <div class="measured"><span class="mk">Measured in this project</span><span data-fact="nccl">Loading…</span></div>
+        <div class="measured"><span class="mk">Why it matters</span><span data-fact="compression">Loading…</span></div>
+        <div class="links-row"><a href="analysis.html#communication">Finding: chips talking</a><a href="analysis.html#hardware">Finding: premium vs budget</a>
+          <a href="studies.html#s6-topology">Study: GPU placement &amp; NCCL</a><a href="diagnostics.html">NCCL bandwidth per run</a></div>
+      </div>
+      <figure class="diagram">
+        <div id="fig-interconnect"></div>
+        <div id="fig-nccl" style="margin-top:14px"></div>
+        <figcaption>Top: simplified wiring of the two machines (L40S topology as recorded on the test node: GPU pairs share a PCIe
+          switch, GPUs 4–7 sit on CPU socket 1). Bottom: median measured all-reduce bus bandwidth, 64 MiB probe.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="concept" id="scaling" aria-labelledby="c2">
+    <p class="kicker">02 · Training</p>
+    <h2 id="c2">Adding GPUs: strong vs weak scaling</h2>
+    <div class="concept-grid">
+      <div>
+        <p>There are two honest ways to ask "does adding GPUs help?". <b>Strong scaling</b> splits one fixed job across more GPUs,
+          so each GPU gets less work. <b>Weak scaling</b> gives every GPU a full share, so the job grows with the hardware.</p>
+        <p>Every training step ends with a sync whose cost does not shrink with the job. In strong scaling that fixed cost
+          becomes a bigger share of each step, so efficiency falls sooner. <b>Scaling efficiency</b> compares N GPUs with N times
+          a matched one-GPU run: 100% is perfect.</p>
+        <div class="links-row"><a href="analysis.html#scaling">Finding: more chips</a><a href="analysis.html#scaling-deep-dive">Finding: what limits scaling</a>
+          <a href="studies.html#core-scaling">Study: core scaling</a></div>
+      </div>
+      <figure class="diagram"><div id="fig-scaling"></div>
+        <figcaption>Green: each GPU’s computation per step. Orange: the gradient sync, the same size in both cases.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="concept" id="ddp" aria-labelledby="c3">
+    <p class="kicker">03 · Training</p>
+    <h2 id="c3">Data parallelism: copies kept in sync</h2>
+    <div class="concept-grid">
+      <div>
+        <p>The simplest way to use several GPUs is <b>DDP</b> (distributed data parallel): every GPU holds a complete copy of the
+          model, works on its own slice of the batch, then all GPUs <b>average their gradients</b> (an all-reduce) so every copy
+          applies the same update.</p>
+        <p>It is fast when the model fits comfortably on one GPU and the link is quick, because the only communication is that
+          one exchange per step. Its cost is memory: every GPU stores everything.</p>
+        <div class="links-row"><a href="analysis.html#strategy">Finding: splitting the work</a><a href="studies.html#s4-ddp">Study: DDP communication settings</a></div>
+      </div>
+      <figure class="diagram"><div id="fig-ddp"></div>
+        <figcaption>Four GPUs, one step. The orange all-reduce is the communication that NVLink makes cheap and PCIe makes expensive.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="concept" id="accumulation" aria-labelledby="c4">
+    <p class="kicker">04 · Training</p>
+    <h2 id="c4">Syncing less often: gradient accumulation</h2>
+    <div class="concept-grid">
+      <div>
+        <p>With <b>gradient accumulation</b>, each GPU runs several small micro-batches and adds up their gradients before syncing
+          once. The computation is the same; the number of syncs drops. That is exactly what helps when the sync is the bottleneck.</p>
+        <p>It is not free in a learning sense: the effective batch grows, which can change how the model trains. The studies here
+          measure speed, not time to a trained model.</p>
+        <div class="measured"><span class="mk">Measured in this project</span><span data-fact="accum">Loading…</span></div>
+        <div class="links-row"><a href="analysis.html#scaling-deep-dive">Finding: what limits scaling</a><a href="studies.html#s1-accumulation">Study: S1 gradient accumulation</a>
+          <a href="recommendations.html#mode=training&amp;size=1b&amp;hardware=l40s&amp;gpus=8&amp;priority=throughput">Try it for 8 L40S GPUs</a></div>
+      </div>
+      <figure class="diagram"><div id="fig-accum"></div>
+        <figcaption>Same four micro-batches of work. Accumulation 4 pays for one sync instead of four.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="concept" id="sharding" aria-labelledby="c5">
+    <p class="kicker">05 · Training</p>
+    <h2 id="c5">Splitting the model’s memory: ZeRO and FSDP</h2>
+    <div class="concept-grid">
+      <div>
+        <p>Training with the Adam optimizer in mixed precision stores about <b>16 bytes per parameter</b>: the BF16 weights and
+          gradients plus FP32 optimizer state. DDP keeps all of it on every GPU. <b>Sharding</b> splits some of it across GPUs
+          and fetches pieces only when needed: ZeRO stage 1 shards the optimizer state, stage 2 also the gradients, stage 3 also
+          the weights. PyTorch <b>FSDP</b> offers the same levels (grad-op shard ≈ stage 2, full shard ≈ stage 3).</p>
+        <p>Sharding saves memory and can even be faster, because GPUs exchange smaller pieces; the price is extra communication
+          to gather weights back.</p>
+        <div class="measured"><span class="mk">Measured in this project</span><span data-fact="fsdp">Loading…</span></div>
+        <div class="links-row"><a href="analysis.html#strategy">Finding: splitting the model</a><a href="studies.html#s5-stacks">Study: S5 DDP vs FSDP</a>
+          <a href="studies.html#core-strategy">Study: strategies on H100</a></div>
+      </div>
+      <figure class="diagram"><div id="fig-sharding"></div>
+        <figcaption>Memory per GPU for model state with four GPUs (activations excluded), after Rajbhandari et al. (2020), "ZeRO".
+          Real savings also depend on wrapping policy and activation memory.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="concept" id="formats" aria-labelledby="c6">
+    <p class="kicker">06 · Training and serving</p>
+    <h2 id="c6">Number formats: from FP32 to 4-bit</h2>
+    <div class="concept-grid">
+      <div>
+        <p>Every number has a <b>sign</b>, an <b>exponent</b> (how big or small it can get) and a <b>mantissa</b> (how many
+          digits it keeps). Fewer bits mean less memory to move and much faster tensor-core arithmetic. <b>BF16</b> keeps FP32’s
+          range with fewer digits, which suits training; <b>FP8</b> needs careful scaling; <b>4-bit</b> formats such as AWQ and
+          GPTQ store weights as small integers with a shared scale and are used for serving.</p>
+        <div class="measured"><span class="mk">Measured in this project</span><span data-fact="formats">Loading…</span></div>
+        <div class="links-row"><a href="analysis.html#precision">Finding: number formats</a><a href="analysis.html#lowbit">Finding: 4-bit 7B model</a>
+          <a href="studies.html#s8-precision">Study: S8 precision</a><a href="studies.html#core-lowbit">Study: 4-bit formats</a></div>
+      </div>
+      <figure class="diagram"><div id="fig-formats"></div>
+        <figcaption>One cell per bit. Ranges and digits are approximate properties of each format.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="concept" id="padding" aria-labelledby="c7">
+    <p class="kicker">07 · Training on real text</p>
+    <h2 id="c7">Padding vs packing</h2>
+    <div class="concept-grid">
+      <div>
+        <p>A batch needs equal-length rows, but real paragraphs are short and uneven. <b>Padding</b> fills the gaps with tokens
+          the GPU processes and then ignores. <b>Packing</b> joins paragraphs end to end into full windows, so nearly every token
+          is real. In between, <b>dynamic padding</b> pads only to the longest paragraph in each batch.</p>
+        <div class="measured"><span class="mk">Measured in this project</span><span data-fact="padding">Loading…</span></div>
+        <div class="links-row"><a href="analysis.html#real-text">Finding: real text</a><a href="studies.html#s7-real-text">Study: S7 real text</a></div>
+      </div>
+      <figure class="diagram"><div id="fig-padding"></div>
+        <figcaption>Four paragraphs of 3, 7, 2 and 5 tokens in a window of 8 (illustrative).</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="concept" id="prefill-decode" aria-labelledby="c8">
+    <p class="kicker">08 · Serving</p>
+    <h2 id="c8">Answering a request: prefill and decode</h2>
+    <div class="concept-grid">
+      <div>
+        <p>A chat model answers in two phases. <b>Prefill</b> reads the whole prompt in one pass: lots of arithmetic on every
+          weight, so it is limited by compute and sets the <b>time to first token</b>. <b>Decode</b> then produces one token per
+          step; each step reads all the weights for very little arithmetic, so it is limited by memory bandwidth and sets the
+          <b>time per output token</b>.</p>
+        <p>That is why <b>batching</b> works so well: one read of the weights serves every request in the batch, so total
+          throughput rises steeply while each user waits only a little longer.</p>
+        <div class="links-row"><a href="analysis.html#batching">Finding: serving many users</a><a href="analysis.html#power">Finding: energy per response</a></div>
+      </div>
+      <figure class="diagram"><div id="fig-prefill"></div>
+        <figcaption>Prefill is one wide, compute-heavy step; decode is many narrow, memory-bound steps.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="concept" id="gqa" aria-labelledby="c9">
+    <p class="kicker">09 · Serving</p>
+    <h2 id="c9">The KV cache and grouped-query attention</h2>
+    <div class="concept-grid">
+      <div>
+        <p>To avoid recomputing the past, a model keeps each earlier token’s attention <b>keys and values</b>: the <b>KV cache</b>.
+          It grows with every token and every concurrent user, and it competes with the weights for GPU memory.</p>
+        <p>In classic <b>multi-head attention</b> each query head has its own key/value head. <b>Grouped-query attention (GQA)</b>
+          lets several query heads share one key/value head, cutting the cache several-fold with little quality loss.
+          TinyLlama and Qwen2.5-7B both use GQA; GPT-2 does not.</p>
+        <div class="measured"><span class="mk">What it means here</span><span data-fact="kv">Loading…</span></div>
+        <div class="links-row"><a href="analysis.html#lowbit">Finding: a real 7B model</a><a href="analysis.html#inference-parallelization">Finding: serving layouts</a></div>
+      </div>
+      <figure class="diagram"><div id="fig-gqa"></div><div id="fig-kv" style="margin-top:14px"></div>
+        <figcaption>Top: head sharing (8 query heads shown). Bottom: KV cache per token in BF16, computed from each model’s published
+          configuration (layers, key/value heads, head size); the pale bar is the cache if every query head kept its own K and V.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="concept" id="layouts" aria-labelledby="c10">
+    <p class="kicker">10 · Serving</p>
+    <h2 id="c10">Serving on several GPUs: shards or copies?</h2>
+    <div class="concept-grid">
+      <div>
+        <p>With eight GPUs you can run eight independent copies of a small model, or split one copy across several GPUs with
+          <b>tensor parallelism (TP)</b>, which slices every layer and needs GPUs to exchange results inside each step. Copies need
+          no communication but each must fit on its GPUs; shards fit bigger models and cut per-token time, at the cost of traffic.</p>
+        <div class="measured"><span class="mk">Measured in this project</span><span data-fact="layouts">Loading…</span></div>
+        <div class="links-row"><a href="analysis.html#inference-parallelization">Finding: serving layouts</a><a href="studies.html#qwen-layouts">Study: Qwen layouts</a>
+          <a href="studies.html#tinyllama-layouts">Study: TinyLlama layouts</a></div>
+      </div>
+      <figure class="diagram"><div id="fig-layouts"></div>
+        <figcaption>The four layouts compared on eight L40S GPUs.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="concept" id="method" aria-labelledby="c11">
+    <p class="kicker">11 · Method</p>
+    <h2 id="c11">Reading the numbers</h2>
+    <p class="intro">The same definitions apply on every page of this site.</p>
+    <div class="table-scroll">
+      <table class="gloss">
+        <thead><tr><th>Term</th><th>What it means here</th></tr></thead>
+        <tbody>
+          <tr><td>Condition, trial</td><td>A <b>condition</b> is one set of settings on one GPU type, named by its experiment ID and platform (for example E401@l40s).
+            A <b>trial</b> is one independent run of it, usually three per condition. Results use the latest submission cohort and never pool different configurations or software versions.</td></tr>
+          <tr><td>Throughput</td><td>Tokens processed per second across all GPUs (training) or generated output tokens per second (serving). For real text, only non-padding tokens count.</td></tr>
+          <tr><td>Scaling efficiency</td><td>Throughput on N GPUs ÷ (N × throughput of the matched one-GPU run). 100% is perfect.</td></tr>
+          <tr><td>95% CI and verdicts</td><td>A change <b>helps</b> or <b>hurts</b> only if it is at least 3% and its 95% confidence interval excludes zero; <b>no material effect</b> means the whole interval lies within ±3%; anything else is <b>inconclusive</b>. A missing interval is shown as unavailable, never as zero.</td></tr>
+          <tr><td>p95, TTFT, TPOT</td><td>p95 is the value 95% of requests beat. TTFT is the time to the first generated token; TPOT the time per output token after that.</td></tr>
+          <tr><td>Energy per token</td><td>GPU energy over the measured region (after warm-up) divided by the tokens processed or generated. GPUs only, not the whole server.</td></tr>
+          <tr><td>Spec vs measured</td><td>Vendor bandwidth and power figures are labelled as specs. Measured values (for example NCCL bus bandwidth) come from the runs themselves.</td></tr>
+          <tr><td>Abbreviations</td><td>DDP data parallel · FSDP fully sharded data parallel · ZeRO zero-redundancy optimizer · TP tensor parallel · NCCL NVIDIA’s GPU communication library ·
+            BF16/FP8 16- and 8-bit floating point · GQA grouped-query attention · KV key/value · OOM out of GPU memory.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="site">
+    <p>Diagrams are original simplifications for explanation; they are not to scale except where a chart says so. Measured values are
+      computed from <code>site-summary.js</code> and <code>recommendations-data.js</code>, the same data as the rest of the site.
+      Model dimensions are from each model’s published Hugging Face <code>config.json</code>.</p>
+  </footer>
+</main>
+
+<script src="site-summary.js"></script>
+<script src="recommendations-data.js"></script>
+<script src="concepts.js"></script>
+</body>
+</html>

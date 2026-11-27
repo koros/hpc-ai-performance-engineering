@@ -8,6 +8,12 @@ from pathlib import Path
 
 DASHBOARD_FILES = (
     "index.html",
+    "catalog.html",
+    "site.css",
+    "home.js",
+    "site-summary.js",
+    "concepts.html",
+    "concepts.js",
     "analysis.html",
     "studies.html",
     "recommendations.html",

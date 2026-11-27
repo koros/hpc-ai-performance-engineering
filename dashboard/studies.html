@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Part 3 &middot; Detailed Studies &middot; HPC AI Performance Engineering</title>
+<title>Studies &middot; HPC AI Performance Engineering</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
@@ -141,12 +141,14 @@
 <header class="hero">
   <div class="wrap">
     <p class="eyebrow">HPC AI Performance Engineering</p>
-    <nav class="part-nav" aria-label="Report sections">
-      <a class="part-pill" href="index.html">Part 1 &middot; Experiment Catalog</a>
-      <a class="part-pill" href="analysis.html">Part 2 &middot; Analysis &amp; Findings</a>
-      <a class="part-pill active" href="studies.html">Part 3 &middot; Detailed Studies</a>
-      <a class="part-pill" href="recommendations.html">Part 4 &middot; Recommendations</a>
-      <a class="part-pill" href="diagnostics.html">Part 5 &middot; Diagnostics</a>
+    <nav class="part-nav" aria-label="Site sections">
+      <a class="part-pill" href="index.html">Home</a>
+      <a class="part-pill" href="concepts.html">How it works</a>
+      <a class="part-pill" href="analysis.html">Findings</a>
+      <a class="part-pill active" href="studies.html" aria-current="page">Studies</a>
+      <a class="part-pill" href="recommendations.html">Recommendations</a>
+      <a class="part-pill" href="diagnostics.html">Diagnostics</a>
+      <a class="part-pill" href="catalog.html">Catalog</a>
     </nav>
     <h1>What the experiments tell us</h1>
     <p class="lede">
@@ -181,8 +183,8 @@
     <div id="studies"></div>
   </div>
   <div class="next-part">
-    <div><p class="np-label">Back to</p><p class="np-title">Part 1 &middot; Experiment Catalog</p></div>
-    <a class="np-cta" href="index.html">Browse every condition &rarr;</a>
+    <div><p class="np-label">Back to</p><p class="np-title">Experiment Catalog</p></div>
+    <a class="np-cta" href="catalog.html">Browse every condition &rarr;</a>
   </div>
 </main>
 <footer>
@@ -256,10 +258,10 @@ function studyLinksHtml(s) {
   return '<p class="xl-row"><span class="xl-k">Explore</span>' +
     '<a class="xl-link" href="' + XL.diagStudy(s.id) + '">Hardware diagnostics for this study →</a>' +
     (flagged.length ? '<a class="xl-link" href="' + XL.diagStudy(s.id) + '&flagged=1">⚠ ' + flagged.length + " condition" + (flagged.length > 1 ? "s" : "") + " flagged by health checks</a>" : '<span class="sub-val">No health-check flags</span>') +
-    (inReco ? '<a class="xl-link" href="recommendations.html">Used by Part 4 · Recommendations →</a>' : "") + "</p>";
+    (inReco ? '<a class="xl-link" href="recommendations.html">Used by Recommendations →</a>' : "") + "</p>";
 }
 function idLinks(text) {
-  return esc(text).replace(/E\d{3}/g, function (id) { return '<a class="idlink" href="index.html?q=' + id + '" title="Open ' + id + ' in the catalog">' + id + "</a>"; });
+  return esc(text).replace(/E\d{3}/g, function (id) { return '<a class="idlink" href="catalog.html?q=' + id + '" title="Open ' + id + ' in the catalog">' + id + "</a>"; });
 }
 
 /* ---------- tooltip ---------- */

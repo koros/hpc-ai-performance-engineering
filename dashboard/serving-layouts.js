@@ -1,5 +1,5 @@
-/* Part 2 · "Serving across several chips" — renders from RECO_DATA.layouts (the same
- * checksum-traced layout rows Part 4 ranks), so the narrative numbers cannot drift from them.
+/* Findings · "Serving across several chips" — renders from RECO_DATA.layouts (the same
+ * checksum-traced layout rows Recommendations ranks), so the narrative numbers cannot drift from them.
  */
 (function () {
   const root = document.getElementById('servingLayouts');
@@ -113,7 +113,7 @@
     }).join('');
     const sources = ld.rows.map(r => `${esc(short(r))}: ${XLs ? XLs.diagLinkHtml(r.id, r.platform) : esc(r.id + '@' + r.platform)}`).join(' · ');
     return `<div class="sl-detail-head"><h3>${esc(g.model)} · ${g.gpus} × ${plat(g.platform)} · ${esc(ld.label)}</h3>
-      <a class="xl-link" href="recommendations.html#${new URLSearchParams({ mode: 'inference', size: g.model.startsWith('Qwen') ? '7b' : '1b', hardware: g.platform, gpus: String(g.gpus), priority: 'throughput', prompt: String(ld.prompt >= 640 ? 1280 : 128), concurrency: String(ld.concurrency) })}">Open this load in Part 4 →</a></div>
+      <a class="xl-link" href="recommendations.html#${new URLSearchParams({ mode: 'inference', size: g.model.startsWith('Qwen') ? '7b' : '1b', hardware: g.platform, gpus: String(g.gpus), priority: 'throughput', prompt: String(ld.prompt >= 640 ? 1280 : 128), concurrency: String(ld.concurrency) })}">Open this load in Recommendations →</a></div>
       <div class="sl-minis">${charts}</div>
       <p class="sl-src"><span class="xl-k">Runs (hardware diagnostics)</span> ${sources}</p>`;
   }
