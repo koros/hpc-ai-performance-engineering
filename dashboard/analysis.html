@@ -649,6 +649,10 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
   details.evidence > .nerd-block { margin: 0; padding: 4px 16px 16px; border: 0; background: transparent; }
   details.evidence + details.evidence { margin-top: 10px; }
 
+  .concept-chip { display: inline-block; margin-left: 10px; font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none;
+    color: var(--blue); text-decoration: none; border: 1px solid var(--border); border-radius: 999px; padding: 1px 9px; vertical-align: 1px; }
+  .concept-chip:hover { border-color: var(--blue); }
+
   button, input, select, textarea { font-family: inherit; }
 </style>
 </head>
@@ -704,7 +708,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
 <main class="wrap">
 
   <section id="scaling">
-    <p class="section-kicker">Training &middot; more chips</p>
+    <p class="section-kicker">Training &middot; more chips <a class="concept-chip" href="concepts.html#scaling">How it works: strong vs weak scaling &rarr;</a></p>
     <h2>Does adding more chips actually help?</h2>
     <p class="section-intro">
       In theory, using 4 chips instead of 1 should make a job 4 times faster. In practice, the chips
@@ -848,7 +852,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
   </section>
 
   <section id="scaling-deep-dive">
-    <p class="section-kicker">Training &middot; what limits scaling</p>
+    <p class="section-kicker">Training &middot; what limits scaling <a class="concept-chip" href="concepts.html#accumulation">How it works: gradient accumulation &rarr;</a></p>
     <h2>When does adding chips work, and when does it fail?</h2>
     <p class="section-intro">
       The earlier scaling studies showed the outcome. The scaling deep dive tests several possible
@@ -964,7 +968,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
   </section>
 
   <section id="communication">
-    <p class="section-kicker">Training &middot; why scaling falls short</p>
+    <p class="section-kicker">Training &middot; why scaling falls short <a class="concept-chip" href="concepts.html#interconnect">How it works: NVLink vs PCIe &rarr;</a></p>
     <h2>Do the chips waste time talking to each other?</h2>
     <p class="section-intro">
       When several chips work on the same job, they periodically have to "check in" with each other to
@@ -1039,7 +1043,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
   </section>
 
   <section id="strategy">
-    <p class="section-kicker">Training &middot; splitting the model</p>
+    <p class="section-kicker">Training &middot; splitting the model <a class="concept-chip" href="concepts.html#ddp">How it works: data parallelism &rarr;</a> <a class="concept-chip" href="concepts.html#sharding">How it works: ZeRO and FSDP &rarr;</a></p>
     <h2>What's the best way to split work across several chips?</h2>
     <p class="section-intro">
       There are a few different ways to divide an AI model across multiple chips. Think of it like
@@ -1163,7 +1167,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
   </section>
 
   <section id="precision">
-    <p class="section-kicker">Training &middot; number formats</p>
+    <p class="section-kicker">Training &middot; number formats <a class="concept-chip" href="concepts.html#formats">How it works: number formats &rarr;</a></p>
     <h2>Does it matter how precisely we store the numbers?</h2>
     <p class="section-intro">
       Every number inside an AI model can be stored with more or less precision &mdash; a bit like the
@@ -1240,7 +1244,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
   </section>
 
   <section id="real-text">
-    <p class="section-kicker">Training &middot; real text</p>
+    <p class="section-kicker">Training &middot; real text <a class="concept-chip" href="concepts.html#padding">How it works: padding vs packing &rarr;</a></p>
     <h2>How much of each batch is padding?</h2>
     <p class="section-intro">
       Most results above use synthetic batches where every sequence fills the whole window. Real text does not: most
@@ -1275,7 +1279,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
   </section>
 
   <section id="batching">
-    <p class="section-kicker">Serving &middot; many users at once</p>
+    <p class="section-kicker">Serving &middot; many users at once <a class="concept-chip" href="concepts.html#prefill-decode">How it works: prefill and decode &rarr;</a></p>
     <h2>What's the best way to serve many people at once?</h2>
     <p class="section-intro">
       When a chip is answering requests (for example, generating text for users), it can either handle
@@ -1327,7 +1331,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
   </section>
 
   <section id="inference-parallelization">
-    <p class="section-kicker">Serving &middot; several chips</p>
+    <p class="section-kicker">Serving &middot; several chips <a class="concept-chip" href="concepts.html#layouts">How it works: shards vs copies &rarr;</a></p>
     <h2>More chips per model, or more copies of the model?</h2>
     <p class="section-intro">
       Batching and compact number formats change how one copy of a model serves requests. The next choice is how to spend a
@@ -1505,7 +1509,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
   </section>
 
   <section id="hardware">
-    <p class="section-kicker">Hardware &middot; premium or budget</p>
+    <p class="section-kicker">Hardware &middot; premium or budget <a class="concept-chip" href="concepts.html#interconnect">How it works: NVLink vs PCIe &rarr;</a></p>
     <h2>Premium chip or budget chip?</h2>
     <p class="section-intro">
       The project compared NVIDIA's premium H100 chip against the more affordable L40S chip, using
@@ -1715,7 +1719,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
   </section>
 
   <section id="lowbit">
-    <p class="section-kicker">A real 7B model</p>
+    <p class="section-kicker">A real 7B model <a class="concept-chip" href="concepts.html#formats">How it works: 4-bit formats &rarr;</a> <a class="concept-chip" href="concepts.html#gqa">How it works: KV cache and GQA &rarr;</a></p>
     <h2>Does all this still hold for a real, modern 7-billion-parameter chat model?</h2>
     <p class="section-intro">
       Most of the comparisons above use small, quick-to-train models (DistilBERT, GPT-2 Small, TinyLlama) so that many

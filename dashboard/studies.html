@@ -164,7 +164,7 @@
 <main class="wrap">
   <div class="kpi-grid" id="kpis"></div>
   <div class="callout">
-    <h3>How to read the numbers</h3>
+    <h3>How to read the numbers <a href="concepts.html#method" style="font-size:12px;font-weight:600;margin-left:8px">Full glossary &rarr;</a></h3>
     <ul>
       <li><b>Scaling efficiency</b> = throughput on N GPUs ÷ (N × throughput of the matched 1-GPU run). 100% is perfect; the 1-GPU run uses the same per-GPU work, numerics and inputs, from the same runtime cohort.</li>
       <li><b>Throughput change</b> compares a treatment with its control at the same GPU count, everything else equal. A verdict of <span class="v v-helps">helps</span> or <span class="v v-hurts">hurts</span> needs a change of at least 3% <i>and</i> a 95% confidence interval that excludes zero; <span class="v v-no_material_effect">no material effect</span> means the whole interval sits inside ±3%; anything else is <span class="v v-inconclusive">inconclusive</span>.</li>
@@ -250,12 +250,25 @@ function fmt(v, f) {
 function diagIdLinks(text, platform) {
   return esc(text).replace(/E\d{3}/g, function (id) { return XL.diagLinkHtml(id, platform, { text: id }); });
 }
+/* The concept each study tests, explained with a diagram on concepts.html. */
+var STUDY_CONCEPT = {
+  "s1-accumulation": ["accumulation", "gradient accumulation"], "s2-split": ["scaling", "work per GPU"],
+  "s3-model-size": ["sharding", "model size and memory"], "s4-ddp": ["interconnect", "NVLink vs PCIe"],
+  "s5-stacks": ["sharding", "ZeRO and FSDP"], "s6-topology": ["interconnect", "NVLink vs PCIe"],
+  "s7-real-text": ["padding", "padding vs packing"], "s8-precision": ["formats", "number formats"],
+  "microbatch": ["accumulation", "gradient accumulation"], "tinyllama-layouts": ["layouts", "shards vs copies"],
+  "qwen-layouts": ["layouts", "shards vs copies"], "core-scaling": ["scaling", "strong vs weak scaling"],
+  "core-strategy": ["sharding", "ZeRO and FSDP"], "core-precision": ["formats", "number formats"],
+  "core-hardware": ["interconnect", "NVLink vs PCIe"], "core-lowbit": ["formats", "4-bit formats"]
+};
 function studyLinksHtml(s) {
   if (!(typeof XL !== "undefined" && XL)) return "";
   var flagged = [];
   s.ids.forEach(function (id) { ["h100", "l40s"].forEach(function (p) { if (XL.flags(id, p).length) flagged.push(id + "@" + p); }); });
   var inReco = typeof RECO_STUDIES !== "undefined" && RECO_STUDIES.indexOf(s.id) !== -1;
+  var concept = STUDY_CONCEPT[s.id];
   return '<p class="xl-row"><span class="xl-k">Explore</span>' +
+    (concept ? '<a class="xl-link" href="concepts.html#' + concept[0] + '">How it works: ' + concept[1] + ' →</a>' : "") +
     '<a class="xl-link" href="' + XL.diagStudy(s.id) + '">Hardware diagnostics for this study →</a>' +
     (flagged.length ? '<a class="xl-link" href="' + XL.diagStudy(s.id) + '&flagged=1">⚠ ' + flagged.length + " condition" + (flagged.length > 1 ? "s" : "") + " flagged by health checks</a>" : '<span class="sub-val">No health-check flags</span>') +
     (inReco ? '<a class="xl-link" href="recommendations.html">Used by Recommendations →</a>' : "") + "</p>";

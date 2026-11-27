@@ -36,4 +36,18 @@ for (const key of ["total", "completed", "configured", "deferred"]) assert.equal
 assert.equal(summary.themes.length, catalog.themes.length);
 assert.ok(summary.models.length >= 4 && summary.nccl.length >= 4);
 
-console.log(`Site structure: shared nav on ${pages.length} pages, home summary and old catalog links passed.`);
+// Every in-site anchor a page or script links to must exist (studies anchors are study ids, built at runtime).
+const studyIds = new Set(JSON.parse(read("studies-data.json")).studies.map((x) => x.id));
+const idsIn = (file) => new Set([...read(file).matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+const targets = { "concepts.html": idsIn("concepts.html"), "analysis.html": idsIn("analysis.html") };
+let checked = 0;
+for (const file of ["index.html", "concepts.html", "analysis.html", "studies.html", "recommendations.html", "diagnostics.html", "home.js", "concepts.js", "serving-layouts.js", "real-text.js"]) {
+  for (const [, page, anchor] of read(file).matchAll(/href="(concepts\.html|analysis\.html|studies\.html)#([\w-]+)"/g)) {
+    const ok = page === "studies.html" ? studyIds.has(anchor) : targets[page].has(anchor);
+    assert.ok(ok, `${file} links to missing ${page}#${anchor}`);
+    checked++;
+  }
+}
+assert.ok(checked > 40, `expected many cross-page anchors, found ${checked}`);
+
+console.log(`Site structure (${checked} cross-page anchors): shared nav on ${pages.length} pages, home summary and old catalog links passed.`);

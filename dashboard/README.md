@@ -1,12 +1,32 @@
-# Research Dashboard — Experiment Catalog & plain-language summary
+# Research Dashboard
 
-This is the published dashboard: five self-contained pages with their data embedded or loaded from
-files alongside them (no server, no external services; open any page directly in a browser).
-The catalog covers every checked-in E-number condition. Canaries are listed in the catalog but
-excluded from performance findings. Every page links to the others, and experiment IDs link to the
-catalog, the study they belong to and their hardware diagnostics.
+The published dashboard: seven self-contained pages (no server, no external services; open any page
+directly in a browser). Every page shares one navigation bar in reading order, and experiment IDs link
+to the catalog, the study they belong to and their hardware diagnostics.
 
-1. **`index.html` — Part 1, Experiment Catalog.** The current full-matrix catalog,
+| Page | For | What it holds |
+|---|---|---|
+| `index.html` — **Home** | everyone, first | Headline numbers, where to start, a ranked table of tuning levers, the two machines, and evidence coverage (shown only here and in Findings' methods). Forwards old `index.html?q=E###` links to the catalog. |
+| `concepts.html` — **How it works** | newcomers | Original diagrams of the ideas the findings rely on: NVLink vs PCIe, strong vs weak scaling, data parallelism, gradient accumulation, ZeRO/FSDP sharding, number formats, padding vs packing, prefill and decode, KV cache and GQA, serving layouts; plus the one glossary ("Reading the numbers") other pages link to. |
+| `analysis.html` — **Findings** | readers | The plain-language story: training, serving, hardware and energy, a real 7B model, practical takeaways. Each finding's exact figures, charts and source runs sit in a collapsible "Evidence" panel directly under it. |
+| `studies.html` — **Studies** | checkers | 17 generated study summaries with confidence intervals, charts and downloadable tables (409 conditions, 1,474 unique trials). |
+| `recommendations.html` — **Recommendations** | planners | Ranks measured levers by how close their evidence is to the reader's workload and abstains when it is out of range. |
+| `diagnostics.html` — **Diagnostics** | checkers | Per-run hardware telemetry and health checks. |
+| `catalog.html` — **Catalog** | reference | Every planned condition (E001–E817), its parameters and platform status. |
+
+Each piece of information has one home: headline numbers on Home, explanations in How it works,
+narrative in Findings (with its evidence collapsed under it), exact study statistics in Studies.
+Other pages link rather than repeat. `node dashboard/site.nav.test.cjs` checks the shared navigation,
+the old-link redirect, the home summary and that every cross-page anchor exists.
+
+Generated data: `site-summary.js` (Home and How it works, `scripts/build_dashboard_home.py`),
+`recommendations-data.js`, `diagnostics-data.js` / `diagnostics-index.js`, `studies-data.json`,
+`experiments-data.json` / `experiment-details.json`. All are refreshed by `make refresh` and checked by
+`make check-dashboard-data`.
+
+### Catalog details
+
+1. **`catalog.html` — Experiment Catalog.** The current full-matrix catalog,
    grouped by research theme and study, with filters and an automatic "held constant vs. varied"
    breakdown per comparison, plus a click-through details view. The catalog overlays platform-specific
    CUDA OOM deferrals from `platforms/execution_matrix.json`: a condition may be complete on H100
@@ -22,21 +42,21 @@ catalog, the study they belong to and their hardware diagnostics.
    strategy conditions are also synchronized from matching raw and processed trials. H100 and L40S
    use different per-GPU batch sizes (8 versus 2), so the study groups and findings do not pool them.
    This is the evidence base.
-2. **`analysis.html` — Part 2, Analysis & Findings.** A plain-language story in reading order:
+2. **`analysis.html` — Findings.** A plain-language story in reading order:
    training (more chips → what limits scaling → chips talking → splitting the model → number formats
    → real text), serving (many users at once → several chips per model), hardware and energy, a
-   real 7B model, then practical takeaways and the supporting evidence. The real-text and
-   serving-layout sections render from the same evidence as Parts 3–4 (`real-text.js`,
+   real 7B model, then practical takeaways; supporting evidence sits in collapsible panels under each finding. The real-text and
+   serving-layout sections render from the same evidence as Studies and Recommendations (`real-text.js`,
    `serving-layouts.js`); the serving section also holds the refreshed per-condition panel
    (trial ranges and source runs) written by `scripts/update_dashboard_results.py`.
-3. **`studies.html` — Part 3, Detailed Studies.** 17 generated study summaries with questions,
+3. **`studies.html` — Studies.** 17 generated study summaries with questions,
    findings, coverage, confidence intervals, charts, searchable evidence and 18 downloadable CSV
    tables. It aggregates 409 conditions and 1,474 unique completed trials; overlapping studies never
    multiply the headline trial count. Platform results remain separate.
-4. **`recommendations.html` — Part 4, Recommendations.** Ranks every measured lever by how close its
+4. **`recommendations.html` — Recommendations.** Ranks every measured lever by how close its
    evidence is to the reader's workload (model size, GPU type and count; serving load for inference),
    abstains when the closest evidence is out of range, and produces a copyable benchmark plan.
-5. **`diagnostics.html` — Part 5, Diagnostics.** Per-condition hardware telemetry (utilization, power,
+5. **`diagnostics.html` — Diagnostics.** Per-condition hardware telemetry (utilization, power,
    memory, temperature, clocks, step-time spread, NCCL probe) with health checks reported as passed,
    failed, not assessed or not applicable.
 

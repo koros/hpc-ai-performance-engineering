@@ -276,7 +276,7 @@
 </main>
 
 <footer><div class="wrap">
-  <p><b>Method.</b> Every contrast row and serving-layout row in the studies export is indexed with its platform, workload parameter count and GPU count.
+  <p><b>Method.</b> Terms such as CI, verdict and TTFT are defined once in <a href="concepts.html#method">Reading the numbers</a>. Every contrast row and serving-layout row in the studies export is indexed with its platform, workload parameter count and GPU count.
   Evidence is <b>direct</b> when platform, GPU count and parameter band all match (a parameter band is not an architecture match, and for inference the serving load is reported separately); <b>nearby</b> on the same platform within one GPU-count doubling and ~3&times; parameters;
   <b>other platform</b> at the same distance on different hardware; otherwise <b>out of range</b> and never ranked. A lever's status uses only its closest tier:
   <i>worth testing</i> when most contrasts there help (&ge;3% with a 95% CI excluding zero) and none hurt; <i>avoid</i> when most hurt and none help; <i>no measurable gain</i> when none help or hurt and most show no material effect (95% CI inside ±3%); <i>inconclusive / insufficient evidence</i> when none help or hurt and most are inconclusive or lack an interval; otherwise <i>mixed</i>.
