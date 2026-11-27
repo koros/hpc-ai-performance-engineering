@@ -71,7 +71,6 @@ def test_training_followups_are_not_rendered_as_inference_layouts():
 def test_analysis_narrative_order_survives_refresh():
     html = update()[Path("dashboard/analysis.html").resolve()]
     section_ids = [
-        "glance",
         "scaling",
         "scaling-deep-dive",
         "communication",

@@ -639,6 +639,16 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
   .sl-notes li { margin: 4px 0; }
   @media (max-width: 600px) { .sl-diag-row { grid-template-columns: 1fr; gap: 4px; } .sl-detail { padding: 16px 14px; } .sl-bar-row { grid-template-columns: 52px minmax(30px, 1fr) 112px; } }
 
+  /* Evidence panels: the exact figures behind a finding, collapsed under it */
+  details.evidence { margin: 18px 0 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+  details.evidence > summary { cursor: pointer; padding: 12px 16px; font-size: 14px; font-weight: 600; list-style: none; display: flex; gap: 10px; align-items: baseline; }
+  details.evidence > summary::-webkit-details-marker { display: none; }
+  details.evidence > summary::before { content: "\25B8"; color: var(--text-muted); }
+  details.evidence[open] > summary::before { content: "\25BE"; }
+  details.evidence > summary .ev-k { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
+  details.evidence > .nerd-block { margin: 0; padding: 4px 16px 16px; border: 0; background: transparent; }
+  details.evidence + details.evidence { margin-top: 10px; }
+
   button, input, select, textarea { font-family: inherit; }
 </style>
 </head>
@@ -662,21 +672,15 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
       story: what was tried, what actually happened, and what it means if you're deciding how to
       train or run AI models.
     </p>
+    <p class="snapshot-line">New to GPUs, sharding or number formats? <a href="concepts.html">How it works</a> explains each idea with a diagram.
+      The headline numbers are on the <a href="index.html">Home</a> page.</p>
     <p class="snapshot-line" id="snapshotLine">Loading snapshot&hellip;</p>
     <p class="snapshot-line">The L40S hardware-energy anchors (E235&ndash;E238) are listed in the catalog but are not yet included in the findings.</p>
   </div>
 </header>
-<aside class="wrap" style="margin:24px auto;padding:20px;border:1px solid var(--border);border-radius:14px;background:var(--surface)">
-  <p class="eyebrow">Start with the results</p>
-  <h2 style="margin:6px 0">What worked, where, and how confidently?</h2>
-  <p>Explore the current study summaries: plain-language findings, matched comparisons, confidence intervals and downloadable evidence tables. H100 and L40S results stay separate.</p>
-  <a href="studies.html" style="color:var(--blue);font-weight:700">Explore current findings &rarr;</a>
-</aside>
-
 
 <nav class="jump" aria-label="Sections">
   <div class="wrap">
-    <a href="#glance">At a glance</a>
     <span class="jump-grp">Training</span>
     <a href="#scaling">More chips</a>
     <a href="#scaling-deep-dive">What limits scaling</a>
@@ -693,58 +697,11 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
     <a href="#lowbit">7B model</a>
     <span class="jump-grp">Wrap-up</span>
     <a href="#recommendations">What to do</a>
-    <a href="#nerds">Supporting evidence</a>
+    <a href="#nerds">Methods &amp; coverage</a>
   </div>
 </nav>
 
 <main class="wrap">
-
-  <section id="glance">
-    <p class="section-kicker">At a glance</p>
-    <h2>The six-second version</h2>
-    <p class="section-intro">
-      Every number below comes directly from the project's test results &mdash; nothing here is estimated
-      or guessed. Scroll down for the full story behind each one.
-    </p>
-    <div class="kpi-grid">
-      <div class="kpi">
-        <div class="value good">Up to 3.9&times;</div>
-        <div class="label">faster by using 4 chips instead of 1, at up to 97% of the best possible result</div>
-      </div>
-      <div class="kpi">
-        <div class="value good">Up to 5.3&times;</div>
-        <div class="label">faster training just by storing numbers more compactly &mdash; with no accuracy lost</div>
-      </div>
-      <div class="kpi">
-        <div class="value good">26.7&times;</div>
-        <div class="label">more requests handled at once by serving people together, for only ~20% more wait</div>
-      </div>
-      <div class="kpi">
-        <div class="value">Up to 2.7&times;</div>
-        <div class="label">faster training on the premium chip (H100) vs. the budget chip (L40S)</div>
-      </div>
-      <div class="kpi">
-        <div class="value">Half</div>
-        <div class="label">the memory used, for about a third less speed, with one memory-saving switch</div>
-      </div>
-      <div class="kpi">
-        <div class="value good">Up to 21.6&times;</div>
-        <div class="label">less electricity used per finished response, just by serving requests in groups</div>
-      </div>
-      <div class="kpi">
-        <div class="value" id="coverageKpi">747 / 817</div>
-        <div class="label">planned conditions complete (91%)</div>
-      </div>
-      <div class="kpi">
-        <div class="value good">Up to 2.4&times;</div>
-        <div class="label">less memory to serve a real 7-billion-parameter chat model, using a compact 4-bit format</div>
-      </div>
-      <div class="kpi">
-        <div class="value good">Up to 2.1&times;</div>
-        <div class="label">faster training that same 7B model with the "memory-smart" splitting method vs. the alternative</div>
-      </div>
-    </div>
-  </section>
 
   <section id="scaling">
     <p class="section-kicker">Training &middot; more chips</p>
@@ -777,7 +734,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
         back-and-forth coordination for the same amount of work.
       </p>
       <p class="note">Based on 57 completed test runs on the H100 chip across three model types.</p>
-      <a class="see-stats" href="#nerd-scaling">Supporting evidence: exact speedups, sample sizes &amp; source runs &rarr;</a>
+      <a class="see-stats ev-link" href="#nerd-scaling">Evidence below: exact speedups, sample sizes &amp; source runs &rarr;</a>
     </div>
     <div class="finding-card">
       <p class="headline"><span class="tag">Finding</span> On the main chip, the larger chat model scales just as well as the others</p>
@@ -791,8 +748,103 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
         sharing the node with other work.
       </p>
       <p class="note">TinyLlama-1.1B, BF16, 1,024-token sequences; three trials per chip count on each chip. The two chips used different per-chip batches (8 on H100, 2 on L40S), so their percentages are not a like-for-like contest.</p>
-      <a class="see-stats" href="#nerd-tinyllama-weak-scaling">Supporting evidence: per-chip figures &amp; the contention caveat &rarr;</a>
+      <a class="see-stats ev-link" href="#nerd-tinyllama-weak-scaling">Evidence below: per-chip figures &amp; the contention caveat &rarr;</a>
     </div>
+    <details class="evidence">
+    <summary><span class="ev-k">Evidence</span> RQ1 &middot; Scaling efficiency (H100, exact)</summary>
+    <div class="nerd-block" id="nerd-scaling">
+      <h3>RQ1 &middot; Scaling efficiency (H100, exact)</h3>
+      <p class="nerd-method">
+        Efficiency = speedup &divide; chip-count ratio, where speedup = mean throughput at N chips
+        &divide; mean throughput at the baseline chip count, within matched workload / precision /
+        strategy. "Same-size-per-chip" = weak scaling (global batch scales with GPU count).
+        "Fixed-total-job" = strong scaling (global batch held constant).
+      </p>
+      <div class="chart-panel" style="margin-bottom: 14px;">
+        <p class="chart-title">Efficiency vs. chip count, by workload</p>
+        <p class="chart-sub">100% = perfect scaling &middot; dashed = fixed-total-job &middot; the table's GPT-2 fixed-total-job row is baselined differently, so it's left off this chart</p>
+        <div id="chartScalingLine"></div>
+      </div>
+      <div class="nerd-table-wrap"><table class="nerd-table">
+        <thead><tr><th>Workload</th><th>Type</th><th>GPUs</th><th>Baseline</th><th class="num">Speedup</th><th class="num">Efficiency</th><th class="num">Mean tok/s</th><th class="num">n</th><th>Source conditions</th></tr></thead>
+        <tbody>
+          <tr><td>GPT-2 Small</td><td>same-size-per-chip</td><td class="num">2</td><td class="num">1</td><td class="num">1.939483</td><td class="num">96.974%</td><td class="num">243,625.72</td><td class="num">9</td><td>E035, E036, E037</td></tr>
+          <tr><td>GPT-2 Small</td><td>same-size-per-chip</td><td class="num">4</td><td class="num">1</td><td class="num">3.886951</td><td class="num">97.174%</td><td class="num">488,254.35</td><td class="num">9</td><td>E035, E036, E037</td></tr>
+          <tr><td>DistilBERT</td><td>same-size-per-chip</td><td class="num">2</td><td class="num">1</td><td class="num">1.827285</td><td class="num">91.363%</td><td class="num">1,257,182.58</td><td class="num">9</td><td>E041, E042, E043</td></tr>
+          <tr><td>DistilBERT</td><td>same-size-per-chip</td><td class="num">4</td><td class="num">1</td><td class="num">3.695329</td><td class="num">92.383%</td><td class="num">2,542,408.16</td><td class="num">9</td><td>E041, E042, E043</td></tr>
+          <tr><td>DistilBERT</td><td>fixed-total-job</td><td class="num">2</td><td class="num">1</td><td class="num">1.733375</td><td class="num">86.669%</td><td class="num">1,499,617.02</td><td class="num">9</td><td>E038, E039, E040</td></tr>
+          <tr><td>DistilBERT</td><td>fixed-total-job</td><td class="num">4</td><td class="num">1</td><td class="num">2.937814</td><td class="num">73.445%</td><td class="num">2,541,627.45</td><td class="num">9</td><td>E038, E039, E040</td></tr>
+          <tr><td>TinyLlama</td><td>same-size-per-chip</td><td class="num">2</td><td class="num">1</td><td class="num">1.847709</td><td class="num">92.386%</td><td class="num">67,151.39</td><td class="num">9</td><td>E287, E288, E289</td></tr>
+          <tr><td>TinyLlama</td><td>same-size-per-chip</td><td class="num">4</td><td class="num">1</td><td class="num">3.685986</td><td class="num">92.150%</td><td class="num">133,960.03</td><td class="num">9</td><td>E287, E288, E289</td></tr>
+          <tr><td>TinyLlama</td><td>fixed-total-job</td><td class="num">2</td><td class="num">1</td><td class="num">1.616375</td><td class="num">80.819%</td><td class="num">67,235.81</td><td class="num">6</td><td>E044, E045</td></tr>
+          <tr><td>GPT-2 Small</td><td>fixed-total-job</td><td class="num">4</td><td class="num">2&#8224;</td><td class="num">1.885152</td><td class="num">94.258%</td><td class="num">489,142.86</td><td class="num">6</td><td>E033, E034</td></tr>
+        </tbody>
+      </table></div>
+      <p class="nerd-limitation">
+        &#8224; GPT-2's fixed-total-job 1-GPU reference (E032) has not been run yet, so that row is
+        baselined against 2 GPUs instead of 1 and is not directly comparable to the other efficiency
+        percentages in this table. Source pipeline note: "Speedup is calculated within this platform,
+        comparability class, workload, precision, and strategy." A capacity-adjusted probe (E256,
+        2026-09-26) gives a data point close to a true 1-GPU baseline (132,882.50 mean tok/s, n=3);
+        substituting it for the missing E032 would put fixed-total-job efficiency at 4 GPUs around 92%,
+        in line with the same-size-per-chip results above. E256 uses a different batch/gradient-
+        accumulation configuration than E033/E034 to fit within memory limits (comparability:
+        capacity_adjusted), so treat that figure as indicative rather than a direct substitute for E032.
+        H100 scaling data above 4 GPUs has not been collected yet.
+      </p>
+    </div>
+
+    </details>
+    <details class="evidence">
+    <summary><span class="ev-k">Evidence</span> RQ1 &middot; TinyLlama weak scaling (H100 and L40S)</summary>
+    <div class="nerd-block" id="nerd-tinyllama-weak-scaling">
+      <h3>RQ1 &middot; TinyLlama weak scaling (H100 and L40S)</h3>
+      <p class="nerd-method">
+        Same-size-per-chip (weak) scaling: per-GPU batch held constant (8 on H100, 2 on L40S) while
+        GPU count and global batch grow together. This pipeline's weak-scaling efficiency is baseline
+        runtime &divide; runtime at N chips. On H100 that agrees with the speedup &divide; chip-ratio
+        formula used in the table above to three decimal places; on L40S the two diverge because
+        E291's contended trials inflate runtime more than they cut mean throughput. Each platform
+        is baselined against its own 1-GPU condition (E287 on H100, E290 on L40S). The per-GPU batch
+        differs by platform, so the two lines are separate results, not a controlled chip comparison.
+      </p>
+      <div class="chart-panel" style="margin-bottom: 14px;">
+        <p class="chart-title">Weak-scaling efficiency by chip count, by platform</p>
+        <p class="chart-sub">100% = perfect scaling &middot; L40S 2-chip point affected by contention, see limitation below</p>
+        <div id="chartTinyllamaWeakScaling"></div>
+      </div>
+      <div class="nerd-table-wrap"><table class="nerd-table">
+        <thead><tr><th>Platform</th><th class="num">GPUs</th><th class="num">Baseline</th><th class="num">Speedup</th><th class="num">Efficiency</th><th class="num">Mean tok/s</th><th class="num">n</th><th>Source conditions</th></tr></thead>
+        <tbody>
+          <tr><td>H100</td><td class="num">2</td><td class="num">1</td><td class="num">1.847709</td><td class="num">92.386%</td><td class="num">67,151.39</td><td class="num">9</td><td>E287, E288, E289</td></tr>
+          <tr><td>H100</td><td class="num">4</td><td class="num">1</td><td class="num">3.685986</td><td class="num">92.150%</td><td class="num">133,960.03</td><td class="num">9</td><td>E287, E288, E289</td></tr>
+          <tr><td>L40S</td><td class="num">2</td><td class="num">1</td><td class="num">0.462415</td><td class="num">7.065%*</td><td class="num">3,663.37</td><td class="num">12</td><td>E290, E291, E292, E293</td></tr>
+          <tr><td>L40S</td><td class="num">4</td><td class="num">1</td><td class="num">1.301809</td><td class="num">32.545%</td><td class="num">10,313.26</td><td class="num">12</td><td>E290, E291, E292, E293</td></tr>
+          <tr><td>L40S</td><td class="num">8</td><td class="num">1</td><td class="num">3.200664</td><td class="num">40.009%</td><td class="num">25,356.46</td><td class="num">12</td><td>E290, E291, E292, E293</td></tr>
+        </tbody>
+      </table></div>
+      <p class="nerd-limitation">
+        * The 2-chip condition (E291) is the weakest point in this wave: two of its three trials
+        (r001, r002) took ~570s of measured wall-clock time against ~61s for the third (r003), at
+        matched GPU utilisation, with no recorded error and no corresponding inflation in r001's
+        AllReduce time &mdash; consistent with transient multi-tenant contention on the shared node
+        (research-node-b) rather than a workload or framework fault. The efficiency above is the unfiltered
+        3-trial mean, this pipeline's standard aggregation; using only the uncontended trial (r003)
+        instead gives roughly 60% efficiency at 2 chips, closer to the 33&ndash;40% seen at 4 and 8.
+        Either reading is well short of the 92% the matched H100 wave reached for the same model.
+        The H100 wave (E287 1 chip, baseline; E288 2; E289 4) ran on research-node-a with no comparable
+        anomaly: per-condition runtimes stayed within about 9% of each other across trials and
+        GPU utilisation was 98.7&ndash;99.3% throughout. It shows TinyLlama scales on H100 as well
+        as GPT-2 Small and DistilBERT do when work grows with chip count, so the L40S shortfall is
+        a platform-specific result rather than a property of the model. This wave alone does not
+        say which part of the L40S setup is responsible, and H100 has no 8-GPU point to compare
+        with E293. Source conditions E290 (1 chip, baseline), E291 (2), E292 (4), E293 (8);
+        n is all of a platform's conditions' trials (3 each), matching this table's
+        source-citation convention above.
+      </p>
+    </div>
+
+    </details>
   </section>
 
   <section id="scaling-deep-dive">
@@ -838,7 +890,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
         permanent property of the model or the chip.
       </p>
       <p class="note">L40S, BF16, default DDP, three trials per condition; 144 successful trials across E386&ndash;E433.</p>
-      <a class="see-stats" href="#nerd-scaling-deep-dive">Supporting evidence: efficiency curves, communication time &amp; source runs &rarr;</a>
+      <a class="see-stats ev-link" href="#nerd-scaling-deep-dive">Evidence below: efficiency curves, communication time &amp; source runs &rarr;</a>
     </div>
     <div class="finding-card">
       <p class="headline"><span class="tag">Why</span> Accumulation hides communication; it does not make the network faster</p>
@@ -858,6 +910,57 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
         must also strong-scale well.
       </p>
     </div>
+    <details class="evidence">
+    <summary><span class="ev-k">Evidence</span> Scaling deep dive &middot; synchronization frequency (L40S, controlled S1 wave)</summary>
+    <div class="nerd-block" id="nerd-scaling-deep-dive">
+      <h3>Scaling deep dive &middot; synchronization frequency (L40S, controlled S1 wave)</h3>
+      <p class="nerd-method">
+        Weak scaling holds each workload's micro-batch and sequence length fixed while GPU count and
+        global batch grow together. Each accumulation setting uses its own matched one-GPU baseline,
+        so the efficiency figures remove the single-GPU speedup that accumulation itself produces.
+        Efficiency = throughput at N GPUs &divide; (N &times; matched one-GPU throughput). Every listed
+        condition completed three trials with no failures or OOMs.
+      </p>
+      <div class="chart-panel" style="margin-bottom: 14px;">
+        <p class="chart-title">Weak-scaling efficiency by model and accumulation</p>
+        <p class="chart-sub">Solid lines: synchronize every micro-batch &middot; dashed lines: synchronize every eight micro-batches</p>
+        <div id="chartScalingDeepDiveLines"></div>
+      </div>
+      <div class="nerd-table-wrap"><table class="nerd-table">
+        <thead><tr><th>Workload</th><th class="num">Accum.</th><th class="num">2-GPU eff.</th><th class="num">4-GPU eff.</th><th class="num">8-GPU eff.</th><th class="num">8-GPU comm. share</th><th class="num">Peak mem. at max GPUs</th><th>Source conditions</th></tr></thead>
+        <tbody>
+          <tr><td>GPT-2 Small</td><td class="num">1</td><td class="num">89.166%</td><td class="num">89.354%</td><td class="num">87.704%</td><td class="num">12.074%</td><td class="num">15.236 GB</td><td>E386&ndash;E389</td></tr>
+          <tr><td>GPT-2 Small</td><td class="num">8</td><td class="num">98.327%</td><td class="num">97.585%</td><td class="num">96.878%</td><td class="num">3.102%</td><td class="num">16.893 GB</td><td>E398&ndash;E401</td></tr>
+          <tr><td>DistilBERT</td><td class="num">1</td><td class="num">83.782%</td><td class="num">80.122%</td><td class="num">78.604%</td><td class="num">21.383%</td><td class="num">5.613 GB</td><td>E402&ndash;E405</td></tr>
+          <tr><td>DistilBERT</td><td class="num">8</td><td class="num">97.016%</td><td class="num">96.161%</td><td class="num">95.173%</td><td class="num">4.853%</td><td class="num">5.832 GB</td><td>E414&ndash;E417</td></tr>
+          <tr><td>TinyLlama</td><td class="num">1</td><td class="num">71.924%</td><td class="num">58.189%</td><td class="num">54.171%</td><td class="num">45.839%</td><td class="num">31.385 GB</td><td>E418&ndash;E421</td></tr>
+          <tr><td>TinyLlama</td><td class="num">8</td><td class="num">93.723%</td><td class="num">89.105%</td><td class="num">87.392%*</td><td class="num">12.566%*</td><td class="num">36.410 GB*</td><td>E430&ndash;E433</td></tr>
+        </tbody>
+      </table></div>
+      <p class="nerd-method" style="margin-top:16px;">Fixed-global-batch-64 GPT-2 strong-scaling diagonal:</p>
+      <div class="nerd-table-wrap"><table class="nerd-table">
+        <thead><tr><th class="num">GPUs</th><th class="num">Accum.</th><th class="num">Mean tok/s</th><th class="num">Speedup</th><th class="num">Efficiency</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td class="num">8</td><td class="num">42,412.64</td><td class="num">1.000&times;</td><td class="num">100.000%</td><td>E398</td></tr>
+          <tr><td class="num">2</td><td class="num">4</td><td class="num">81,885.94</td><td class="num">1.931&times;</td><td class="num">96.534%</td><td>E395</td></tr>
+          <tr><td class="num">4</td><td class="num">2</td><td class="num">155,142.88</td><td class="num">3.658&times;</td><td class="num">91.447%</td><td>E392</td></tr>
+          <tr><td class="num">8</td><td class="num">1</td><td class="num">279,008.47</td><td class="num">6.578&times;</td><td class="num">82.229%</td><td>E389</td></tr>
+        </tbody>
+      </table></div>
+      <p class="nerd-limitation">
+        * E433's three raw trials were pulled after the checked-in derived deep-dive CSV/report was
+        generated. Their mean throughput is 92,872.79 tok/s, yielding 87.392% efficiency against
+        E430; the communication share uses their mean p50 step time against E430. The other figures
+        come from <code>scaling_deep_dive_conditions.csv</code>. Multi-GPU placement is recorded as
+        <code>unknown</code> for this wave, so topology cannot yet be separated from the aggregate
+        L40S result. S2&ndash;S8 and the H100 side of the deep dive have not been collected; these are
+        L40S, default-DDP, fixed-shape S1 conclusions only. TinyLlama accumulation 8 peaks at 81.8%
+        of the observed usable L40S capacity, inside the study's 85% memory rule but with modest
+        headroom.
+      </p>
+    </div>
+
+    </details>
   </section>
 
   <section id="communication">
@@ -892,8 +995,47 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
         it's free and never hurts.
       </p>
       <p class="note">Based on 28+ communication tests and 16 data-loading tests, both platforms.</p>
-      <a class="see-stats" href="#nerd-communication">Supporting evidence: AllReduce time &amp; NCCL bandwidth &rarr;</a>
+      <a class="see-stats ev-link" href="#nerd-communication">Evidence below: AllReduce time &amp; NCCL bandwidth &rarr;</a>
     </div>
+    <details class="evidence">
+    <summary><span class="ev-k">Evidence</span> RQ4 &middot; Communication &amp; data movement</summary>
+    <div class="nerd-block" id="nerd-communication">
+      <h3>RQ4 &middot; Communication &amp; data movement</h3>
+      <p class="nerd-method">
+        AllReduce time is the mean measured synchronization time per training step, 2-GPU DDP,
+        <code>platform_specific</code> comparability class (this microbenchmark is not run at every
+        GPU count on every platform, so H100/L40S here are each read within their own set, matched
+        by workload and strategy). NCCL bandwidth is the effective collective-communication bandwidth
+        recorded on the same step.
+      </p>
+      <div class="nerd-table-wrap"><table class="nerd-table">
+        <thead><tr><th>Workload</th><th>Strategy</th><th>Platform</th><th class="num">GPUs</th><th class="num">Mean AllReduce (s)</th><th class="num">Mean NCCL BW (Gbps)</th><th class="num">n</th><th>Exp. ID</th></tr></thead>
+        <tbody>
+          <tr><td>GPT-2 Small</td><td>DDP</td><td>H100</td><td class="num">2</td><td class="num">0.0006633</td><td class="num">101.175</td><td class="num">3</td><td>E113@h100</td></tr>
+          <tr><td>GPT-2 Small</td><td>DDP</td><td>L40S</td><td class="num">2</td><td class="num">0.0043443</td><td class="num">17.490</td><td class="num">3</td><td>E113@l40s</td></tr>
+          <tr><td>GPT-2 Small</td><td>FSDP</td><td>H100</td><td class="num">2</td><td class="num">0.0006615</td><td class="num">101.450</td><td class="num">3</td><td>E114@h100</td></tr>
+          <tr><td>GPT-2 Small</td><td>FSDP</td><td>L40S</td><td class="num">2</td><td class="num">0.0032127</td><td class="num">20.897</td><td class="num">3</td><td>E114@l40s</td></tr>
+          <tr><td>DistilBERT</td><td>DDP</td><td>H100</td><td class="num">2</td><td class="num">0.0006635</td><td class="num">101.149</td><td class="num">3</td><td>E117@h100</td></tr>
+          <tr><td>DistilBERT</td><td>DDP</td><td>L40S</td><td class="num">2</td><td class="num">0.0304546</td><td class="num">9.170</td><td class="num">3</td><td>E117@l40s</td></tr>
+          <tr><td>DistilBERT</td><td>FSDP</td><td>H100</td><td class="num">2</td><td class="num">0.0006608</td><td class="num">101.555</td><td class="num">3</td><td>E118@h100</td></tr>
+          <tr><td>DistilBERT</td><td>FSDP</td><td>L40S</td><td class="num">2</td><td class="num">0.0031901</td><td class="num">21.039</td><td class="num">3</td><td>E118@l40s</td></tr>
+        </tbody>
+      </table></div>
+      <p class="nerd-method" style="margin-top:16px;">
+        Pinned-memory data-loading comparison, GPT-2, H100, <code>num_workers</code>=4,
+        <code>prefetch_factor</code>=4:
+      </p>
+      <div class="nerd-table-wrap"><table class="nerd-table">
+        <thead><tr><th>Pinned memory</th><th class="num">Mean data-loading (s)</th><th class="num">Mean transfer (s)</th><th class="num">Mean tok/s</th><th class="num">n</th><th>Exp. ID</th></tr></thead>
+        <tbody>
+          <tr><td>Off</td><td class="num">0.074031</td><td class="num">0.024450</td><td class="num">124,569.72</td><td class="num">3</td><td>E101@h100</td></tr>
+          <tr><td>On</td><td class="num">0.006034</td><td class="num">0.013621</td><td class="num">125,312.54</td><td class="num">3</td><td>E102@h100</td></tr>
+        </tbody>
+      </table></div>
+      <p class="nerd-limitation">Source pipeline note: "Standalone communication and loader measurements do not by themselves prove in-loop causal attribution."</p>
+    </div>
+
+    </details>
   </section>
 
   <section id="strategy">
@@ -928,7 +1070,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
         was genuinely the bottleneck, and it cost real speed to get there.
       </p>
       <p class="note">Based on 35 matched H100 comparisons across two model types and multiple chip counts.</p>
-      <a class="see-stats" href="#nerd-strategy">Supporting evidence: throughput &amp; memory by method &rarr;</a>
+      <a class="see-stats ev-link" href="#nerd-strategy">Evidence below: throughput &amp; memory by method &rarr;</a>
     </div>
     <div class="finding-card">
       <p class="headline"><span class="tag">Finding</span> Sharding also helped the larger TinyLlama model</p>
@@ -940,8 +1082,84 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
         a controlled head-to-head hardware result.
       </p>
       <p class="note">TinyLlama-1.1B, BF16, 1,024-token sequences; three completed trials per condition. Speed and memory do not establish equal training quality.</p>
-      <a class="see-stats" href="#nerd-tinyllama-strategy">Supporting evidence: all methods and GPU counts &rarr;</a>
+      <a class="see-stats ev-link" href="#nerd-tinyllama-strategy">Evidence below: all methods and GPU counts &rarr;</a>
     </div>
+    <details class="evidence">
+    <summary><span class="ev-k">Evidence</span> RQ2 &middot; Strategy throughput/memory trade-off (H100, exact)</summary>
+    <div class="nerd-block" id="nerd-strategy">
+      <h3>RQ2 &middot; Strategy throughput/memory trade-off (H100, exact)</h3>
+      <p class="nerd-method">
+        "Pareto frontier" (pipeline label) = no other tested method beat this one on both throughput
+        and memory simultaneously. "Dominated" = at least one other method beat it on both axes.
+        DDP = full-copy. FSDP = sharded parameters/gradients/optimizer state. ZeRO 1/2/3 = DeepSpeed,
+        increasing sharding depth.
+      </p>
+      <div class="chart-grid" style="margin-top: 0; margin-bottom: 14px;">
+        <div class="chart-panel">
+          <p class="chart-title">GPT-2 Small &mdash; speed vs. memory, by method</p>
+          <p class="chart-sub">2-chip runs, where every method was tested &middot; up-right is better</p>
+          <div id="chartStrategyScatterGpt2"></div>
+        </div>
+        <div class="chart-panel">
+          <p class="chart-title">DistilBERT &mdash; speed vs. memory, by method</p>
+          <p class="chart-sub">2-chip runs, where every method was tested &middot; up-right is better</p>
+          <div id="chartStrategyScatterDistilbert"></div>
+        </div>
+      </div>
+      <div class="nerd-table-wrap"><table class="nerd-table">
+        <thead><tr><th>Workload</th><th class="num">GPUs</th><th>Strategy</th><th class="num">Mean tok/s</th><th class="num">Max mem (GB)</th><th class="num">n</th><th>Verdict</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>GPT-2 Small</td><td class="num">2</td><td>DDP</td><td class="num">243,865.36</td><td class="num">29.278</td><td class="num">3</td><td>Dominated</td><td>E047</td></tr>
+          <tr><td>GPT-2 Small</td><td class="num">2</td><td>DeepSpeed ZeRO-1</td><td class="num">290,534.30</td><td class="num">24.517</td><td class="num">3</td><td>Pareto</td><td>E052</td></tr>
+          <tr><td>GPT-2 Small</td><td class="num">2</td><td>DeepSpeed ZeRO-2</td><td class="num">290,465.80</td><td class="num">24.517</td><td class="num">3</td><td>Dominated</td><td>E053</td></tr>
+          <tr><td>GPT-2 Small</td><td class="num">2</td><td>DeepSpeed ZeRO-3</td><td class="num">265,114.36</td><td class="num">26.038</td><td class="num">3</td><td>Dominated</td><td>E054</td></tr>
+          <tr><td>GPT-2 Small</td><td class="num">2</td><td>FSDP</td><td class="num">248,566.51</td><td class="num">29.481</td><td class="num">6</td><td>Dominated</td><td>E049, E051</td></tr>
+          <tr><td>GPT-2 Small</td><td class="num">4</td><td>DDP</td><td class="num">488,939.59</td><td class="num">29.608</td><td class="num">3</td><td>Dominated</td><td>E048</td></tr>
+          <tr><td>GPT-2 Small</td><td class="num">4</td><td>FSDP</td><td class="num">501,675.87</td><td class="num">29.464</td><td class="num">3</td><td>Pareto</td><td>E050</td></tr>
+          <tr><td>DistilBERT</td><td class="num">2</td><td>DDP</td><td class="num">1,256,938.03</td><td class="num">6.251</td><td class="num">3</td><td>Dominated</td><td>E055</td></tr>
+          <tr><td>DistilBERT</td><td class="num">2</td><td>DeepSpeed ZeRO-1</td><td class="num">1,182,332.41</td><td class="num">6.255</td><td class="num">3</td><td>Dominated</td><td>E060</td></tr>
+          <tr><td>DistilBERT</td><td class="num">2</td><td>DeepSpeed ZeRO-2</td><td class="num">1,173,375.24</td><td class="num">6.255</td><td class="num">3</td><td>Dominated</td><td>E061</td></tr>
+          <tr><td>DistilBERT</td><td class="num">2</td><td>DeepSpeed ZeRO-3</td><td class="num">627,027.43</td><td class="num">6.071</td><td class="num">3</td><td>Dominated</td><td>E062</td></tr>
+          <tr><td>DistilBERT</td><td class="num">2</td><td>FSDP</td><td class="num">1,277,842.35</td><td class="num">5.608</td><td class="num">6</td><td>Pareto</td><td>E057, E059</td></tr>
+          <tr><td>DistilBERT</td><td class="num">4</td><td>DDP</td><td class="num">2,543,518.18</td><td class="num">6.581</td><td class="num">3</td><td>Dominated</td><td>E056</td></tr>
+          <tr><td>DistilBERT</td><td class="num">4</td><td>FSDP</td><td class="num">2,708,000.88</td><td class="num">5.659</td><td class="num">3</td><td>Pareto</td><td>E058</td></tr>
+        </tbody>
+      </table></div>
+      <p class="nerd-limitation">Source pipeline note: "This is an observed throughput-memory trade-off for matched conditions, not a universal strategy ranking."</p>
+    </div>
+
+    </details>
+    <details class="evidence">
+    <summary><span class="ev-k">Evidence</span> RQ2 &middot; TinyLlama strategy sweep</summary>
+    <div class="nerd-block" id="nerd-tinyllama-strategy">
+      <h3>RQ2 &middot; TinyLlama strategy sweep</h3>
+      <p class="nerd-method">
+        These two charts hold H100, two GPUs, BF16, model revision, 1,024-token sequence and
+        per-GPU batch 8 constant while the distributed strategy changes. Higher throughput and
+        lower memory are preferable, but optimizer/implementation details and training loss
+        differ across backends; this is a measured systems trade-off, not an equal-quality ranking.
+      </p>
+      <div class="chart-grid" style="margin-top: 0; margin-bottom: 14px;">
+        <div class="chart-panel">
+          <p class="chart-title">H100 &middot; two GPUs &middot; training speed</p>
+          <p class="chart-sub">Thousands of tokens/second; higher is better</p>
+          <div id="chartTinyllamaStrategySpeed"></div>
+        </div>
+        <div class="chart-panel">
+          <p class="chart-title">H100 &middot; two GPUs &middot; memory</p>
+          <p class="chart-sub">Mean reported GPU memory in GB; lower is better</p>
+          <div id="chartTinyllamaStrategyMemory"></div>
+        </div>
+      </div>
+      <p class="nerd-method">At four H100 GPUs and eight L40S GPUs only DDP and full-shard FSDP were paired. Each pair keeps its own platform and per-GPU batch fixed; do not compare their absolute rates across platforms.</p>
+      <div class="nerd-table-wrap"><table class="nerd-table">
+        <thead><tr><th>Platform</th><th class="num">GPUs</th><th class="num">Batch/GPU</th><th>Strategy</th><th class="num">Mean tok/s</th><th class="num">Mean memory (GB)</th><th class="num">n</th><th>Source</th></tr></thead>
+        <tbody id="tinyllamaStrategyRows"></tbody>
+      </table></div>
+      <p class="nerd-limitation">Exact comparability applies within each platform at the same GPU count and batch, not between H100 and L40S. Rows show means across completed trials; no cross-platform pooling.</p>
+    </div>
+
+    </details>
   </section>
 
   <section id="precision">
@@ -974,8 +1192,51 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
         one. This is the cheapest performance upgrade in the whole study: no new hardware required.
       </p>
       <p class="note">Based on 22 matched H100 precision comparisons per model. The most extreme compressed format for live serving (rather than training) is still being validated for two of the three models.</p>
-      <a class="see-stats" href="#nerd-precision">Supporting evidence: per-format throughput &amp; runtime &rarr;</a>
+      <a class="see-stats ev-link" href="#nerd-precision">Evidence below: per-format throughput &amp; runtime &rarr;</a>
     </div>
+    <details class="evidence">
+    <summary><span class="ev-k">Evidence</span> RQ3 &middot; Precision (H100, matched single-condition trials)</summary>
+    <div class="nerd-block" id="nerd-precision">
+      <h3>RQ3 &middot; Precision (H100, matched single-condition trials)</h3>
+      <p class="nerd-method">
+        Figures below are per-experiment trial means from <code>trial_summary.csv</code>, matched to
+        their precision label via <code>experiment_tracker.csv</code> &mdash; <em>not</em> the pooled
+        <code>precision_summary.csv</code> averages, which mix in every other condition that happens
+        to default to BF16 (up to 120+ trials) and would overstate BF16's apparent lead. Each row
+        below is a single controlled condition, 3 trials each, same batch/sequence settings within
+        its workload.
+      </p>
+      <div class="nerd-table-wrap"><table class="nerd-table">
+        <thead><tr><th>Workload</th><th>Mode</th><th>Format</th><th class="num">Mean tok/s</th><th class="num">Mean runtime (s)</th><th class="num">vs. FP32</th><th>Exp. ID</th></tr></thead>
+        <tbody>
+          <tr><td>GPT-2 Small</td><td>training</td><td>FP32</td><td class="num">46,251.07</td><td class="num">45.761</td><td class="num">1.00&times;</td><td>E083</td></tr>
+          <tr><td>GPT-2 Small</td><td>training</td><td>FP16</td><td class="num">122,367.11</td><td class="num">21.710</td><td class="num">2.65&times;</td><td>E084</td></tr>
+          <tr><td>GPT-2 Small</td><td>training</td><td>BF16</td><td class="num">125,673.98</td><td class="num">20.854</td><td class="num">2.72&times;</td><td>E085</td></tr>
+          <tr><td>GPT-2 Small</td><td>training</td><td>FP8</td><td class="num">167,305.33</td><td class="num">16.318</td><td class="num">3.62&times;</td><td>E086</td></tr>
+          <tr><td>GPT-2 Small</td><td>inference</td><td>FP16</td><td class="num">270.85</td><td class="num">56.900</td><td class="num">&mdash;</td><td>E087</td></tr>
+          <tr><td>GPT-2 Small</td><td>inference</td><td>BF16</td><td class="num">290.07</td><td class="num">53.735</td><td class="num">&mdash;</td><td>E088</td></tr>
+          <tr><td>GPT-2 Small</td><td>inference</td><td>FP8</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td>E089 (deferred)</td></tr>
+          <tr><td>DistilBERT</td><td>training</td><td>FP32</td><td class="num">141,780.81</td><td class="num">18.997</td><td class="num">1.00&times;</td><td>E090</td></tr>
+          <tr><td>DistilBERT</td><td>training</td><td>FP16</td><td class="num">662,546.09</td><td class="num">9.561</td><td class="num">4.67&times;</td><td>E091</td></tr>
+          <tr><td>DistilBERT</td><td>training</td><td>BF16</td><td class="num">686,880.63</td><td class="num">9.312</td><td class="num">4.84&times;</td><td>E092</td></tr>
+          <tr><td>DistilBERT</td><td>training</td><td>FP8</td><td class="num">750,064.52</td><td class="num">7.623</td><td class="num">5.29&times;</td><td>E093</td></tr>
+          <tr><td>DistilBERT</td><td>inference</td><td>FP16</td><td class="num">75,970.69</td><td class="num">11.085</td><td class="num">&mdash;</td><td>E094</td></tr>
+          <tr><td>DistilBERT</td><td>inference</td><td>BF16</td><td class="num">81,384.43</td><td class="num">10.479</td><td class="num">&mdash;</td><td>E095</td></tr>
+          <tr><td>DistilBERT</td><td>inference</td><td>FP8</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td>E096 (deferred)</td></tr>
+        </tbody>
+      </table></div>
+      <p class="nerd-limitation">
+        Accuracy claim (98.4%) is from <code>precision_summary.csv</code> for
+        <code>distilbert-base-uncased-finetuned-sst-2-english</code> inference, BF16 (n=54 pooled) vs.
+        FP16 (n=3 pooled) &mdash; both report accuracy 0.984375 exactly. This is a pooled comparison
+        across the model class, not a single matched trial pair, and quality-loss/perplexity figures
+        for the base (non-finetuned) GPT-2/DistilBERT heads were not used for the accuracy claim since
+        that head has no meaningful classification target. Source pipeline note: "Performance-format
+        evidence alone does not establish application-level quality."
+      </p>
+    </div>
+
+    </details>
   </section>
 
   <section id="real-text">
@@ -1042,8 +1303,27 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
         way to get far more value from the same chip.
       </p>
       <p class="note">Based on 6 matched batch-size tests on the H100 chip, text-generation model.</p>
-      <a class="see-stats" href="#nerd-batching">Supporting evidence: throughput &amp; p50 latency by batch size &rarr;</a>
+      <a class="see-stats ev-link" href="#nerd-batching">Evidence below: throughput &amp; p50 latency by batch size &rarr;</a>
     </div>
+    <details class="evidence">
+    <summary><span class="ev-k">Evidence</span> Batching (H100, GPT-2 Small, pytorch_eager, single request stream)</summary>
+    <div class="nerd-block" id="nerd-batching">
+      <h3>Batching (H100, GPT-2 Small, pytorch_eager, single request stream)</h3>
+      <div class="nerd-table-wrap"><table class="nerd-table">
+        <thead><tr><th class="num">Batch size</th><th class="num">Mean tok/s</th><th class="num">Mean p50 latency (ms)</th><th class="num">n</th><th>Exp. ID</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td class="num">354.65</td><td class="num">360.946</td><td class="num">3</td><td>E132</td></tr>
+          <tr><td class="num">2</td><td class="num">663.24</td><td class="num">386.243</td><td class="num">3</td><td>E133</td></tr>
+          <tr><td class="num">4</td><td class="num">1,304.87</td><td class="num">392.717</td><td class="num">3</td><td>E134</td></tr>
+          <tr><td class="num">8</td><td class="num">2,577.31</td><td class="num">397.459</td><td class="num">3</td><td>E135</td></tr>
+          <tr><td class="num">16</td><td class="num">4,955.30</td><td class="num">413.376</td><td class="num">3</td><td>E136</td></tr>
+          <tr><td class="num">32</td><td class="num">9,463.20</td><td class="num">432.578</td><td class="num">3</td><td>E137</td></tr>
+        </tbody>
+      </table></div>
+      <p class="nerd-limitation">Throughput ratio 32:1 batch = 26.68&times;. Latency delta = +19.85%. A separate concurrent-request sweep (E138&ndash;E142, batch=1, concurrency 1&ndash;16) shows the same pattern via a different axis and is not duplicated here.</p>
+    </div>
+
+    </details>
   </section>
 
   <section id="inference-parallelization">
@@ -1249,8 +1529,34 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
         requests, the budget chip may be a smarter buy than its price tag suggests.
       </p>
       <p class="note">Based on 4 matched training/inference pairs across two model types, both chips.</p>
-      <a class="see-stats" href="#nerd-hardware">Supporting evidence: raw H100 vs. L40S condition data &rarr;</a>
+      <a class="see-stats ev-link" href="#nerd-hardware">Evidence below: raw H100 vs. L40S condition data &rarr;</a>
     </div>
+    <details class="evidence">
+    <summary><span class="ev-k">Evidence</span> RQ6 &middot; Hardware comparison (matched exact pairs)</summary>
+    <div class="nerd-block" id="nerd-hardware">
+      <h3>RQ6 &middot; Hardware comparison (matched exact pairs)</h3>
+      <div class="nerd-table-wrap"><table class="nerd-table">
+        <thead><tr><th>Workload</th><th>Mode</th><th>Platform</th><th class="num">Mean tok/s</th><th class="num">Mean mem (GB)</th><th class="num">Mean energy (J)</th><th class="num">n</th><th>Exp. ID</th></tr></thead>
+        <tbody>
+          <tr><td>GPT-2 Small</td><td>training</td><td>H100</td><td class="num">125,756.81</td><td class="num">28.265</td><td class="num">6,606.74</td><td class="num">3</td><td>E121@h100</td></tr>
+          <tr><td>GPT-2 Small</td><td>training</td><td>L40S</td><td class="num">45,827.24</td><td class="num">28.033</td><td class="num">&mdash;</td><td class="num">3</td><td>E123@l40s</td></tr>
+          <tr><td>GPT-2 Small</td><td>inference</td><td>H100</td><td class="num">289.80</td><td class="num">0.978</td><td class="num">5,913.20</td><td class="num">3</td><td>E122@h100</td></tr>
+          <tr><td>GPT-2 Small</td><td>inference</td><td>L40S</td><td class="num">288.79</td><td class="num">0.797</td><td class="num">&mdash;</td><td class="num">3</td><td>E124@l40s</td></tr>
+          <tr><td>DistilBERT</td><td>training</td><td>H100</td><td class="num">687,746.25</td><td class="num">5.229</td><td class="num">1,141.03</td><td class="num">3</td><td>E125@h100</td></tr>
+          <tr><td>DistilBERT</td><td>training</td><td>L40S</td><td class="num">282,559.85</td><td class="num">4.936</td><td class="num">&mdash;</td><td class="num">3</td><td>E127@l40s</td></tr>
+          <tr><td>DistilBERT</td><td>inference</td><td>H100</td><td class="num">80,686.18</td><td class="num">0.851</td><td class="num">17.06</td><td class="num">3</td><td>E126@h100</td></tr>
+          <tr><td>DistilBERT</td><td>inference</td><td>L40S</td><td class="num">92,126.80</td><td class="num">0.650</td><td class="num">&mdash;</td><td class="num">3</td><td>E128@l40s</td></tr>
+        </tbody>
+      </table></div>
+      <p class="nerd-limitation">
+        L40S energy telemetry is not populated for these conditions in the current evidence set
+        (dashes above), so per-chip energy/Watt cannot yet be compared directly &mdash; only H100 has
+        recorded energy for this matched set. Source pipeline note: "A hardware conclusion requires
+        matched exact L40S and H100 conditions; raw trials are never pooled."
+      </p>
+    </div>
+
+    </details>
   </section>
 
   <section id="power">
@@ -1325,9 +1631,87 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
         this entire project, for either speed or electricity use.
       </p>
       <p class="note">Power and energy figures use the project's "measured-region" telemetry &mdash; power draw sampled directly from the chip during the timed portion of each run, excluding warm-up and shutdown. Full-window estimates are excluded from these figures.</p>
-      <a class="see-stats" href="#nerd-power">Supporting evidence: watts, joules &amp; energy-per-token by condition &rarr;</a>
+      <a class="see-stats ev-link" href="#nerd-power">Evidence below: watts, joules &amp; energy-per-token by condition &rarr;</a>
     </div>
     <p class="xl-row"><a class="xl-link" href="diagnostics.html">Per-condition power draw, temperatures and clocks are in Diagnostics &rarr;</a></p>
+    <details class="evidence">
+    <summary><span class="ev-k">Evidence</span> RQ5 &middot; Power &amp; energy (H100, measured-region telemetry)</summary>
+    <div class="nerd-block" id="nerd-power">
+      <h3>RQ5 &middot; Power &amp; energy (H100, measured-region telemetry)</h3>
+      <p class="nerd-method">
+        <code>metric_nvidia_smi_power_draw_watts_measured_region</code> and
+        <code>metric_nvidia_smi_energy_joules_measured_region</code> from
+        <code>results/processed/experiments.csv</code>, averaged per condition (n=3), restricted to
+        rows with <code>energy_measurement_status = sufficient</code>. Energy-per-1k-tokens =
+        mean energy (J) &divide; (mean throughput &times; mean runtime, tokens) &times; 1000. This is
+        <em>not</em> the same figure as <code>hardware_summary.csv</code>'s per-trial energy column,
+        which reports raw joules rather than joules normalized by work done. L40S measured-region
+        power/energy is absent (empty) for the majority of conditions below &mdash; that is a
+        telemetry-coverage gap in the current evidence, not a claim that the L40S used zero power.
+      </p>
+      <div class="nerd-table-wrap"><table class="nerd-table">
+        <thead><tr><th>Workload</th><th>Format</th><th class="num">Mean power (W)</th><th class="num">Mean energy (J)</th><th class="num">J / 1k tok</th><th class="num">vs. FP32</th><th>Exp. ID</th></tr></thead>
+        <tbody>
+          <tr><td>GPT-2 Small</td><td>FP32</td><td class="num">614.5</td><td class="num">21,766.8</td><td class="num">10.288</td><td class="num">1.00&times;</td><td>E083@h100</td></tr>
+          <tr><td>GPT-2 Small</td><td>FP16</td><td class="num">526.8</td><td class="num">7,053.5</td><td class="num">2.654</td><td class="num">3.88&times;</td><td>E084@h100</td></tr>
+          <tr><td>GPT-2 Small</td><td>BF16</td><td class="num">512.7</td><td class="num">6,683.7</td><td class="num">2.550</td><td class="num">4.03&times;</td><td>E085@h100</td></tr>
+          <tr><td>GPT-2 Small</td><td>FP8</td><td class="num">486.1</td><td class="num">4,760.1</td><td class="num">1.744</td><td class="num">5.90&times;</td><td>E086@h100</td></tr>
+          <tr><td>DistilBERT</td><td>FP32</td><td class="num">603.9</td><td class="num">6,978.3</td><td class="num">2.591</td><td class="num">1.00&times;</td><td>E090@h100</td></tr>
+          <tr><td>DistilBERT</td><td>FP16</td><td class="num">480.4</td><td class="num">1,188.1</td><td class="num">0.1875</td><td class="num">13.82&times;</td><td>E091@h100</td></tr>
+          <tr><td>DistilBERT</td><td>BF16</td><td class="num">477.3</td><td class="num">1,138.4</td><td class="num">0.1780</td><td class="num">14.55&times;</td><td>E092@h100</td></tr>
+          <tr><td>DistilBERT</td><td>FP8</td><td class="num">387.7</td><td class="num">847.0</td><td class="num">0.1482</td><td class="num">17.48&times;</td><td>E093@h100</td></tr>
+          <tr><td>DistilBERT</td><td>FP8 (L40S)</td><td class="num">283.4</td><td class="num">1,145.9</td><td class="num">0.1820</td><td class="num">14.24&times;&#8225;</td><td>E093@l40s</td></tr>
+        </tbody>
+      </table></div>
+      <p class="nerd-method" style="margin-top:16px;">GPU-count scaling, DistilBERT, strong-scaling / DDP:</p>
+      <div class="nerd-table-wrap"><table class="nerd-table">
+        <thead><tr><th class="num">GPUs</th><th>Platform</th><th class="num">Total power (W)</th><th class="num">Mean energy (J)</th><th class="num">J / 1k tok</th><th class="num">Efficiency vs. 1 GPU</th><th>Exp. ID</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>H100</td><td class="num">625.2</td><td class="num">4,735.9</td><td class="num">0.3119</td><td class="num">1.00&times;</td><td>E038@h100</td></tr>
+          <tr><td class="num">2</td><td>H100</td><td class="num">1,124.8</td><td class="num">4,915.3</td><td class="num">0.2344</td><td class="num">1.33&times;</td><td>E039@h100</td></tr>
+          <tr><td class="num">4</td><td>H100</td><td class="num">1,960.6</td><td class="num">5,055.2</td><td class="num">0.1189</td><td class="num">2.62&times;</td><td>E040@h100</td></tr>
+          <tr><td class="num">4</td><td>L40S</td><td class="num">1,090.3</td><td class="num">7,924.0</td><td class="num">0.4691</td><td class="num">0.66&times;&#8225;</td><td>E040@l40s</td></tr>
+        </tbody>
+      </table></div>
+      <p class="nerd-method" style="margin-top:16px;">Batching, GPT-2 Small inference, H100, single request stream:</p>
+      <div class="nerd-table-wrap"><table class="nerd-table">
+        <thead><tr><th class="num">Batch size</th><th class="num">Mean power (W)</th><th class="num">Mean energy (J)</th><th class="num">J / 1k responses</th><th class="num">vs. batch=1</th><th>Exp. ID</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td class="num">131.9</td><td class="num">4,761.5</td><td class="num">211.98</td><td class="num">1.00&times;</td><td>E132@h100</td></tr>
+          <tr><td class="num">2</td><td class="num">129.1</td><td class="num">4,984.3</td><td class="num">114.71</td><td class="num">1.85&times;</td><td>E133@h100</td></tr>
+          <tr><td class="num">4</td><td class="num">130.5</td><td class="num">5,122.3</td><td class="num">59.67</td><td class="num">3.55&times;</td><td>E134@h100</td></tr>
+          <tr><td class="num">8</td><td class="num">134.4</td><td class="num">5,341.7</td><td class="num">30.87</td><td class="num">6.87&times;</td><td>E135@h100</td></tr>
+          <tr><td class="num">16</td><td class="num">139.2</td><td class="num">5,751.9</td><td class="num">16.89</td><td class="num">12.55&times;</td><td>E136@h100</td></tr>
+          <tr><td class="num">32</td><td class="num">150.2</td><td class="num">6,499.4</td><td class="num">9.815</td><td class="num">21.60&times;</td><td>E137@h100</td></tr>
+        </tbody>
+      </table></div>
+      <p class="nerd-limitation">
+        &#8225; The two L40S rows above are the only conditions in the current evidence set where
+        L40S measured-region power/energy telemetry is populated for a condition that also has an
+        H100 counterpart; they are not part of a systematic H100-vs-L40S energy study and should be
+        read as a single data point, not a platform-wide conclusion. Source pipeline note: "Only
+        measured-region energy records with sufficient samples are eligible for energy-efficiency
+        conclusions."
+      </p>
+      <p class="nerd-method" style="margin-top:16px;">Inference energy re-validation anchors (2026-09-26/27, DistilBERT, H100, single request stream):</p>
+      <div class="nerd-table-wrap"><table class="nerd-table">
+        <thead><tr><th>Format</th><th class="num">Prompt length</th><th class="num">Mean power (W)</th><th class="num">Mean energy (J)</th><th class="num">J / 1k tok</th><th class="num">vs. FP16 @128</th><th>Exp. ID</th></tr></thead>
+        <tbody>
+          <tr><td>FP16</td><td class="num">128</td><td class="num">142.2</td><td class="num">4,265.4</td><td class="num">1.336</td><td class="num">1.00&times;</td><td>E274@h100</td></tr>
+          <tr><td>BF16</td><td class="num">128</td><td class="num">142.2</td><td class="num">4,265.4</td><td class="num">1.275</td><td class="num">1.05&times;</td><td>E275@h100</td></tr>
+          <tr><td>BF16</td><td class="num">512</td><td class="num">179.1</td><td class="num">5,371.8</td><td class="num">0.441</td><td class="num">3.03&times;&sect;</td><td>E276@h100</td></tr>
+        </tbody>
+      </table></div>
+      <p class="nerd-limitation">
+        &sect; The 512-token row isn't a like-for-like precision comparison with the two 128-token rows
+        above &mdash; its lower J/1k-tok figure mostly reflects a longer prompt amortizing fixed
+        per-request overhead over more tokens (the same effect documented for batching elsewhere on
+        this page), not a precision effect. These three conditions re-validate the DistilBERT energy
+        figures already shown in the first table above; all three completed 2026-09-26/27, n=3 each.
+      </p>
+    </div>
+
+    </details>
   </section>
 
   <section id="lowbit">
@@ -1423,490 +1807,10 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
       </p>
     </div>
     <p class="note" style="padding: 0 4px;">
-      <a class="see-stats" href="#nerd-lowbit">Supporting evidence: exact figures, sample sizes &amp; source runs &rarr;</a>
+      <a class="see-stats ev-link" href="#nerd-lowbit">Evidence below: exact figures, sample sizes &amp; source runs &rarr;</a>
     </p>
-  </section>
-
-  <section id="recommendations">
-    <p class="section-kicker">Putting it together</p>
-    <h2>What this means in practice</h2>
-    <p class="section-intro">
-      Plain, practical takeaways from everything tested so far.
-    </p>
-    <div class="practical">
-      <div class="item"><b>Compress your numbers first.</b> It was the single biggest, cheapest speed win in the whole study (up to 5.3&times;), with no measured accuracy loss.</div>
-      <div class="item"><b>Default to the "memory-smart" splitting method</b> when using several chips &mdash; it matched or beat the simple full-copy method while using less memory.</div>
-      <div class="item"><b>Adding chips is worth it, up to 4.</b> Expect 91&ndash;97% of the theoretical benefit if the job scales with the hardware, a bit less (73%+) if you're splitting one fixed job.</div>
-      <div class="item"><b>If you're serving many users, batch their requests.</b> 26.7&times; more throughput for roughly 20% more individual wait &mdash; a very good trade.</div>
-      <div class="item"><b>Compare replicas with model splitting.</b> TinyLlama favoured single-GPU replicas; Qwen7B benefited from TP2. Choose using matched model and demand conditions.</div>
-      <div class="item"><b>Buy the premium chip for training; consider the budget chip for simple serving.</b> The price gap is easiest to justify when you're training, hardest to justify for light, one-at-a-time inference.</div>
-      <div class="item"><b>Turn on the free, low-risk switches.</b> Pinned memory loading and activation checkpointing (memory-saving pause points) each cost little and help when you're memory-constrained.</div>
-      <div class="item"><b>Check energy as well as speed.</b> Compact number formats and batching improved both speed and energy efficiency in those studies. The serving-layout comparisons show a trade-off: Qwen7B TP2 led throughput at concurrency 8, while TP4 used less energy per output token.</div>
-    </div>
-    <p class="xl-row" style="margin-top:16px"><span class="xl-k">Go further</span>
-      <a class="xl-link" href="recommendations.html">Rank these levers for your own model, GPU and GPU count (Recommendations) &rarr;</a>
-      <a class="xl-link" href="diagnostics.html">Check the hardware behind every result: power, memory, thermals (Diagnostics) &rarr;</a></p>
-  </section>
-
-  <section id="nerds">
-    <p class="section-kicker">Methodology &amp; sources</p>
-    <h2>Supporting Evidence &amp; Analysis</h2>
-    <p class="section-intro">
-      Everything above is a simplified retelling. This section is the opposite: an at-a-glance look
-      at how much evidence backs each finding, followed by the exact source experiment IDs, sample
-      sizes, and unrounded figures each finding above was built from, plus the methodology caveats
-      the project's own analysis pipeline attaches to them. No number here has been softened.
-    </p>
-    <p class="section-intro" style="margin-top:-12px;">
-      Looking for the full picture rather than one finding at a time? The
-      <a class="see-stats" href="catalog.html" style="margin-top:0;">Experiment Catalog &rarr;</a>
-      breaks the planned conditions down by research theme and study, with filters and the exact
-      parameters each comparison varied vs. held constant &mdash; built for walking through progress
-      study-by-study.
-    </p>
-    <div class="nerd-callout">
-      <b>Comparability classes, briefly:</b> <code>exact</code> means every control variable (model,
-      precision, batch size, sequence length, GPU count) matches between the compared conditions.
-      <code>platform_specific</code> means the condition only exists meaningfully on one platform
-      (e.g. an 8-GPU L40S full-node run with no H100 equivalent). <code>capacity_adjusted</code>
-      means a batch size or similar setting had to be reduced to fit the platform's memory, so it's
-      kept separate from <code>exact</code> comparisons rather than pooled with them. All figures
-      below are <code>exact</code> unless noted otherwise. Trial counts (<code>n</code>) are the
-      number of independently repeated runs a mean is drawn from &mdash; the pipeline requires at
-      least 3 per condition for a Must-Have result.
-    </div>
-
-<!-- LIVE_TRAINING_COVERAGE_START -->
-<div id="training-coverage" class="nerd-block">
-<h3>Training study coverage</h3>
-<p>The catalog now includes every checked-in E-number condition. Completed means at least one platform has the required collected trials; it does not imply both platforms are complete. Acceptance is displayed separately from performance evidence.</p>
-<div class="table-wrap"><table class="nerd-table"><thead><tr><th>L40S study</th><th>Completed conditions</th><th>Selected-cohort trials</th><th>Source range</th></tr></thead><tbody>
-<tr><td>Accumulation</td><td>48/48</td><td>144</td><td>E386@l40s–E433@l40s</td></tr>
-<tr><td>Sequence split</td><td>72/72</td><td>216</td><td>E434@l40s–E505@l40s</td></tr>
-<tr><td>Model size</td><td>28/28</td><td>84</td><td>E506@l40s–E533@l40s</td></tr>
-<tr><td>DDP communication</td><td>45/45</td><td>135</td><td>E534@l40s–E578@l40s</td></tr>
-<tr><td>Training stacks</td><td>29/29</td><td>87</td><td>E579@l40s–E607@l40s</td></tr>
-<tr><td>Placement/topology</td><td>13/22</td><td>40</td><td>E608@l40s–E633@l40s</td></tr>
-<tr><td>Real text</td><td>32/32</td><td>96</td><td>E638@l40s–E669@l40s</td></tr>
-<tr><td>Precision</td><td>0/28</td><td>0</td><td>E670@l40s–E697@l40s</td></tr>
-</tbody></table></div>
-</div><!-- LIVE_TRAINING_COVERAGE_END -->
-
-    <div class="coverage-overview">
-      <p class="chart-title">Evidence coverage, by test category</p>
-      <p class="chart-sub">Completed test runs vs. total planned, across every category in the experiment matrix &middot; 271 of 293 planned tests done (92%)</p>
-      <div id="chartCoverageMeters"></div>
-    </div>
-
-    <div class="nerd-toc">
-      <a href="#nerd-scaling">RQ1 &middot; Scaling</a>
-      <a href="#nerd-scaling-deep-dive">Scaling deep dive</a>
-      <a href="#nerd-strategy">RQ2 &middot; Strategy</a>
-      <a href="#nerd-precision">RQ3 &middot; Precision</a>
-      <a href="#nerd-communication">RQ4 &middot; Communication</a>
-      <a href="#nerd-hardware">RQ6 &middot; Hardware</a>
-      <a href="#nerd-batching">Batching</a>
-      <a href="#nerd-power">RQ5 &middot; Power &amp; energy</a>
-      <a href="#nerd-lowbit">7B model</a>
-    </div>
-
-    <div class="nerd-block" id="nerd-scaling-deep-dive">
-      <h3>Scaling deep dive &middot; synchronization frequency (L40S, controlled S1 wave)</h3>
-      <p class="nerd-method">
-        Weak scaling holds each workload's micro-batch and sequence length fixed while GPU count and
-        global batch grow together. Each accumulation setting uses its own matched one-GPU baseline,
-        so the efficiency figures remove the single-GPU speedup that accumulation itself produces.
-        Efficiency = throughput at N GPUs &divide; (N &times; matched one-GPU throughput). Every listed
-        condition completed three trials with no failures or OOMs.
-      </p>
-      <div class="chart-panel" style="margin-bottom: 14px;">
-        <p class="chart-title">Weak-scaling efficiency by model and accumulation</p>
-        <p class="chart-sub">Solid lines: synchronize every micro-batch &middot; dashed lines: synchronize every eight micro-batches</p>
-        <div id="chartScalingDeepDiveLines"></div>
-      </div>
-      <div class="nerd-table-wrap"><table class="nerd-table">
-        <thead><tr><th>Workload</th><th class="num">Accum.</th><th class="num">2-GPU eff.</th><th class="num">4-GPU eff.</th><th class="num">8-GPU eff.</th><th class="num">8-GPU comm. share</th><th class="num">Peak mem. at max GPUs</th><th>Source conditions</th></tr></thead>
-        <tbody>
-          <tr><td>GPT-2 Small</td><td class="num">1</td><td class="num">89.166%</td><td class="num">89.354%</td><td class="num">87.704%</td><td class="num">12.074%</td><td class="num">15.236 GB</td><td>E386&ndash;E389</td></tr>
-          <tr><td>GPT-2 Small</td><td class="num">8</td><td class="num">98.327%</td><td class="num">97.585%</td><td class="num">96.878%</td><td class="num">3.102%</td><td class="num">16.893 GB</td><td>E398&ndash;E401</td></tr>
-          <tr><td>DistilBERT</td><td class="num">1</td><td class="num">83.782%</td><td class="num">80.122%</td><td class="num">78.604%</td><td class="num">21.383%</td><td class="num">5.613 GB</td><td>E402&ndash;E405</td></tr>
-          <tr><td>DistilBERT</td><td class="num">8</td><td class="num">97.016%</td><td class="num">96.161%</td><td class="num">95.173%</td><td class="num">4.853%</td><td class="num">5.832 GB</td><td>E414&ndash;E417</td></tr>
-          <tr><td>TinyLlama</td><td class="num">1</td><td class="num">71.924%</td><td class="num">58.189%</td><td class="num">54.171%</td><td class="num">45.839%</td><td class="num">31.385 GB</td><td>E418&ndash;E421</td></tr>
-          <tr><td>TinyLlama</td><td class="num">8</td><td class="num">93.723%</td><td class="num">89.105%</td><td class="num">87.392%*</td><td class="num">12.566%*</td><td class="num">36.410 GB*</td><td>E430&ndash;E433</td></tr>
-        </tbody>
-      </table></div>
-      <p class="nerd-method" style="margin-top:16px;">Fixed-global-batch-64 GPT-2 strong-scaling diagonal:</p>
-      <div class="nerd-table-wrap"><table class="nerd-table">
-        <thead><tr><th class="num">GPUs</th><th class="num">Accum.</th><th class="num">Mean tok/s</th><th class="num">Speedup</th><th class="num">Efficiency</th><th>Source</th></tr></thead>
-        <tbody>
-          <tr><td class="num">1</td><td class="num">8</td><td class="num">42,412.64</td><td class="num">1.000&times;</td><td class="num">100.000%</td><td>E398</td></tr>
-          <tr><td class="num">2</td><td class="num">4</td><td class="num">81,885.94</td><td class="num">1.931&times;</td><td class="num">96.534%</td><td>E395</td></tr>
-          <tr><td class="num">4</td><td class="num">2</td><td class="num">155,142.88</td><td class="num">3.658&times;</td><td class="num">91.447%</td><td>E392</td></tr>
-          <tr><td class="num">8</td><td class="num">1</td><td class="num">279,008.47</td><td class="num">6.578&times;</td><td class="num">82.229%</td><td>E389</td></tr>
-        </tbody>
-      </table></div>
-      <p class="nerd-limitation">
-        * E433's three raw trials were pulled after the checked-in derived deep-dive CSV/report was
-        generated. Their mean throughput is 92,872.79 tok/s, yielding 87.392% efficiency against
-        E430; the communication share uses their mean p50 step time against E430. The other figures
-        come from <code>scaling_deep_dive_conditions.csv</code>. Multi-GPU placement is recorded as
-        <code>unknown</code> for this wave, so topology cannot yet be separated from the aggregate
-        L40S result. S2&ndash;S8 and the H100 side of the deep dive have not been collected; these are
-        L40S, default-DDP, fixed-shape S1 conclusions only. TinyLlama accumulation 8 peaks at 81.8%
-        of the observed usable L40S capacity, inside the study's 85% memory rule but with modest
-        headroom.
-      </p>
-    </div>
-
-    <div class="nerd-block" id="nerd-scaling">
-      <h3>RQ1 &middot; Scaling efficiency (H100, exact)</h3>
-      <p class="nerd-method">
-        Efficiency = speedup &divide; chip-count ratio, where speedup = mean throughput at N chips
-        &divide; mean throughput at the baseline chip count, within matched workload / precision /
-        strategy. "Same-size-per-chip" = weak scaling (global batch scales with GPU count).
-        "Fixed-total-job" = strong scaling (global batch held constant).
-      </p>
-      <div class="chart-panel" style="margin-bottom: 14px;">
-        <p class="chart-title">Efficiency vs. chip count, by workload</p>
-        <p class="chart-sub">100% = perfect scaling &middot; dashed = fixed-total-job &middot; the table's GPT-2 fixed-total-job row is baselined differently, so it's left off this chart</p>
-        <div id="chartScalingLine"></div>
-      </div>
-      <div class="nerd-table-wrap"><table class="nerd-table">
-        <thead><tr><th>Workload</th><th>Type</th><th>GPUs</th><th>Baseline</th><th class="num">Speedup</th><th class="num">Efficiency</th><th class="num">Mean tok/s</th><th class="num">n</th><th>Source conditions</th></tr></thead>
-        <tbody>
-          <tr><td>GPT-2 Small</td><td>same-size-per-chip</td><td class="num">2</td><td class="num">1</td><td class="num">1.939483</td><td class="num">96.974%</td><td class="num">243,625.72</td><td class="num">9</td><td>E035, E036, E037</td></tr>
-          <tr><td>GPT-2 Small</td><td>same-size-per-chip</td><td class="num">4</td><td class="num">1</td><td class="num">3.886951</td><td class="num">97.174%</td><td class="num">488,254.35</td><td class="num">9</td><td>E035, E036, E037</td></tr>
-          <tr><td>DistilBERT</td><td>same-size-per-chip</td><td class="num">2</td><td class="num">1</td><td class="num">1.827285</td><td class="num">91.363%</td><td class="num">1,257,182.58</td><td class="num">9</td><td>E041, E042, E043</td></tr>
-          <tr><td>DistilBERT</td><td>same-size-per-chip</td><td class="num">4</td><td class="num">1</td><td class="num">3.695329</td><td class="num">92.383%</td><td class="num">2,542,408.16</td><td class="num">9</td><td>E041, E042, E043</td></tr>
-          <tr><td>DistilBERT</td><td>fixed-total-job</td><td class="num">2</td><td class="num">1</td><td class="num">1.733375</td><td class="num">86.669%</td><td class="num">1,499,617.02</td><td class="num">9</td><td>E038, E039, E040</td></tr>
-          <tr><td>DistilBERT</td><td>fixed-total-job</td><td class="num">4</td><td class="num">1</td><td class="num">2.937814</td><td class="num">73.445%</td><td class="num">2,541,627.45</td><td class="num">9</td><td>E038, E039, E040</td></tr>
-          <tr><td>TinyLlama</td><td>same-size-per-chip</td><td class="num">2</td><td class="num">1</td><td class="num">1.847709</td><td class="num">92.386%</td><td class="num">67,151.39</td><td class="num">9</td><td>E287, E288, E289</td></tr>
-          <tr><td>TinyLlama</td><td>same-size-per-chip</td><td class="num">4</td><td class="num">1</td><td class="num">3.685986</td><td class="num">92.150%</td><td class="num">133,960.03</td><td class="num">9</td><td>E287, E288, E289</td></tr>
-          <tr><td>TinyLlama</td><td>fixed-total-job</td><td class="num">2</td><td class="num">1</td><td class="num">1.616375</td><td class="num">80.819%</td><td class="num">67,235.81</td><td class="num">6</td><td>E044, E045</td></tr>
-          <tr><td>GPT-2 Small</td><td>fixed-total-job</td><td class="num">4</td><td class="num">2&#8224;</td><td class="num">1.885152</td><td class="num">94.258%</td><td class="num">489,142.86</td><td class="num">6</td><td>E033, E034</td></tr>
-        </tbody>
-      </table></div>
-      <p class="nerd-limitation">
-        &#8224; GPT-2's fixed-total-job 1-GPU reference (E032) has not been run yet, so that row is
-        baselined against 2 GPUs instead of 1 and is not directly comparable to the other efficiency
-        percentages in this table. Source pipeline note: "Speedup is calculated within this platform,
-        comparability class, workload, precision, and strategy." A capacity-adjusted probe (E256,
-        2026-09-26) gives a data point close to a true 1-GPU baseline (132,882.50 mean tok/s, n=3);
-        substituting it for the missing E032 would put fixed-total-job efficiency at 4 GPUs around 92%,
-        in line with the same-size-per-chip results above. E256 uses a different batch/gradient-
-        accumulation configuration than E033/E034 to fit within memory limits (comparability:
-        capacity_adjusted), so treat that figure as indicative rather than a direct substitute for E032.
-        H100 scaling data above 4 GPUs has not been collected yet.
-      </p>
-    </div>
-
-    <div class="nerd-block" id="nerd-tinyllama-weak-scaling">
-      <h3>RQ1 &middot; TinyLlama weak scaling (H100 and L40S)</h3>
-      <p class="nerd-method">
-        Same-size-per-chip (weak) scaling: per-GPU batch held constant (8 on H100, 2 on L40S) while
-        GPU count and global batch grow together. This pipeline's weak-scaling efficiency is baseline
-        runtime &divide; runtime at N chips. On H100 that agrees with the speedup &divide; chip-ratio
-        formula used in the table above to three decimal places; on L40S the two diverge because
-        E291's contended trials inflate runtime more than they cut mean throughput. Each platform
-        is baselined against its own 1-GPU condition (E287 on H100, E290 on L40S). The per-GPU batch
-        differs by platform, so the two lines are separate results, not a controlled chip comparison.
-      </p>
-      <div class="chart-panel" style="margin-bottom: 14px;">
-        <p class="chart-title">Weak-scaling efficiency by chip count, by platform</p>
-        <p class="chart-sub">100% = perfect scaling &middot; L40S 2-chip point affected by contention, see limitation below</p>
-        <div id="chartTinyllamaWeakScaling"></div>
-      </div>
-      <div class="nerd-table-wrap"><table class="nerd-table">
-        <thead><tr><th>Platform</th><th class="num">GPUs</th><th class="num">Baseline</th><th class="num">Speedup</th><th class="num">Efficiency</th><th class="num">Mean tok/s</th><th class="num">n</th><th>Source conditions</th></tr></thead>
-        <tbody>
-          <tr><td>H100</td><td class="num">2</td><td class="num">1</td><td class="num">1.847709</td><td class="num">92.386%</td><td class="num">67,151.39</td><td class="num">9</td><td>E287, E288, E289</td></tr>
-          <tr><td>H100</td><td class="num">4</td><td class="num">1</td><td class="num">3.685986</td><td class="num">92.150%</td><td class="num">133,960.03</td><td class="num">9</td><td>E287, E288, E289</td></tr>
-          <tr><td>L40S</td><td class="num">2</td><td class="num">1</td><td class="num">0.462415</td><td class="num">7.065%*</td><td class="num">3,663.37</td><td class="num">12</td><td>E290, E291, E292, E293</td></tr>
-          <tr><td>L40S</td><td class="num">4</td><td class="num">1</td><td class="num">1.301809</td><td class="num">32.545%</td><td class="num">10,313.26</td><td class="num">12</td><td>E290, E291, E292, E293</td></tr>
-          <tr><td>L40S</td><td class="num">8</td><td class="num">1</td><td class="num">3.200664</td><td class="num">40.009%</td><td class="num">25,356.46</td><td class="num">12</td><td>E290, E291, E292, E293</td></tr>
-        </tbody>
-      </table></div>
-      <p class="nerd-limitation">
-        * The 2-chip condition (E291) is the weakest point in this wave: two of its three trials
-        (r001, r002) took ~570s of measured wall-clock time against ~61s for the third (r003), at
-        matched GPU utilisation, with no recorded error and no corresponding inflation in r001's
-        AllReduce time &mdash; consistent with transient multi-tenant contention on the shared node
-        (research-node-b) rather than a workload or framework fault. The efficiency above is the unfiltered
-        3-trial mean, this pipeline's standard aggregation; using only the uncontended trial (r003)
-        instead gives roughly 60% efficiency at 2 chips, closer to the 33&ndash;40% seen at 4 and 8.
-        Either reading is well short of the 92% the matched H100 wave reached for the same model.
-        The H100 wave (E287 1 chip, baseline; E288 2; E289 4) ran on research-node-a with no comparable
-        anomaly: per-condition runtimes stayed within about 9% of each other across trials and
-        GPU utilisation was 98.7&ndash;99.3% throughout. It shows TinyLlama scales on H100 as well
-        as GPT-2 Small and DistilBERT do when work grows with chip count, so the L40S shortfall is
-        a platform-specific result rather than a property of the model. This wave alone does not
-        say which part of the L40S setup is responsible, and H100 has no 8-GPU point to compare
-        with E293. Source conditions E290 (1 chip, baseline), E291 (2), E292 (4), E293 (8);
-        n is all of a platform's conditions' trials (3 each), matching this table's
-        source-citation convention above.
-      </p>
-    </div>
-
-    <div class="nerd-block" id="nerd-strategy">
-      <h3>RQ2 &middot; Strategy throughput/memory trade-off (H100, exact)</h3>
-      <p class="nerd-method">
-        "Pareto frontier" (pipeline label) = no other tested method beat this one on both throughput
-        and memory simultaneously. "Dominated" = at least one other method beat it on both axes.
-        DDP = full-copy. FSDP = sharded parameters/gradients/optimizer state. ZeRO 1/2/3 = DeepSpeed,
-        increasing sharding depth.
-      </p>
-      <div class="chart-grid" style="margin-top: 0; margin-bottom: 14px;">
-        <div class="chart-panel">
-          <p class="chart-title">GPT-2 Small &mdash; speed vs. memory, by method</p>
-          <p class="chart-sub">2-chip runs, where every method was tested &middot; up-right is better</p>
-          <div id="chartStrategyScatterGpt2"></div>
-        </div>
-        <div class="chart-panel">
-          <p class="chart-title">DistilBERT &mdash; speed vs. memory, by method</p>
-          <p class="chart-sub">2-chip runs, where every method was tested &middot; up-right is better</p>
-          <div id="chartStrategyScatterDistilbert"></div>
-        </div>
-      </div>
-      <div class="nerd-table-wrap"><table class="nerd-table">
-        <thead><tr><th>Workload</th><th class="num">GPUs</th><th>Strategy</th><th class="num">Mean tok/s</th><th class="num">Max mem (GB)</th><th class="num">n</th><th>Verdict</th><th>Source</th></tr></thead>
-        <tbody>
-          <tr><td>GPT-2 Small</td><td class="num">2</td><td>DDP</td><td class="num">243,865.36</td><td class="num">29.278</td><td class="num">3</td><td>Dominated</td><td>E047</td></tr>
-          <tr><td>GPT-2 Small</td><td class="num">2</td><td>DeepSpeed ZeRO-1</td><td class="num">290,534.30</td><td class="num">24.517</td><td class="num">3</td><td>Pareto</td><td>E052</td></tr>
-          <tr><td>GPT-2 Small</td><td class="num">2</td><td>DeepSpeed ZeRO-2</td><td class="num">290,465.80</td><td class="num">24.517</td><td class="num">3</td><td>Dominated</td><td>E053</td></tr>
-          <tr><td>GPT-2 Small</td><td class="num">2</td><td>DeepSpeed ZeRO-3</td><td class="num">265,114.36</td><td class="num">26.038</td><td class="num">3</td><td>Dominated</td><td>E054</td></tr>
-          <tr><td>GPT-2 Small</td><td class="num">2</td><td>FSDP</td><td class="num">248,566.51</td><td class="num">29.481</td><td class="num">6</td><td>Dominated</td><td>E049, E051</td></tr>
-          <tr><td>GPT-2 Small</td><td class="num">4</td><td>DDP</td><td class="num">488,939.59</td><td class="num">29.608</td><td class="num">3</td><td>Dominated</td><td>E048</td></tr>
-          <tr><td>GPT-2 Small</td><td class="num">4</td><td>FSDP</td><td class="num">501,675.87</td><td class="num">29.464</td><td class="num">3</td><td>Pareto</td><td>E050</td></tr>
-          <tr><td>DistilBERT</td><td class="num">2</td><td>DDP</td><td class="num">1,256,938.03</td><td class="num">6.251</td><td class="num">3</td><td>Dominated</td><td>E055</td></tr>
-          <tr><td>DistilBERT</td><td class="num">2</td><td>DeepSpeed ZeRO-1</td><td class="num">1,182,332.41</td><td class="num">6.255</td><td class="num">3</td><td>Dominated</td><td>E060</td></tr>
-          <tr><td>DistilBERT</td><td class="num">2</td><td>DeepSpeed ZeRO-2</td><td class="num">1,173,375.24</td><td class="num">6.255</td><td class="num">3</td><td>Dominated</td><td>E061</td></tr>
-          <tr><td>DistilBERT</td><td class="num">2</td><td>DeepSpeed ZeRO-3</td><td class="num">627,027.43</td><td class="num">6.071</td><td class="num">3</td><td>Dominated</td><td>E062</td></tr>
-          <tr><td>DistilBERT</td><td class="num">2</td><td>FSDP</td><td class="num">1,277,842.35</td><td class="num">5.608</td><td class="num">6</td><td>Pareto</td><td>E057, E059</td></tr>
-          <tr><td>DistilBERT</td><td class="num">4</td><td>DDP</td><td class="num">2,543,518.18</td><td class="num">6.581</td><td class="num">3</td><td>Dominated</td><td>E056</td></tr>
-          <tr><td>DistilBERT</td><td class="num">4</td><td>FSDP</td><td class="num">2,708,000.88</td><td class="num">5.659</td><td class="num">3</td><td>Pareto</td><td>E058</td></tr>
-        </tbody>
-      </table></div>
-      <p class="nerd-limitation">Source pipeline note: "This is an observed throughput-memory trade-off for matched conditions, not a universal strategy ranking."</p>
-    </div>
-
-    <div class="nerd-block" id="nerd-tinyllama-strategy">
-      <h3>RQ2 &middot; TinyLlama strategy sweep</h3>
-      <p class="nerd-method">
-        These two charts hold H100, two GPUs, BF16, model revision, 1,024-token sequence and
-        per-GPU batch 8 constant while the distributed strategy changes. Higher throughput and
-        lower memory are preferable, but optimizer/implementation details and training loss
-        differ across backends; this is a measured systems trade-off, not an equal-quality ranking.
-      </p>
-      <div class="chart-grid" style="margin-top: 0; margin-bottom: 14px;">
-        <div class="chart-panel">
-          <p class="chart-title">H100 &middot; two GPUs &middot; training speed</p>
-          <p class="chart-sub">Thousands of tokens/second; higher is better</p>
-          <div id="chartTinyllamaStrategySpeed"></div>
-        </div>
-        <div class="chart-panel">
-          <p class="chart-title">H100 &middot; two GPUs &middot; memory</p>
-          <p class="chart-sub">Mean reported GPU memory in GB; lower is better</p>
-          <div id="chartTinyllamaStrategyMemory"></div>
-        </div>
-      </div>
-      <p class="nerd-method">At four H100 GPUs and eight L40S GPUs only DDP and full-shard FSDP were paired. Each pair keeps its own platform and per-GPU batch fixed; do not compare their absolute rates across platforms.</p>
-      <div class="nerd-table-wrap"><table class="nerd-table">
-        <thead><tr><th>Platform</th><th class="num">GPUs</th><th class="num">Batch/GPU</th><th>Strategy</th><th class="num">Mean tok/s</th><th class="num">Mean memory (GB)</th><th class="num">n</th><th>Source</th></tr></thead>
-        <tbody id="tinyllamaStrategyRows"></tbody>
-      </table></div>
-      <p class="nerd-limitation">Exact comparability applies within each platform at the same GPU count and batch, not between H100 and L40S. Rows show means across completed trials; no cross-platform pooling.</p>
-    </div>
-
-    <div class="nerd-block" id="nerd-precision">
-      <h3>RQ3 &middot; Precision (H100, matched single-condition trials)</h3>
-      <p class="nerd-method">
-        Figures below are per-experiment trial means from <code>trial_summary.csv</code>, matched to
-        their precision label via <code>experiment_tracker.csv</code> &mdash; <em>not</em> the pooled
-        <code>precision_summary.csv</code> averages, which mix in every other condition that happens
-        to default to BF16 (up to 120+ trials) and would overstate BF16's apparent lead. Each row
-        below is a single controlled condition, 3 trials each, same batch/sequence settings within
-        its workload.
-      </p>
-      <div class="nerd-table-wrap"><table class="nerd-table">
-        <thead><tr><th>Workload</th><th>Mode</th><th>Format</th><th class="num">Mean tok/s</th><th class="num">Mean runtime (s)</th><th class="num">vs. FP32</th><th>Exp. ID</th></tr></thead>
-        <tbody>
-          <tr><td>GPT-2 Small</td><td>training</td><td>FP32</td><td class="num">46,251.07</td><td class="num">45.761</td><td class="num">1.00&times;</td><td>E083</td></tr>
-          <tr><td>GPT-2 Small</td><td>training</td><td>FP16</td><td class="num">122,367.11</td><td class="num">21.710</td><td class="num">2.65&times;</td><td>E084</td></tr>
-          <tr><td>GPT-2 Small</td><td>training</td><td>BF16</td><td class="num">125,673.98</td><td class="num">20.854</td><td class="num">2.72&times;</td><td>E085</td></tr>
-          <tr><td>GPT-2 Small</td><td>training</td><td>FP8</td><td class="num">167,305.33</td><td class="num">16.318</td><td class="num">3.62&times;</td><td>E086</td></tr>
-          <tr><td>GPT-2 Small</td><td>inference</td><td>FP16</td><td class="num">270.85</td><td class="num">56.900</td><td class="num">&mdash;</td><td>E087</td></tr>
-          <tr><td>GPT-2 Small</td><td>inference</td><td>BF16</td><td class="num">290.07</td><td class="num">53.735</td><td class="num">&mdash;</td><td>E088</td></tr>
-          <tr><td>GPT-2 Small</td><td>inference</td><td>FP8</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td>E089 (deferred)</td></tr>
-          <tr><td>DistilBERT</td><td>training</td><td>FP32</td><td class="num">141,780.81</td><td class="num">18.997</td><td class="num">1.00&times;</td><td>E090</td></tr>
-          <tr><td>DistilBERT</td><td>training</td><td>FP16</td><td class="num">662,546.09</td><td class="num">9.561</td><td class="num">4.67&times;</td><td>E091</td></tr>
-          <tr><td>DistilBERT</td><td>training</td><td>BF16</td><td class="num">686,880.63</td><td class="num">9.312</td><td class="num">4.84&times;</td><td>E092</td></tr>
-          <tr><td>DistilBERT</td><td>training</td><td>FP8</td><td class="num">750,064.52</td><td class="num">7.623</td><td class="num">5.29&times;</td><td>E093</td></tr>
-          <tr><td>DistilBERT</td><td>inference</td><td>FP16</td><td class="num">75,970.69</td><td class="num">11.085</td><td class="num">&mdash;</td><td>E094</td></tr>
-          <tr><td>DistilBERT</td><td>inference</td><td>BF16</td><td class="num">81,384.43</td><td class="num">10.479</td><td class="num">&mdash;</td><td>E095</td></tr>
-          <tr><td>DistilBERT</td><td>inference</td><td>FP8</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td>E096 (deferred)</td></tr>
-        </tbody>
-      </table></div>
-      <p class="nerd-limitation">
-        Accuracy claim (98.4%) is from <code>precision_summary.csv</code> for
-        <code>distilbert-base-uncased-finetuned-sst-2-english</code> inference, BF16 (n=54 pooled) vs.
-        FP16 (n=3 pooled) &mdash; both report accuracy 0.984375 exactly. This is a pooled comparison
-        across the model class, not a single matched trial pair, and quality-loss/perplexity figures
-        for the base (non-finetuned) GPT-2/DistilBERT heads were not used for the accuracy claim since
-        that head has no meaningful classification target. Source pipeline note: "Performance-format
-        evidence alone does not establish application-level quality."
-      </p>
-    </div>
-
-    <div class="nerd-block" id="nerd-communication">
-      <h3>RQ4 &middot; Communication &amp; data movement</h3>
-      <p class="nerd-method">
-        AllReduce time is the mean measured synchronization time per training step, 2-GPU DDP,
-        <code>platform_specific</code> comparability class (this microbenchmark is not run at every
-        GPU count on every platform, so H100/L40S here are each read within their own set, matched
-        by workload and strategy). NCCL bandwidth is the effective collective-communication bandwidth
-        recorded on the same step.
-      </p>
-      <div class="nerd-table-wrap"><table class="nerd-table">
-        <thead><tr><th>Workload</th><th>Strategy</th><th>Platform</th><th class="num">GPUs</th><th class="num">Mean AllReduce (s)</th><th class="num">Mean NCCL BW (Gbps)</th><th class="num">n</th><th>Exp. ID</th></tr></thead>
-        <tbody>
-          <tr><td>GPT-2 Small</td><td>DDP</td><td>H100</td><td class="num">2</td><td class="num">0.0006633</td><td class="num">101.175</td><td class="num">3</td><td>E113@h100</td></tr>
-          <tr><td>GPT-2 Small</td><td>DDP</td><td>L40S</td><td class="num">2</td><td class="num">0.0043443</td><td class="num">17.490</td><td class="num">3</td><td>E113@l40s</td></tr>
-          <tr><td>GPT-2 Small</td><td>FSDP</td><td>H100</td><td class="num">2</td><td class="num">0.0006615</td><td class="num">101.450</td><td class="num">3</td><td>E114@h100</td></tr>
-          <tr><td>GPT-2 Small</td><td>FSDP</td><td>L40S</td><td class="num">2</td><td class="num">0.0032127</td><td class="num">20.897</td><td class="num">3</td><td>E114@l40s</td></tr>
-          <tr><td>DistilBERT</td><td>DDP</td><td>H100</td><td class="num">2</td><td class="num">0.0006635</td><td class="num">101.149</td><td class="num">3</td><td>E117@h100</td></tr>
-          <tr><td>DistilBERT</td><td>DDP</td><td>L40S</td><td class="num">2</td><td class="num">0.0304546</td><td class="num">9.170</td><td class="num">3</td><td>E117@l40s</td></tr>
-          <tr><td>DistilBERT</td><td>FSDP</td><td>H100</td><td class="num">2</td><td class="num">0.0006608</td><td class="num">101.555</td><td class="num">3</td><td>E118@h100</td></tr>
-          <tr><td>DistilBERT</td><td>FSDP</td><td>L40S</td><td class="num">2</td><td class="num">0.0031901</td><td class="num">21.039</td><td class="num">3</td><td>E118@l40s</td></tr>
-        </tbody>
-      </table></div>
-      <p class="nerd-method" style="margin-top:16px;">
-        Pinned-memory data-loading comparison, GPT-2, H100, <code>num_workers</code>=4,
-        <code>prefetch_factor</code>=4:
-      </p>
-      <div class="nerd-table-wrap"><table class="nerd-table">
-        <thead><tr><th>Pinned memory</th><th class="num">Mean data-loading (s)</th><th class="num">Mean transfer (s)</th><th class="num">Mean tok/s</th><th class="num">n</th><th>Exp. ID</th></tr></thead>
-        <tbody>
-          <tr><td>Off</td><td class="num">0.074031</td><td class="num">0.024450</td><td class="num">124,569.72</td><td class="num">3</td><td>E101@h100</td></tr>
-          <tr><td>On</td><td class="num">0.006034</td><td class="num">0.013621</td><td class="num">125,312.54</td><td class="num">3</td><td>E102@h100</td></tr>
-        </tbody>
-      </table></div>
-      <p class="nerd-limitation">Source pipeline note: "Standalone communication and loader measurements do not by themselves prove in-loop causal attribution."</p>
-    </div>
-
-    <div class="nerd-block" id="nerd-hardware">
-      <h3>RQ6 &middot; Hardware comparison (matched exact pairs)</h3>
-      <div class="nerd-table-wrap"><table class="nerd-table">
-        <thead><tr><th>Workload</th><th>Mode</th><th>Platform</th><th class="num">Mean tok/s</th><th class="num">Mean mem (GB)</th><th class="num">Mean energy (J)</th><th class="num">n</th><th>Exp. ID</th></tr></thead>
-        <tbody>
-          <tr><td>GPT-2 Small</td><td>training</td><td>H100</td><td class="num">125,756.81</td><td class="num">28.265</td><td class="num">6,606.74</td><td class="num">3</td><td>E121@h100</td></tr>
-          <tr><td>GPT-2 Small</td><td>training</td><td>L40S</td><td class="num">45,827.24</td><td class="num">28.033</td><td class="num">&mdash;</td><td class="num">3</td><td>E123@l40s</td></tr>
-          <tr><td>GPT-2 Small</td><td>inference</td><td>H100</td><td class="num">289.80</td><td class="num">0.978</td><td class="num">5,913.20</td><td class="num">3</td><td>E122@h100</td></tr>
-          <tr><td>GPT-2 Small</td><td>inference</td><td>L40S</td><td class="num">288.79</td><td class="num">0.797</td><td class="num">&mdash;</td><td class="num">3</td><td>E124@l40s</td></tr>
-          <tr><td>DistilBERT</td><td>training</td><td>H100</td><td class="num">687,746.25</td><td class="num">5.229</td><td class="num">1,141.03</td><td class="num">3</td><td>E125@h100</td></tr>
-          <tr><td>DistilBERT</td><td>training</td><td>L40S</td><td class="num">282,559.85</td><td class="num">4.936</td><td class="num">&mdash;</td><td class="num">3</td><td>E127@l40s</td></tr>
-          <tr><td>DistilBERT</td><td>inference</td><td>H100</td><td class="num">80,686.18</td><td class="num">0.851</td><td class="num">17.06</td><td class="num">3</td><td>E126@h100</td></tr>
-          <tr><td>DistilBERT</td><td>inference</td><td>L40S</td><td class="num">92,126.80</td><td class="num">0.650</td><td class="num">&mdash;</td><td class="num">3</td><td>E128@l40s</td></tr>
-        </tbody>
-      </table></div>
-      <p class="nerd-limitation">
-        L40S energy telemetry is not populated for these conditions in the current evidence set
-        (dashes above), so per-chip energy/Watt cannot yet be compared directly &mdash; only H100 has
-        recorded energy for this matched set. Source pipeline note: "A hardware conclusion requires
-        matched exact L40S and H100 conditions; raw trials are never pooled."
-      </p>
-    </div>
-
-    <div class="nerd-block" id="nerd-batching">
-      <h3>Batching (H100, GPT-2 Small, pytorch_eager, single request stream)</h3>
-      <div class="nerd-table-wrap"><table class="nerd-table">
-        <thead><tr><th class="num">Batch size</th><th class="num">Mean tok/s</th><th class="num">Mean p50 latency (ms)</th><th class="num">n</th><th>Exp. ID</th></tr></thead>
-        <tbody>
-          <tr><td class="num">1</td><td class="num">354.65</td><td class="num">360.946</td><td class="num">3</td><td>E132</td></tr>
-          <tr><td class="num">2</td><td class="num">663.24</td><td class="num">386.243</td><td class="num">3</td><td>E133</td></tr>
-          <tr><td class="num">4</td><td class="num">1,304.87</td><td class="num">392.717</td><td class="num">3</td><td>E134</td></tr>
-          <tr><td class="num">8</td><td class="num">2,577.31</td><td class="num">397.459</td><td class="num">3</td><td>E135</td></tr>
-          <tr><td class="num">16</td><td class="num">4,955.30</td><td class="num">413.376</td><td class="num">3</td><td>E136</td></tr>
-          <tr><td class="num">32</td><td class="num">9,463.20</td><td class="num">432.578</td><td class="num">3</td><td>E137</td></tr>
-        </tbody>
-      </table></div>
-      <p class="nerd-limitation">Throughput ratio 32:1 batch = 26.68&times;. Latency delta = +19.85%. A separate concurrent-request sweep (E138&ndash;E142, batch=1, concurrency 1&ndash;16) shows the same pattern via a different axis and is not duplicated here.</p>
-    </div>
-
-    <div class="nerd-block" id="nerd-power">
-      <h3>RQ5 &middot; Power &amp; energy (H100, measured-region telemetry)</h3>
-      <p class="nerd-method">
-        <code>metric_nvidia_smi_power_draw_watts_measured_region</code> and
-        <code>metric_nvidia_smi_energy_joules_measured_region</code> from
-        <code>results/processed/experiments.csv</code>, averaged per condition (n=3), restricted to
-        rows with <code>energy_measurement_status = sufficient</code>. Energy-per-1k-tokens =
-        mean energy (J) &divide; (mean throughput &times; mean runtime, tokens) &times; 1000. This is
-        <em>not</em> the same figure as <code>hardware_summary.csv</code>'s per-trial energy column,
-        which reports raw joules rather than joules normalized by work done. L40S measured-region
-        power/energy is absent (empty) for the majority of conditions below &mdash; that is a
-        telemetry-coverage gap in the current evidence, not a claim that the L40S used zero power.
-      </p>
-      <div class="nerd-table-wrap"><table class="nerd-table">
-        <thead><tr><th>Workload</th><th>Format</th><th class="num">Mean power (W)</th><th class="num">Mean energy (J)</th><th class="num">J / 1k tok</th><th class="num">vs. FP32</th><th>Exp. ID</th></tr></thead>
-        <tbody>
-          <tr><td>GPT-2 Small</td><td>FP32</td><td class="num">614.5</td><td class="num">21,766.8</td><td class="num">10.288</td><td class="num">1.00&times;</td><td>E083@h100</td></tr>
-          <tr><td>GPT-2 Small</td><td>FP16</td><td class="num">526.8</td><td class="num">7,053.5</td><td class="num">2.654</td><td class="num">3.88&times;</td><td>E084@h100</td></tr>
-          <tr><td>GPT-2 Small</td><td>BF16</td><td class="num">512.7</td><td class="num">6,683.7</td><td class="num">2.550</td><td class="num">4.03&times;</td><td>E085@h100</td></tr>
-          <tr><td>GPT-2 Small</td><td>FP8</td><td class="num">486.1</td><td class="num">4,760.1</td><td class="num">1.744</td><td class="num">5.90&times;</td><td>E086@h100</td></tr>
-          <tr><td>DistilBERT</td><td>FP32</td><td class="num">603.9</td><td class="num">6,978.3</td><td class="num">2.591</td><td class="num">1.00&times;</td><td>E090@h100</td></tr>
-          <tr><td>DistilBERT</td><td>FP16</td><td class="num">480.4</td><td class="num">1,188.1</td><td class="num">0.1875</td><td class="num">13.82&times;</td><td>E091@h100</td></tr>
-          <tr><td>DistilBERT</td><td>BF16</td><td class="num">477.3</td><td class="num">1,138.4</td><td class="num">0.1780</td><td class="num">14.55&times;</td><td>E092@h100</td></tr>
-          <tr><td>DistilBERT</td><td>FP8</td><td class="num">387.7</td><td class="num">847.0</td><td class="num">0.1482</td><td class="num">17.48&times;</td><td>E093@h100</td></tr>
-          <tr><td>DistilBERT</td><td>FP8 (L40S)</td><td class="num">283.4</td><td class="num">1,145.9</td><td class="num">0.1820</td><td class="num">14.24&times;&#8225;</td><td>E093@l40s</td></tr>
-        </tbody>
-      </table></div>
-      <p class="nerd-method" style="margin-top:16px;">GPU-count scaling, DistilBERT, strong-scaling / DDP:</p>
-      <div class="nerd-table-wrap"><table class="nerd-table">
-        <thead><tr><th class="num">GPUs</th><th>Platform</th><th class="num">Total power (W)</th><th class="num">Mean energy (J)</th><th class="num">J / 1k tok</th><th class="num">Efficiency vs. 1 GPU</th><th>Exp. ID</th></tr></thead>
-        <tbody>
-          <tr><td class="num">1</td><td>H100</td><td class="num">625.2</td><td class="num">4,735.9</td><td class="num">0.3119</td><td class="num">1.00&times;</td><td>E038@h100</td></tr>
-          <tr><td class="num">2</td><td>H100</td><td class="num">1,124.8</td><td class="num">4,915.3</td><td class="num">0.2344</td><td class="num">1.33&times;</td><td>E039@h100</td></tr>
-          <tr><td class="num">4</td><td>H100</td><td class="num">1,960.6</td><td class="num">5,055.2</td><td class="num">0.1189</td><td class="num">2.62&times;</td><td>E040@h100</td></tr>
-          <tr><td class="num">4</td><td>L40S</td><td class="num">1,090.3</td><td class="num">7,924.0</td><td class="num">0.4691</td><td class="num">0.66&times;&#8225;</td><td>E040@l40s</td></tr>
-        </tbody>
-      </table></div>
-      <p class="nerd-method" style="margin-top:16px;">Batching, GPT-2 Small inference, H100, single request stream:</p>
-      <div class="nerd-table-wrap"><table class="nerd-table">
-        <thead><tr><th class="num">Batch size</th><th class="num">Mean power (W)</th><th class="num">Mean energy (J)</th><th class="num">J / 1k responses</th><th class="num">vs. batch=1</th><th>Exp. ID</th></tr></thead>
-        <tbody>
-          <tr><td class="num">1</td><td class="num">131.9</td><td class="num">4,761.5</td><td class="num">211.98</td><td class="num">1.00&times;</td><td>E132@h100</td></tr>
-          <tr><td class="num">2</td><td class="num">129.1</td><td class="num">4,984.3</td><td class="num">114.71</td><td class="num">1.85&times;</td><td>E133@h100</td></tr>
-          <tr><td class="num">4</td><td class="num">130.5</td><td class="num">5,122.3</td><td class="num">59.67</td><td class="num">3.55&times;</td><td>E134@h100</td></tr>
-          <tr><td class="num">8</td><td class="num">134.4</td><td class="num">5,341.7</td><td class="num">30.87</td><td class="num">6.87&times;</td><td>E135@h100</td></tr>
-          <tr><td class="num">16</td><td class="num">139.2</td><td class="num">5,751.9</td><td class="num">16.89</td><td class="num">12.55&times;</td><td>E136@h100</td></tr>
-          <tr><td class="num">32</td><td class="num">150.2</td><td class="num">6,499.4</td><td class="num">9.815</td><td class="num">21.60&times;</td><td>E137@h100</td></tr>
-        </tbody>
-      </table></div>
-      <p class="nerd-limitation">
-        &#8225; The two L40S rows above are the only conditions in the current evidence set where
-        L40S measured-region power/energy telemetry is populated for a condition that also has an
-        H100 counterpart; they are not part of a systematic H100-vs-L40S energy study and should be
-        read as a single data point, not a platform-wide conclusion. Source pipeline note: "Only
-        measured-region energy records with sufficient samples are eligible for energy-efficiency
-        conclusions."
-      </p>
-      <p class="nerd-method" style="margin-top:16px;">Inference energy re-validation anchors (2026-09-26/27, DistilBERT, H100, single request stream):</p>
-      <div class="nerd-table-wrap"><table class="nerd-table">
-        <thead><tr><th>Format</th><th class="num">Prompt length</th><th class="num">Mean power (W)</th><th class="num">Mean energy (J)</th><th class="num">J / 1k tok</th><th class="num">vs. FP16 @128</th><th>Exp. ID</th></tr></thead>
-        <tbody>
-          <tr><td>FP16</td><td class="num">128</td><td class="num">142.2</td><td class="num">4,265.4</td><td class="num">1.336</td><td class="num">1.00&times;</td><td>E274@h100</td></tr>
-          <tr><td>BF16</td><td class="num">128</td><td class="num">142.2</td><td class="num">4,265.4</td><td class="num">1.275</td><td class="num">1.05&times;</td><td>E275@h100</td></tr>
-          <tr><td>BF16</td><td class="num">512</td><td class="num">179.1</td><td class="num">5,371.8</td><td class="num">0.441</td><td class="num">3.03&times;&sect;</td><td>E276@h100</td></tr>
-        </tbody>
-      </table></div>
-      <p class="nerd-limitation">
-        &sect; The 512-token row isn't a like-for-like precision comparison with the two 128-token rows
-        above &mdash; its lower J/1k-tok figure mostly reflects a longer prompt amortizing fixed
-        per-request overhead over more tokens (the same effect documented for batching elsewhere on
-        this page), not a precision effect. These three conditions re-validate the DistilBERT energy
-        figures already shown in the first table above; all three completed 2026-09-26/27, n=3 each.
-      </p>
-    </div>
-
+    <details class="evidence">
+    <summary><span class="ev-k">Evidence</span> Qwen2.5-7B-Instruct &middot; quantization, long context &amp; sharding (H100)</summary>
     <div class="nerd-block" id="nerd-lowbit">
       <h3>Qwen2.5-7B-Instruct &middot; quantization, long context &amp; sharding (H100)</h3>
       <p class="nerd-method">
@@ -1970,26 +1874,85 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
       </p>
     </div>
 
+    </details>
+  </section>
+
+  <section id="recommendations">
+    <p class="section-kicker">Putting it together</p>
+    <h2>What this means in practice</h2>
+    <p class="section-intro">
+      Plain, practical takeaways from everything tested so far.
+    </p>
+    <div class="practical">
+      <div class="item"><b>Compress your numbers first.</b> It was the single biggest, cheapest speed win in the whole study (up to 5.3&times;), with no measured accuracy loss.</div>
+      <div class="item"><b>Default to the "memory-smart" splitting method</b> when using several chips &mdash; it matched or beat the simple full-copy method while using less memory.</div>
+      <div class="item"><b>Adding chips is worth it, up to 4.</b> Expect 91&ndash;97% of the theoretical benefit if the job scales with the hardware, a bit less (73%+) if you're splitting one fixed job.</div>
+      <div class="item"><b>If you're serving many users, batch their requests.</b> 26.7&times; more throughput for roughly 20% more individual wait &mdash; a very good trade.</div>
+      <div class="item"><b>Compare replicas with model splitting.</b> TinyLlama favoured single-GPU replicas; Qwen7B benefited from TP2. Choose using matched model and demand conditions.</div>
+      <div class="item"><b>Buy the premium chip for training; consider the budget chip for simple serving.</b> The price gap is easiest to justify when you're training, hardest to justify for light, one-at-a-time inference.</div>
+      <div class="item"><b>Turn on the free, low-risk switches.</b> Pinned memory loading and activation checkpointing (memory-saving pause points) each cost little and help when you're memory-constrained.</div>
+      <div class="item"><b>Check energy as well as speed.</b> Compact number formats and batching improved both speed and energy efficiency in those studies. The serving-layout comparisons show a trade-off: Qwen7B TP2 led throughput at concurrency 8, while TP4 used less energy per output token.</div>
+    </div>
+    <p class="xl-row" style="margin-top:16px"><span class="xl-k">Go further</span>
+      <a class="xl-link" href="recommendations.html">Rank these levers for your own model, GPU and GPU count (Recommendations) &rarr;</a>
+      <a class="xl-link" href="diagnostics.html">Check the hardware behind every result: power, memory, thermals (Diagnostics) &rarr;</a></p>
+  </section>
+
+  <section id="nerds">
+    <p class="section-kicker">Methods &amp; sources</p>
+    <h2>Methods and coverage</h2>
+    <p class="section-intro">
+      The exact figures, sample sizes and source runs behind each finding now sit under that finding, in its
+      &ldquo;Evidence&rdquo; panels. This section keeps what applies to the whole page: how comparable each result is,
+      and how much of the planned evidence has been collected. Definitions are in <a href="concepts.html#method">Reading the numbers</a>.
+    </p>
+    <p class="section-intro" style="margin-top:-12px;">
+      Looking for the full picture rather than one finding at a time? The
+      <a class="see-stats" href="catalog.html" style="margin-top:0;">Experiment Catalog &rarr;</a>
+      breaks the planned conditions down by research theme and study, with filters and the exact
+      parameters each comparison varied vs. held constant &mdash; built for walking through progress
+      study-by-study.
+    </p>
+    <div class="nerd-callout">
+      <b>Comparability classes, briefly:</b> <code>exact</code> means every control variable (model,
+      precision, batch size, sequence length, GPU count) matches between the compared conditions.
+      <code>platform_specific</code> means the condition only exists meaningfully on one platform
+      (e.g. an 8-GPU L40S full-node run with no H100 equivalent). <code>capacity_adjusted</code>
+      means a batch size or similar setting had to be reduced to fit the platform's memory, so it's
+      kept separate from <code>exact</code> comparisons rather than pooled with them. All figures
+      below are <code>exact</code> unless noted otherwise. Trial counts (<code>n</code>) are the
+      number of independently repeated runs a mean is drawn from &mdash; the pipeline requires at
+      least 3 per condition for a Must-Have result.
+    </div>
+
+<!-- LIVE_TRAINING_COVERAGE_START -->
+<div id="training-coverage" class="nerd-block">
+<h3>Training study coverage</h3>
+<p>The catalog now includes every checked-in E-number condition. Completed means at least one platform has the required collected trials; it does not imply both platforms are complete. Acceptance is displayed separately from performance evidence.</p>
+<div class="table-wrap"><table class="nerd-table"><thead><tr><th>L40S study</th><th>Completed conditions</th><th>Selected-cohort trials</th><th>Source range</th></tr></thead><tbody>
+<tr><td>Accumulation</td><td>48/48</td><td>144</td><td>E386@l40s–E433@l40s</td></tr>
+<tr><td>Sequence split</td><td>72/72</td><td>216</td><td>E434@l40s–E505@l40s</td></tr>
+<tr><td>Model size</td><td>28/28</td><td>84</td><td>E506@l40s–E533@l40s</td></tr>
+<tr><td>DDP communication</td><td>45/45</td><td>135</td><td>E534@l40s–E578@l40s</td></tr>
+<tr><td>Training stacks</td><td>29/29</td><td>87</td><td>E579@l40s–E607@l40s</td></tr>
+<tr><td>Placement/topology</td><td>13/22</td><td>40</td><td>E608@l40s–E633@l40s</td></tr>
+<tr><td>Real text</td><td>32/32</td><td>96</td><td>E638@l40s–E669@l40s</td></tr>
+<tr><td>Precision</td><td>0/28</td><td>0</td><td>E670@l40s–E697@l40s</td></tr>
+</tbody></table></div>
+</div><!-- LIVE_TRAINING_COVERAGE_END -->
+
+    <div class="coverage-overview">
+      <p class="chart-title">Evidence coverage, by test category</p>
+      <p class="chart-sub">Completed test runs vs. total planned, across every category in the experiment matrix &middot; 271 of 293 planned tests done (92%)</p>
+      <div id="chartCoverageMeters"></div>
+    </div>
+
   </section>
 
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="coverage">
-      <h3>How complete is this picture?</h3>
-      <p>
-        This page is built from <b id="coverageCompleted">747</b> completed tests out of
-        <b id="coverageTotal">817</b> planned (<b id="coveragePct">91%</b>).
-      </p>
-      <div class="bar-wrap"><div class="bar-fill" id="coverageBar" style="width:0%"></div></div>
-      <p>
-        Coverage includes all checked-in conditions, including acceptance and configured follow-ups.
-        Completion on one platform does not imply completion on the other. Serving-layout tables use
-        collected performance trials only, and each section states its own limitations.
-      </p>
-    </div>
-    <div class="prev-part">
+  <div class="wrap">    <div class="prev-part">
       <div>
         <p class="np-label">Reference</p>
         <p class="np-title">Experiment Catalog</p>
@@ -2022,6 +1985,19 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
 <script src="recommendations-data.js"></script>
 <script src="serving-layouts.js" defer></script>
 <script src="real-text.js" defer></script>
+<script>
+  /* Open the evidence panel a link or the address bar points into (#nerd-…). */
+  (function () {
+    function openTarget() {
+      var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+      var el = document.getElementById(id); if (!el) return;
+      var d = el.closest && el.closest('details.evidence');
+      if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+    }
+    window.addEventListener('hashchange', openTarget);
+    document.addEventListener('DOMContentLoaded', openTarget);
+  })();
+</script>
 <script>
 if ((typeof XL !== "undefined" && XL)) XL.injectStyles();
 
@@ -2790,10 +2766,6 @@ function xlExpLinks(eid, opts) {
     document.getElementById('snapshotLine').textContent =
       'Snapshot generated from ' + completed + ' of ' + total + ' planned tests (' + pct + '% complete), ' +
       'covering the checked-in experiment matrix; findings are organised by research question and workload.';
-    document.getElementById('coverageCompleted').textContent = completed;
-    document.getElementById('coverageTotal').textContent = total;
-    document.getElementById('coveragePct').textContent = pct + '%';
-    document.getElementById('coverageBar').style.width = pct + '%';
 
     initExpRows();
   }
