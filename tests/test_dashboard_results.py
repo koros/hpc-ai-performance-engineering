@@ -92,6 +92,10 @@ def test_analysis_narrative_order_survives_refresh():
     assert "Training study coverage" not in serving
     # the refreshed per-condition panel fills the slot inside the serving section, exactly once
     assert serving.count("<!-- LIVE_INFERENCE_START -->") == 1 == html.count("<!-- LIVE_INFERENCE_START -->")
-    assert '<details class="inference-condition"><summary>' in serving
+    # one flat Evidence panel (no nested per-load panels) that ends the serving section
+    assert serving.rstrip().endswith("<!-- LIVE_INFERENCE_END -->\n  </section>")
+    assert '<details class="evidence" id="serving-conditions">' in serving
+    assert "inference-condition" not in serving
+    assert serving.count('<tr class="group">') >= 13
     assert 'href="#inference-parallelization"' in html
     assert "latest collected inference evidence is shown first" not in html

@@ -302,60 +302,43 @@ def inference_section(catalog):
                     e.get("comparison_scope"),
                 )
             ].append((eid, e, m))
-    # Fills the marked slot inside Part 2's "Serving across several chips" section (whose summary,
-    # winner table and charts render from the same evidence); this panel keeps every condition with
-    # its trial count, min-max throughput range and source runs.
+    # Fills the marked slot at the end of the Findings "Serving across several chips" section. The section's
+    # winner table and charts already show every load's metrics; this Evidence panel adds what they do not:
+    # trial counts, the min-max throughput range across trials and the source runs, in one flat table.
     parts = [
         "<!-- LIVE_INFERENCE_START -->",
-        '<details class="nerd-block" id="serving-conditions">'
-        "<summary>Every serving condition: trial ranges and source runs</summary>",
-        "<p>TP2 × DP4 means four replicas, each spread over two GPUs. All results below use BF16, "
-        "128 fixed output tokens and the recorded serving runtime. Acceptance trials are excluded. "
-        "Values are means across independent trials; throughput ranges show minimum–maximum across trials. "
-        "p95 values are means of within-trial percentiles.</p>",
-        "<p><strong>Study design:</strong> the concurrency-two extension is a "
-        "<strong>follow-up motivated by observed results</strong> (E763/E764 and E767/E768), distinct from the "
-        'original experiment plan; only collected performance trials appear below. <a href="catalog.html">'
-        "Browse every condition and its platform status →</a></p>",
+        '<details class="evidence" id="serving-conditions">',
+        '<summary><span class="ev-k">Evidence</span> Every serving run: trials, throughput range and source</summary>',
+        '<div class="nerd-block">',
+        '<p class="nerd-method">One row per layout and load. Acceptance trials are excluded. Values are means across '
+        "independent trials; the range under each throughput is the minimum–maximum across trials; p95 values are "
+        "means of within-trial percentiles. Energy is integrated across all allocated GPUs. Select a row for the "
+        'condition\'s details; <a href="catalog.html">every condition and its platform status →</a></p>',
+        '<div class="nerd-table-wrap"><table class="nerd-table"><thead><tr>'
+        "<th>Layout</th><th>Trials</th><th>Output tok/s</th><th>p95 TTFT (ms)</th>"
+        "<th>p95 time/token (ms)</th><th>J/output token</th><th>Source</th></tr></thead><tbody>",
     ]
+
+    def layout_name(e):
+        tp, reps = int(e["tensor_parallel_size"]), int(e.get("replica_count") or 1)
+        return f"TP{tp} × {reps} replicas" if reps > 1 else f"TP{tp}, single engine"
+
     for (model, platform, prompt, concurrency, *_cohort), rows in sorted(groups.items()):
         rows.sort(key=lambda row: int(row[1]["tensor_parallel_size"]))
         parts.append(
-            f'<details class="inference-condition"><summary>{escape(model.split("/")[-1])} · {platform.upper()} · '
-            f"prompt {prompt} · concurrency {concurrency}</summary>"
-        )
-        maximum = max(m["throughput_tokens_sec"] for _, _, m in rows)
-        parts.append('<div class="live-chart" role="group" aria-label="Output throughput by layout">')
-        for _, e, m in rows:
-            width = 100 * m["throughput_tokens_sec"] / maximum
-            parts.append(
-                f'<div class="live-bar-row" data-layout="{escape(e["serving_layout"])}">'
-                f"<span>{escape(e['serving_layout'])}</span>"
-                f'<div class="live-bar-track"><div class="live-bar" style="width:{width:.2f}%"></div></div>'
-                f"<strong>{m['throughput_tokens_sec']:,.1f} tok/s</strong></div>"
-            )
-        parts.append(
-            '</div><div class="table-wrap"><table class="nerd-table"><thead><tr>'
-            "<th>Layout</th><th>Trials</th><th>Output tok/s</th><th>p95 TTFT (ms)</th>"
-            "<th>p95 time/token (ms)</th><th>J/output token</th><th>Source</th></tr></thead><tbody>"
+            f'<tr class="group"><th colspan="7">{escape(model.split("/")[-1])} · {platform.upper()} · '
+            f"prompt {int(prompt):,} · {concurrency} concurrent</th></tr>"
         )
         for eid, e, m in rows:
             energy = m.get("joules_per_output_token")
             parts.append(
-                f"<tr><td>{escape(e['serving_layout'])}</td><td>{m['n']}</td>"
-                f"<td>{m['throughput_tokens_sec']:,.1f}<br><small>{m['throughput_min']:,.1f}–{m['throughput_max']:,.1f}</small></td><td>{m['time_to_first_token_p95_ms']:.1f}</td>"
+                f"<tr><td>{escape(layout_name(e))}</td><td>{m['n']}</td>"
+                f"<td>{m['throughput_tokens_sec']:,.1f}<br><small>{m['throughput_min']:,.1f}–"
+                f"{m['throughput_max']:,.1f}</small></td><td>{m['time_to_first_token_p95_ms']:.1f}</td>"
                 f"<td>{m['time_per_output_token_p95_ms']:.2f}</td>"
                 f"<td>{energy:.2f}</td><td>{eid}@{platform}</td></tr>"
             )
-        parts.append("</tbody></table></div></details>")
-    parts += [
-        "<p>Energy is integrated across all allocated GPUs over the measured region. Memory totals reflect "
-        "vLLM cache reservation and do not isolate model weights. Request timestamps exclude HTTP/network "
-        "and some parent-router overhead. Synthetic closed rounds do not establish production queueing or an SLO. "
-        "No direct NVLink/PCIe traffic attribution is available. "
-        "Cross-platform comparisons require matched controls.</p>",
-        "</details><!-- LIVE_INFERENCE_END -->",
-    ]
+    parts += ["</tbody></table></div>", "</div>", "</details><!-- LIVE_INFERENCE_END -->"]
     return "\n".join(parts)
 
 

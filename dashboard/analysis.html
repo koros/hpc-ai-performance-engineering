@@ -517,27 +517,14 @@
   }
   .exp-note { grid-column: 1 / -1; color: var(--text-muted); font-style: italic; }
 
-.inference-condition { margin: 12px 0; border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; background: var(--page); }
-.inference-condition summary { cursor: pointer; font-size: 14px; font-weight: 600; }
-.inference-condition[open] summary { margin-bottom: 14px; }
 details.nerd-block { padding: 18px 22px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 details.nerd-block > summary { cursor: pointer; font-weight: 600; }
-/* Current inference evidence; offline charts use the same rows as the tables. */
-.live-chart { margin: 14px 0; display: grid; gap: 10px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--page); }
-.live-bar-row { display: grid; grid-template-columns: 90px minmax(60px,1fr) 110px; align-items: center; gap: 10px; font-size: .85rem; }
-.live-bar-track { background: var(--surface-2); border-radius: 4px; overflow: hidden; }
-.live-bar { height: 18px; background: var(--blue); border-radius: 4px; }
-.live-bar-row[data-layout^="tp2"] .live-bar { background: var(--orange); }
-.live-bar-row[data-layout^="tp4"] .live-bar { background: var(--aqua); }
-.live-bar-row[data-layout^="tp8"] .live-bar { background: var(--violet); }
-.live-bar-row strong { font-variant-numeric: tabular-nums; }
 .table-wrap { overflow-x: auto; }
-@media (max-width: 520px) { .live-bar-row { grid-template-columns: 72px minmax(40px,1fr) 88px; font-size: .75rem; } }
 
   @media (max-width: 600px) {
     section#nerds { padding: 28px 16px; }
     .chart-panel, .finding-card, .coverage-overview,
-    .nerd-callout, .inference-condition, details.nerd-block {
+    .nerd-callout, details.nerd-block {
       padding: 18px 16px;
     }
   }
@@ -648,6 +635,7 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
   details.evidence > summary .ev-k { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
   details.evidence > .nerd-block { margin: 0; padding: 4px 16px 16px; border: 0; background: transparent; }
   details.evidence + details.evidence { margin-top: 10px; }
+  table.nerd-table tr.group th { text-align: left; background: var(--surface-2); color: var(--text-primary); font-size: 12.5px; font-weight: 700; text-transform: none; letter-spacing: 0; font-family: inherit; padding-top: 10px; }
 
   .concept-chip { display: inline-block; margin-left: 10px; font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none;
     color: var(--blue); text-decoration: none; border: 1px solid var(--border); border-radius: 999px; padding: 1px 9px; vertical-align: 1px; }
@@ -1352,146 +1340,6 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
       <div class="sl-detail" id="slDetail" aria-live="polite"></div>
       <noscript><p>The interactive comparison needs JavaScript. Every condition is listed in <a href="studies.html#qwen-layouts">Studies</a>.</p></noscript>
     </div>
-    <!-- LIVE_INFERENCE_START -->
-<details class="nerd-block" id="serving-conditions"><summary>Every serving condition: trial ranges and source runs</summary>
-<p>TP2 × DP4 means four replicas, each spread over two GPUs. All results below use BF16, 128 fixed output tokens and the recorded serving runtime. Acceptance trials are excluded. Values are means across independent trials; throughput ranges show minimum–maximum across trials. p95 values are means of within-trial percentiles.</p>
-<p><strong>Study design:</strong> the concurrency-two extension is a <strong>follow-up motivated by observed results</strong> (E763/E764 and E767/E768), distinct from the original experiment plan; only collected performance trials appear below. <a href="catalog.html">Browse every condition and its platform status →</a></p>
-<details class="inference-condition"><summary>Qwen2.5-7B-Instruct · L40S · prompt 128 · concurrency 8</summary>
-<div class="live-chart" role="group" aria-label="Output throughput by layout">
-<div class="live-bar-row" data-layout="tp1_dp8"><span>tp1_dp8</span><div class="live-bar-track"><div class="live-bar" style="width:61.65%"></div></div><strong>376.2 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp2_dp4"><span>tp2_dp4</span><div class="live-bar-track"><div class="live-bar" style="width:100.00%"></div></div><strong>610.3 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp4_dp2"><span>tp4_dp2</span><div class="live-bar-track"><div class="live-bar" style="width:96.16%"></div></div><strong>586.9 tok/s</strong></div>
-</div><div class="table-wrap"><table class="nerd-table"><thead><tr><th>Layout</th><th>Trials</th><th>Output tok/s</th><th>p95 TTFT (ms)</th><th>p95 time/token (ms)</th><th>J/output token</th><th>Source</th></tr></thead><tbody>
-<tr><td>tp1_dp8</td><td>3</td><td>376.2<br><small>376.2–376.3</small></td><td>29.0</td><td>21.20</td><td>5.60</td><td>E752@l40s</td></tr>
-<tr><td>tp2_dp4</td><td>3</td><td>610.3<br><small>609.5–610.7</small></td><td>24.5</td><td>13.02</td><td>2.83</td><td>E753@l40s</td></tr>
-<tr><td>tp4_dp2</td><td>3</td><td>586.9<br><small>582.8–590.0</small></td><td>35.0</td><td>13.59</td><td>2.03</td><td>E757@l40s</td></tr>
-</tbody></table></div></details>
-<details class="inference-condition"><summary>Qwen2.5-7B-Instruct · L40S · prompt 1280 · concurrency 1</summary>
-<div class="live-chart" role="group" aria-label="Output throughput by layout">
-<div class="live-bar-row" data-layout="tp1_dp8"><span>tp1_dp8</span><div class="live-bar-track"><div class="live-bar" style="width:59.91%"></div></div><strong>46.0 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp2_dp4"><span>tp2_dp4</span><div class="live-bar-track"><div class="live-bar" style="width:100.00%"></div></div><strong>76.7 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp4_dp2"><span>tp4_dp2</span><div class="live-bar-track"><div class="live-bar" style="width:99.45%"></div></div><strong>76.3 tok/s</strong></div>
-</div><div class="table-wrap"><table class="nerd-table"><thead><tr><th>Layout</th><th>Trials</th><th>Output tok/s</th><th>p95 TTFT (ms)</th><th>p95 time/token (ms)</th><th>J/output token</th><th>Source</th></tr></thead><tbody>
-<tr><td>tp1_dp8</td><td>3</td><td>46.0<br><small>46.0–46.0</small></td><td>91.8</td><td>21.28</td><td>17.75</td><td>E762@l40s</td></tr>
-<tr><td>tp2_dp4</td><td>3</td><td>76.7<br><small>76.7–76.8</small></td><td>71.8</td><td>12.60</td><td>12.07</td><td>E763@l40s</td></tr>
-<tr><td>tp4_dp2</td><td>3</td><td>76.3<br><small>76.2–76.5</small></td><td>72.8</td><td>12.85</td><td>13.00</td><td>E764@l40s</td></tr>
-</tbody></table></div></details>
-<details class="inference-condition"><summary>Qwen2.5-7B-Instruct · L40S · prompt 1280 · concurrency 2</summary>
-<div class="live-chart" role="group" aria-label="Output throughput by layout">
-<div class="live-bar-row" data-layout="tp2_dp4"><span>tp2_dp4</span><div class="live-bar-track"><div class="live-bar" style="width:99.63%"></div></div><strong>153.4 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp4_dp2"><span>tp4_dp2</span><div class="live-bar-track"><div class="live-bar" style="width:100.00%"></div></div><strong>153.9 tok/s</strong></div>
-</div><div class="table-wrap"><table class="nerd-table"><thead><tr><th>Layout</th><th>Trials</th><th>Output tok/s</th><th>p95 TTFT (ms)</th><th>p95 time/token (ms)</th><th>J/output token</th><th>Source</th></tr></thead><tbody>
-<tr><td>tp2_dp4</td><td>3</td><td>153.4<br><small>153.2–153.6</small></td><td>71.1</td><td>12.60</td><td>8.44</td><td>E771@l40s</td></tr>
-<tr><td>tp4_dp2</td><td>3</td><td>153.9<br><small>152.3–155.2</small></td><td>72.6</td><td>12.67</td><td>8.46</td><td>E772@l40s</td></tr>
-</tbody></table></div></details>
-<details class="inference-condition"><summary>Qwen2.5-7B-Instruct · L40S · prompt 1280 · concurrency 4</summary>
-<div class="live-chart" role="group" aria-label="Output throughput by layout">
-<div class="live-bar-row" data-layout="tp2_dp4"><span>tp2_dp4</span><div class="live-bar-track"><div class="live-bar" style="width:100.00%"></div></div><strong>306.5 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp4_dp2"><span>tp4_dp2</span><div class="live-bar-track"><div class="live-bar" style="width:91.87%"></div></div><strong>281.6 tok/s</strong></div>
-</div><div class="table-wrap"><table class="nerd-table"><thead><tr><th>Layout</th><th>Trials</th><th>Output tok/s</th><th>p95 TTFT (ms)</th><th>p95 time/token (ms)</th><th>J/output token</th><th>Source</th></tr></thead><tbody>
-<tr><td>tp2_dp4</td><td>3</td><td>306.5<br><small>306.0–307.1</small></td><td>71.7</td><td>12.60</td><td>6.10</td><td>E767@l40s</td></tr>
-<tr><td>tp4_dp2</td><td>3</td><td>281.6<br><small>281.5–281.8</small></td><td>142.1</td><td>13.87</td><td>4.38</td><td>E768@l40s</td></tr>
-</tbody></table></div></details>
-<details class="inference-condition"><summary>Qwen2.5-7B-Instruct · L40S · prompt 1280 · concurrency 8</summary>
-<div class="live-chart" role="group" aria-label="Output throughput by layout">
-<div class="live-bar-row" data-layout="tp1_dp8"><span>tp1_dp8</span><div class="live-bar-track"><div class="live-bar" style="width:64.78%"></div></div><strong>366.8 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp2_dp4"><span>tp2_dp4</span><div class="live-bar-track"><div class="live-bar" style="width:100.00%"></div></div><strong>566.2 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp4_dp2"><span>tp4_dp2</span><div class="live-bar-track"><div class="live-bar" style="width:92.26%"></div></div><strong>522.4 tok/s</strong></div>
-</div><div class="table-wrap"><table class="nerd-table"><thead><tr><th>Layout</th><th>Trials</th><th>Output tok/s</th><th>p95 TTFT (ms)</th><th>p95 time/token (ms)</th><th>J/output token</th><th>Source</th></tr></thead><tbody>
-<tr><td>tp1_dp8</td><td>3</td><td>366.8<br><small>366.6–366.9</small></td><td>92.4</td><td>21.26</td><td>5.85</td><td>E754@l40s</td></tr>
-<tr><td>tp2_dp4</td><td>3</td><td>566.2<br><small>565.6–567.1</small></td><td>142.1</td><td>13.66</td><td>3.14</td><td>E755@l40s</td></tr>
-<tr><td>tp4_dp2</td><td>3</td><td>522.4<br><small>517.0–526.7</small></td><td>282.1</td><td>14.89</td><td>2.43</td><td>E758@l40s</td></tr>
-</tbody></table></div></details>
-<details class="inference-condition"><summary>TinyLlama-1.1B-Chat-v1.0 · H100 · prompt 128 · concurrency 1</summary>
-<div class="live-chart" role="group" aria-label="Output throughput by layout">
-<div class="live-bar-row" data-layout="tp1_dp4"><span>tp1_dp4</span><div class="live-bar-track"><div class="live-bar" style="width:100.00%"></div></div><strong>170.9 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp2_dp2"><span>tp2_dp2</span><div class="live-bar-track"><div class="live-bar" style="width:76.45%"></div></div><strong>130.7 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp4"><span>tp4</span><div class="live-bar-track"><div class="live-bar" style="width:78.33%"></div></div><strong>133.9 tok/s</strong></div>
-</div><div class="table-wrap"><table class="nerd-table"><thead><tr><th>Layout</th><th>Trials</th><th>Output tok/s</th><th>p95 TTFT (ms)</th><th>p95 time/token (ms)</th><th>J/output token</th><th>Source</th></tr></thead><tbody>
-<tr><td>tp1_dp4</td><td>3</td><td>170.9<br><small>169.3–171.8</small></td><td>9.9</td><td>5.87</td><td>3.02</td><td>E738@h100</td></tr>
-<tr><td>tp2_dp2</td><td>3</td><td>130.7<br><small>129.1–131.6</small></td><td>11.8</td><td>7.73</td><td>3.98</td><td>E739@h100</td></tr>
-<tr><td>tp4</td><td>3</td><td>133.9<br><small>132.4–134.9</small></td><td>12.0</td><td>7.46</td><td>4.70</td><td>E740@h100</td></tr>
-</tbody></table></div></details>
-<details class="inference-condition"><summary>TinyLlama-1.1B-Chat-v1.0 · H100 · prompt 128 · concurrency 8</summary>
-<div class="live-chart" role="group" aria-label="Output throughput by layout">
-<div class="live-bar-row" data-layout="tp1_dp4"><span>tp1_dp4</span><div class="live-bar-track"><div class="live-bar" style="width:100.00%"></div></div><strong>1,171.5 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp2_dp2"><span>tp2_dp2</span><div class="live-bar-track"><div class="live-bar" style="width:82.44%"></div></div><strong>965.8 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp4"><span>tp4</span><div class="live-bar-track"><div class="live-bar" style="width:80.26%"></div></div><strong>940.2 tok/s</strong></div>
-</div><div class="table-wrap"><table class="nerd-table"><thead><tr><th>Layout</th><th>Trials</th><th>Output tok/s</th><th>p95 TTFT (ms)</th><th>p95 time/token (ms)</th><th>J/output token</th><th>Source</th></tr></thead><tbody>
-<tr><td>tp1_dp4</td><td>3</td><td>1,171.5<br><small>1,165.5–1,176.4</small></td><td>9.8</td><td>6.82</td><td>0.56</td><td>E741@h100</td></tr>
-<tr><td>tp2_dp2</td><td>3</td><td>965.8<br><small>961.4–970.0</small></td><td>12.3</td><td>8.29</td><td>0.61</td><td>E742@h100</td></tr>
-<tr><td>tp4</td><td>3</td><td>940.2<br><small>935.9–945.6</small></td><td>12.9</td><td>8.54</td><td>0.67</td><td>E743@h100</td></tr>
-</tbody></table></div></details>
-<details class="inference-condition"><summary>TinyLlama-1.1B-Chat-v1.0 · H100 · prompt 1280 · concurrency 1</summary>
-<div class="live-chart" role="group" aria-label="Output throughput by layout">
-<div class="live-bar-row" data-layout="tp1_dp4"><span>tp1_dp4</span><div class="live-bar-track"><div class="live-bar" style="width:100.00%"></div></div><strong>167.2 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp2_dp2"><span>tp2_dp2</span><div class="live-bar-track"><div class="live-bar" style="width:77.29%"></div></div><strong>129.2 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp4"><span>tp4</span><div class="live-bar-track"><div class="live-bar" style="width:79.06%"></div></div><strong>132.2 tok/s</strong></div>
-</div><div class="table-wrap"><table class="nerd-table"><thead><tr><th>Layout</th><th>Trials</th><th>Output tok/s</th><th>p95 TTFT (ms)</th><th>p95 time/token (ms)</th><th>J/output token</th><th>Source</th></tr></thead><tbody>
-<tr><td>tp1_dp4</td><td>3</td><td>167.2<br><small>166.8–168.1</small></td><td>10.3</td><td>6.01</td><td>3.11</td><td>E744@h100</td></tr>
-<tr><td>tp2_dp2</td><td>3</td><td>129.2<br><small>128.9–129.7</small></td><td>12.0</td><td>7.79</td><td>4.08</td><td>E745@h100</td></tr>
-<tr><td>tp4</td><td>3</td><td>132.2<br><small>131.0–132.9</small></td><td>12.2</td><td>7.55</td><td>4.81</td><td>E746@h100</td></tr>
-</tbody></table></div></details>
-<details class="inference-condition"><summary>TinyLlama-1.1B-Chat-v1.0 · H100 · prompt 1280 · concurrency 8</summary>
-<div class="live-chart" role="group" aria-label="Output throughput by layout">
-<div class="live-bar-row" data-layout="tp1_dp4"><span>tp1_dp4</span><div class="live-bar-track"><div class="live-bar" style="width:100.00%"></div></div><strong>1,132.4 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp2_dp2"><span>tp2_dp2</span><div class="live-bar-track"><div class="live-bar" style="width:81.34%"></div></div><strong>921.0 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp4"><span>tp4</span><div class="live-bar-track"><div class="live-bar" style="width:76.96%"></div></div><strong>871.5 tok/s</strong></div>
-</div><div class="table-wrap"><table class="nerd-table"><thead><tr><th>Layout</th><th>Trials</th><th>Output tok/s</th><th>p95 TTFT (ms)</th><th>p95 time/token (ms)</th><th>J/output token</th><th>Source</th></tr></thead><tbody>
-<tr><td>tp1_dp4</td><td>3</td><td>1,132.4<br><small>1,122.9–1,141.2</small></td><td>18.4</td><td>7.05</td><td>0.61</td><td>E747@h100</td></tr>
-<tr><td>tp2_dp2</td><td>3</td><td>921.0<br><small>906.7–938.8</small></td><td>41.6</td><td>8.65</td><td>0.68</td><td>E748@h100</td></tr>
-<tr><td>tp4</td><td>3</td><td>871.5<br><small>868.3–875.3</small></td><td>82.1</td><td>9.14</td><td>0.76</td><td>E749@h100</td></tr>
-</tbody></table></div></details>
-<details class="inference-condition"><summary>TinyLlama-1.1B-Chat-v1.0 · L40S · prompt 128 · concurrency 1</summary>
-<div class="live-chart" role="group" aria-label="Output throughput by layout">
-<div class="live-bar-row" data-layout="tp1_dp8"><span>tp1_dp8</span><div class="live-bar-track"><div class="live-bar" style="width:100.00%"></div></div><strong>194.4 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp2_dp4"><span>tp2_dp4</span><div class="live-bar-track"><div class="live-bar" style="width:75.18%"></div></div><strong>146.2 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp4_dp2"><span>tp4_dp2</span><div class="live-bar-track"><div class="live-bar" style="width:52.67%"></div></div><strong>102.4 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp8"><span>tp8</span><div class="live-bar-track"><div class="live-bar" style="width:50.62%"></div></div><strong>98.4 tok/s</strong></div>
-</div><div class="table-wrap"><table class="nerd-table"><thead><tr><th>Layout</th><th>Trials</th><th>Output tok/s</th><th>p95 TTFT (ms)</th><th>p95 time/token (ms)</th><th>J/output token</th><th>Source</th></tr></thead><tbody>
-<tr><td>tp1_dp8</td><td>3</td><td>194.4<br><small>194.1–194.7</small></td><td>24.4</td><td>5.21</td><td>3.94</td><td>E722@l40s</td></tr>
-<tr><td>tp2_dp4</td><td>3</td><td>146.2<br><small>145.4–146.9</small></td><td>11.1</td><td>6.91</td><td>5.10</td><td>E723@l40s</td></tr>
-<tr><td>tp4_dp2</td><td>3</td><td>102.4<br><small>101.3–104.1</small></td><td>13.4</td><td>9.93</td><td>7.11</td><td>E724@l40s</td></tr>
-<tr><td>tp8</td><td>3</td><td>98.4<br><small>98.1–99.0</small></td><td>15.1</td><td>10.27</td><td>7.64</td><td>E725@l40s</td></tr>
-</tbody></table></div></details>
-<details class="inference-condition"><summary>TinyLlama-1.1B-Chat-v1.0 · L40S · prompt 128 · concurrency 8</summary>
-<div class="live-chart" role="group" aria-label="Output throughput by layout">
-<div class="live-bar-row" data-layout="tp1_dp8"><span>tp1_dp8</span><div class="live-bar-track"><div class="live-bar" style="width:100.00%"></div></div><strong>1,529.7 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp2_dp4"><span>tp2_dp4</span><div class="live-bar-track"><div class="live-bar" style="width:72.82%"></div></div><strong>1,113.9 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp4_dp2"><span>tp4_dp2</span><div class="live-bar-track"><div class="live-bar" style="width:50.22%"></div></div><strong>768.1 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp8"><span>tp8</span><div class="live-bar-track"><div class="live-bar" style="width:47.54%"></div></div><strong>727.2 tok/s</strong></div>
-</div><div class="table-wrap"><table class="nerd-table"><thead><tr><th>Layout</th><th>Trials</th><th>Output tok/s</th><th>p95 TTFT (ms)</th><th>p95 time/token (ms)</th><th>J/output token</th><th>Source</th></tr></thead><tbody>
-<tr><td>tp1_dp8</td><td>3</td><td>1,529.7<br><small>1,519.7–1,541.3</small></td><td>7.6</td><td>5.21</td><td>1.00</td><td>E726@l40s</td></tr>
-<tr><td>tp2_dp4</td><td>3</td><td>1,113.9<br><small>1,110.5–1,120.1</small></td><td>10.4</td><td>7.18</td><td>0.87</td><td>E727@l40s</td></tr>
-<tr><td>tp4_dp2</td><td>3</td><td>768.1<br><small>766.3–770.8</small></td><td>16.2</td><td>10.47</td><td>1.04</td><td>E728@l40s</td></tr>
-<tr><td>tp8</td><td>3</td><td>727.2<br><small>721.3–732.1</small></td><td>28.2</td><td>11.08</td><td>1.04</td><td>E729@l40s</td></tr>
-</tbody></table></div></details>
-<details class="inference-condition"><summary>TinyLlama-1.1B-Chat-v1.0 · L40S · prompt 1280 · concurrency 1</summary>
-<div class="live-chart" role="group" aria-label="Output throughput by layout">
-<div class="live-bar-row" data-layout="tp1_dp8"><span>tp1_dp8</span><div class="live-bar-track"><div class="live-bar" style="width:100.00%"></div></div><strong>187.5 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp2_dp4"><span>tp2_dp4</span><div class="live-bar-track"><div class="live-bar" style="width:75.69%"></div></div><strong>141.9 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp4_dp2"><span>tp4_dp2</span><div class="live-bar-track"><div class="live-bar" style="width:53.60%"></div></div><strong>100.5 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp8"><span>tp8</span><div class="live-bar-track"><div class="live-bar" style="width:51.79%"></div></div><strong>97.1 tok/s</strong></div>
-</div><div class="table-wrap"><table class="nerd-table"><thead><tr><th>Layout</th><th>Trials</th><th>Output tok/s</th><th>p95 TTFT (ms)</th><th>p95 time/token (ms)</th><th>J/output token</th><th>Source</th></tr></thead><tbody>
-<tr><td>tp1_dp8</td><td>3</td><td>187.5<br><small>186.6–188.1</small></td><td>26.9</td><td>5.30</td><td>4.28</td><td>E730@l40s</td></tr>
-<tr><td>tp2_dp4</td><td>3</td><td>141.9<br><small>141.7–142.2</small></td><td>24.8</td><td>6.98</td><td>5.37</td><td>E731@l40s</td></tr>
-<tr><td>tp4_dp2</td><td>3</td><td>100.5<br><small>100.0–101.0</small></td><td>32.0</td><td>9.90</td><td>7.32</td><td>E732@l40s</td></tr>
-<tr><td>tp8</td><td>3</td><td>97.1<br><small>96.1–98.1</small></td><td>33.9</td><td>10.27</td><td>7.80</td><td>E733@l40s</td></tr>
-</tbody></table></div></details>
-<details class="inference-condition"><summary>TinyLlama-1.1B-Chat-v1.0 · L40S · prompt 1280 · concurrency 8</summary>
-<div class="live-chart" role="group" aria-label="Output throughput by layout">
-<div class="live-bar-row" data-layout="tp1_dp8"><span>tp1_dp8</span><div class="live-bar-track"><div class="live-bar" style="width:100.00%"></div></div><strong>1,474.1 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp2_dp4"><span>tp2_dp4</span><div class="live-bar-track"><div class="live-bar" style="width:71.96%"></div></div><strong>1,060.7 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp4_dp2"><span>tp4_dp2</span><div class="live-bar-track"><div class="live-bar" style="width:48.44%"></div></div><strong>714.1 tok/s</strong></div>
-<div class="live-bar-row" data-layout="tp8"><span>tp8</span><div class="live-bar-track"><div class="live-bar" style="width:42.30%"></div></div><strong>623.5 tok/s</strong></div>
-</div><div class="table-wrap"><table class="nerd-table"><thead><tr><th>Layout</th><th>Trials</th><th>Output tok/s</th><th>p95 TTFT (ms)</th><th>p95 time/token (ms)</th><th>J/output token</th><th>Source</th></tr></thead><tbody>
-<tr><td>tp1_dp8</td><td>3</td><td>1,474.1<br><small>1,464.0–1,481.2</small></td><td>18.8</td><td>5.32</td><td>1.05</td><td>E734@l40s</td></tr>
-<tr><td>tp2_dp4</td><td>3</td><td>1,060.7<br><small>1,055.8–1,068.8</small></td><td>45.6</td><td>7.42</td><td>0.94</td><td>E735@l40s</td></tr>
-<tr><td>tp4_dp2</td><td>3</td><td>714.1<br><small>712.3–715.9</small></td><td>116.4</td><td>11.05</td><td>1.15</td><td>E736@l40s</td></tr>
-<tr><td>tp8</td><td>3</td><td>623.5<br><small>617.4–630.4</small></td><td>249.6</td><td>12.67</td><td>1.26</td><td>E737@l40s</td></tr>
-</tbody></table></div></details>
-<p>Energy is integrated across all allocated GPUs over the measured region. Memory totals reflect vLLM cache reservation and do not isolate model weights. Request timestamps exclude HTTP/network and some parent-router overhead. Synthetic closed rounds do not establish production queueing or an SLO. No direct NVLink/PCIe traffic attribution is available. Cross-platform comparisons require matched controls.</p>
-</details><!-- LIVE_INFERENCE_END -->
     <details class="nerd-block"><summary>How this was measured, and what it cannot show</summary>
       <ul class="sl-notes">
         <li>BF16 weights, 128 fixed output tokens, vLLM serving runtime as recorded. Each value is the mean of 3 independent trials; p95 values are means of within-trial percentiles. Acceptance trials are excluded.</li>
@@ -1506,6 +1354,69 @@ details.nerd-block > summary { cursor: pointer; font-weight: 600; }
       <a class="xl-link" href="studies.html#qwen-layouts">Qwen2.5-7B layouts, concurrency and goodput (Studies) &rarr;</a>
       <a class="xl-link" href="studies.html#tinyllama-layouts">TinyLlama layouts (Studies) &rarr;</a>
       <a class="xl-link" href="recommendations.html#mode=inference&amp;size=7b&amp;hardware=l40s&amp;gpus=8&amp;priority=throughput&amp;prompt=1280&amp;concurrency=8">Rank layouts for your own load (Recommendations) &rarr;</a></p>
+    <!-- LIVE_INFERENCE_START -->
+<details class="evidence" id="serving-conditions">
+<summary><span class="ev-k">Evidence</span> Every serving run: trials, throughput range and source</summary>
+<div class="nerd-block">
+<p class="nerd-method">One row per layout and load. Acceptance trials are excluded. Values are means across independent trials; the range under each throughput is the minimum–maximum across trials; p95 values are means of within-trial percentiles. Energy is integrated across all allocated GPUs. Select a row for the condition's details; <a href="catalog.html">every condition and its platform status →</a></p>
+<div class="nerd-table-wrap"><table class="nerd-table"><thead><tr><th>Layout</th><th>Trials</th><th>Output tok/s</th><th>p95 TTFT (ms)</th><th>p95 time/token (ms)</th><th>J/output token</th><th>Source</th></tr></thead><tbody>
+<tr class="group"><th colspan="7">Qwen2.5-7B-Instruct · L40S · prompt 128 · 8 concurrent</th></tr>
+<tr><td>TP1 × 8 replicas</td><td>3</td><td>376.2<br><small>376.2–376.3</small></td><td>29.0</td><td>21.20</td><td>5.60</td><td>E752@l40s</td></tr>
+<tr><td>TP2 × 4 replicas</td><td>3</td><td>610.3<br><small>609.5–610.7</small></td><td>24.5</td><td>13.02</td><td>2.83</td><td>E753@l40s</td></tr>
+<tr><td>TP4 × 2 replicas</td><td>3</td><td>586.9<br><small>582.8–590.0</small></td><td>35.0</td><td>13.59</td><td>2.03</td><td>E757@l40s</td></tr>
+<tr class="group"><th colspan="7">Qwen2.5-7B-Instruct · L40S · prompt 1,280 · 1 concurrent</th></tr>
+<tr><td>TP1 × 8 replicas</td><td>3</td><td>46.0<br><small>46.0–46.0</small></td><td>91.8</td><td>21.28</td><td>17.75</td><td>E762@l40s</td></tr>
+<tr><td>TP2 × 4 replicas</td><td>3</td><td>76.7<br><small>76.7–76.8</small></td><td>71.8</td><td>12.60</td><td>12.07</td><td>E763@l40s</td></tr>
+<tr><td>TP4 × 2 replicas</td><td>3</td><td>76.3<br><small>76.2–76.5</small></td><td>72.8</td><td>12.85</td><td>13.00</td><td>E764@l40s</td></tr>
+<tr class="group"><th colspan="7">Qwen2.5-7B-Instruct · L40S · prompt 1,280 · 2 concurrent</th></tr>
+<tr><td>TP2 × 4 replicas</td><td>3</td><td>153.4<br><small>153.2–153.6</small></td><td>71.1</td><td>12.60</td><td>8.44</td><td>E771@l40s</td></tr>
+<tr><td>TP4 × 2 replicas</td><td>3</td><td>153.9<br><small>152.3–155.2</small></td><td>72.6</td><td>12.67</td><td>8.46</td><td>E772@l40s</td></tr>
+<tr class="group"><th colspan="7">Qwen2.5-7B-Instruct · L40S · prompt 1,280 · 4 concurrent</th></tr>
+<tr><td>TP2 × 4 replicas</td><td>3</td><td>306.5<br><small>306.0–307.1</small></td><td>71.7</td><td>12.60</td><td>6.10</td><td>E767@l40s</td></tr>
+<tr><td>TP4 × 2 replicas</td><td>3</td><td>281.6<br><small>281.5–281.8</small></td><td>142.1</td><td>13.87</td><td>4.38</td><td>E768@l40s</td></tr>
+<tr class="group"><th colspan="7">Qwen2.5-7B-Instruct · L40S · prompt 1,280 · 8 concurrent</th></tr>
+<tr><td>TP1 × 8 replicas</td><td>3</td><td>366.8<br><small>366.6–366.9</small></td><td>92.4</td><td>21.26</td><td>5.85</td><td>E754@l40s</td></tr>
+<tr><td>TP2 × 4 replicas</td><td>3</td><td>566.2<br><small>565.6–567.1</small></td><td>142.1</td><td>13.66</td><td>3.14</td><td>E755@l40s</td></tr>
+<tr><td>TP4 × 2 replicas</td><td>3</td><td>522.4<br><small>517.0–526.7</small></td><td>282.1</td><td>14.89</td><td>2.43</td><td>E758@l40s</td></tr>
+<tr class="group"><th colspan="7">TinyLlama-1.1B-Chat-v1.0 · H100 · prompt 128 · 1 concurrent</th></tr>
+<tr><td>TP1 × 4 replicas</td><td>3</td><td>170.9<br><small>169.3–171.8</small></td><td>9.9</td><td>5.87</td><td>3.02</td><td>E738@h100</td></tr>
+<tr><td>TP2 × 2 replicas</td><td>3</td><td>130.7<br><small>129.1–131.6</small></td><td>11.8</td><td>7.73</td><td>3.98</td><td>E739@h100</td></tr>
+<tr><td>TP4, single engine</td><td>3</td><td>133.9<br><small>132.4–134.9</small></td><td>12.0</td><td>7.46</td><td>4.70</td><td>E740@h100</td></tr>
+<tr class="group"><th colspan="7">TinyLlama-1.1B-Chat-v1.0 · H100 · prompt 128 · 8 concurrent</th></tr>
+<tr><td>TP1 × 4 replicas</td><td>3</td><td>1,171.5<br><small>1,165.5–1,176.4</small></td><td>9.8</td><td>6.82</td><td>0.56</td><td>E741@h100</td></tr>
+<tr><td>TP2 × 2 replicas</td><td>3</td><td>965.8<br><small>961.4–970.0</small></td><td>12.3</td><td>8.29</td><td>0.61</td><td>E742@h100</td></tr>
+<tr><td>TP4, single engine</td><td>3</td><td>940.2<br><small>935.9–945.6</small></td><td>12.9</td><td>8.54</td><td>0.67</td><td>E743@h100</td></tr>
+<tr class="group"><th colspan="7">TinyLlama-1.1B-Chat-v1.0 · H100 · prompt 1,280 · 1 concurrent</th></tr>
+<tr><td>TP1 × 4 replicas</td><td>3</td><td>167.2<br><small>166.8–168.1</small></td><td>10.3</td><td>6.01</td><td>3.11</td><td>E744@h100</td></tr>
+<tr><td>TP2 × 2 replicas</td><td>3</td><td>129.2<br><small>128.9–129.7</small></td><td>12.0</td><td>7.79</td><td>4.08</td><td>E745@h100</td></tr>
+<tr><td>TP4, single engine</td><td>3</td><td>132.2<br><small>131.0–132.9</small></td><td>12.2</td><td>7.55</td><td>4.81</td><td>E746@h100</td></tr>
+<tr class="group"><th colspan="7">TinyLlama-1.1B-Chat-v1.0 · H100 · prompt 1,280 · 8 concurrent</th></tr>
+<tr><td>TP1 × 4 replicas</td><td>3</td><td>1,132.4<br><small>1,122.9–1,141.2</small></td><td>18.4</td><td>7.05</td><td>0.61</td><td>E747@h100</td></tr>
+<tr><td>TP2 × 2 replicas</td><td>3</td><td>921.0<br><small>906.7–938.8</small></td><td>41.6</td><td>8.65</td><td>0.68</td><td>E748@h100</td></tr>
+<tr><td>TP4, single engine</td><td>3</td><td>871.5<br><small>868.3–875.3</small></td><td>82.1</td><td>9.14</td><td>0.76</td><td>E749@h100</td></tr>
+<tr class="group"><th colspan="7">TinyLlama-1.1B-Chat-v1.0 · L40S · prompt 128 · 1 concurrent</th></tr>
+<tr><td>TP1 × 8 replicas</td><td>3</td><td>194.4<br><small>194.1–194.7</small></td><td>24.4</td><td>5.21</td><td>3.94</td><td>E722@l40s</td></tr>
+<tr><td>TP2 × 4 replicas</td><td>3</td><td>146.2<br><small>145.4–146.9</small></td><td>11.1</td><td>6.91</td><td>5.10</td><td>E723@l40s</td></tr>
+<tr><td>TP4 × 2 replicas</td><td>3</td><td>102.4<br><small>101.3–104.1</small></td><td>13.4</td><td>9.93</td><td>7.11</td><td>E724@l40s</td></tr>
+<tr><td>TP8, single engine</td><td>3</td><td>98.4<br><small>98.1–99.0</small></td><td>15.1</td><td>10.27</td><td>7.64</td><td>E725@l40s</td></tr>
+<tr class="group"><th colspan="7">TinyLlama-1.1B-Chat-v1.0 · L40S · prompt 128 · 8 concurrent</th></tr>
+<tr><td>TP1 × 8 replicas</td><td>3</td><td>1,529.7<br><small>1,519.7–1,541.3</small></td><td>7.6</td><td>5.21</td><td>1.00</td><td>E726@l40s</td></tr>
+<tr><td>TP2 × 4 replicas</td><td>3</td><td>1,113.9<br><small>1,110.5–1,120.1</small></td><td>10.4</td><td>7.18</td><td>0.87</td><td>E727@l40s</td></tr>
+<tr><td>TP4 × 2 replicas</td><td>3</td><td>768.1<br><small>766.3–770.8</small></td><td>16.2</td><td>10.47</td><td>1.04</td><td>E728@l40s</td></tr>
+<tr><td>TP8, single engine</td><td>3</td><td>727.2<br><small>721.3–732.1</small></td><td>28.2</td><td>11.08</td><td>1.04</td><td>E729@l40s</td></tr>
+<tr class="group"><th colspan="7">TinyLlama-1.1B-Chat-v1.0 · L40S · prompt 1,280 · 1 concurrent</th></tr>
+<tr><td>TP1 × 8 replicas</td><td>3</td><td>187.5<br><small>186.6–188.1</small></td><td>26.9</td><td>5.30</td><td>4.28</td><td>E730@l40s</td></tr>
+<tr><td>TP2 × 4 replicas</td><td>3</td><td>141.9<br><small>141.7–142.2</small></td><td>24.8</td><td>6.98</td><td>5.37</td><td>E731@l40s</td></tr>
+<tr><td>TP4 × 2 replicas</td><td>3</td><td>100.5<br><small>100.0–101.0</small></td><td>32.0</td><td>9.90</td><td>7.32</td><td>E732@l40s</td></tr>
+<tr><td>TP8, single engine</td><td>3</td><td>97.1<br><small>96.1–98.1</small></td><td>33.9</td><td>10.27</td><td>7.80</td><td>E733@l40s</td></tr>
+<tr class="group"><th colspan="7">TinyLlama-1.1B-Chat-v1.0 · L40S · prompt 1,280 · 8 concurrent</th></tr>
+<tr><td>TP1 × 8 replicas</td><td>3</td><td>1,474.1<br><small>1,464.0–1,481.2</small></td><td>18.8</td><td>5.32</td><td>1.05</td><td>E734@l40s</td></tr>
+<tr><td>TP2 × 4 replicas</td><td>3</td><td>1,060.7<br><small>1,055.8–1,068.8</small></td><td>45.6</td><td>7.42</td><td>0.94</td><td>E735@l40s</td></tr>
+<tr><td>TP4 × 2 replicas</td><td>3</td><td>714.1<br><small>712.3–715.9</small></td><td>116.4</td><td>11.05</td><td>1.15</td><td>E736@l40s</td></tr>
+<tr><td>TP8, single engine</td><td>3</td><td>623.5<br><small>617.4–630.4</small></td><td>249.6</td><td>12.67</td><td>1.26</td><td>E737@l40s</td></tr>
+</tbody></table></div>
+</div>
+</details><!-- LIVE_INFERENCE_END -->
   </section>
 
   <section id="hardware">
